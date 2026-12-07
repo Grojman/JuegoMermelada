@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://d0pffu5csr22"]
 
+[ext_resource type="Script" uid="uid://7r1vnppi5ah" path="res://code/player.gd" id="1_dqkch"]
 [ext_resource type="Script" uid="uid://bo1qgd0wr764w" path="res://code/components/movement/player_movement.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="2_qhqgy"]
+[ext_resource type="Script" uid="uid://cbxiidsbpsqxt" path="res://code/components/health/VidaJugador.gd" id="3_qhqgy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
 size = Vector2(136, 132)
@@ -10,6 +12,7 @@ size = Vector2(136, 132)
 size = Vector2(93, 86)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1100067023]
+script = ExtResource("1_dqkch")
 
 [node name="colisiones" type="CollisionShape2D" parent="." unique_id=181571105]
 position = Vector2(-2, -1)
@@ -26,3 +29,7 @@ texture = ExtResource("2_qhqgy")
 [node name="hitbox" type="CollisionShape2D" parent="." unique_id=2135080016]
 position = Vector2(-0.5, 1)
 shape = SubResource("RectangleShape2D_v5agg")
+
+[node name="VidaJugador" type="Node" parent="." unique_id=707608016]
+script = ExtResource("3_qhqgy")
+metadata/_custom_type_script = "uid://cbxiidsbpsqxt"
