@@ -1,4 +1,5 @@
 class_name EffectsContainer
+extends Node
 
 var effects: Array[Effect] = []
 
