@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://uoxeuelnb6n2"]
+
+[ext_resource type="Script" uid="uid://dybaen6dsn7rb" path="res://code/components/mouse_component/arma_distancia.gd" id="1_5575q"]
+[ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="1_uhcen"]
+[ext_resource type="Script" uid="uid://bp3bdj0nx17bp" path="res://code/components/attack_transmission/effects_giver.gd" id="2_5575q"]
+[ext_resource type="PackedScene" uid="uid://c6va5aet7mso3" path="res://bala.tscn" id="2_pox36"]
+[ext_resource type="Script" uid="uid://bt2isbaly8ot1" path="res://code/components/attack_transmission/effects/drain_player_life.gd" id="5_e2gif"]
+
+[node name="ArmaDistancia" type="Node2D" unique_id=1174422915]
+script = ExtResource("1_5575q")
+bala = ExtResource("2_pox36")
+mouse_button = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2045428879]
+position = Vector2(-3.8146973e-06, -3.8146973e-06)
+scale = Vector2(0.21875, 0.21875)
+texture = ExtResource("1_uhcen")
+
+[node name="EffectsGiver" type="Node" parent="." unique_id=1449195390 node_paths=PackedStringArray("defaultEffects")]
+script = ExtResource("2_5575q")
+defaultEffects = [NodePath("DrainPlayerLife")]
+metadata/_custom_type_script = "uid://bp3bdj0nx17bp"
+
+[node name="DrainPlayerLife" type="Node" parent="EffectsGiver" unique_id=478409135]
+script = ExtResource("5_e2gif")

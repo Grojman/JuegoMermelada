@@ -8,7 +8,9 @@ var timer: Timer
 
 func _ready() -> void:
 	timer = Timer.new()
+	timer.one_shot = true
 	timer.timeout.connect(_end)
+	add_child(timer)
 
 func try_action(delta: float) -> void:
 	if enabled and not blocked:

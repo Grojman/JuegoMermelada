@@ -55,6 +55,8 @@ func recibirDaño(cantidad: int, puedeMatar: bool = true) -> void:
 		tiempoDeVida = tiempoMaximoNegativo
 		entroEnNegativo.emit()
 
+	print("Vida actual: %d", vidaActual)
+
 
 func curar(cantidad: int) -> void:
 	if muerto or cantidad <= 0:
