@@ -41,21 +41,25 @@ func recibirDaño(cantidad: int, puedeMatar: bool = true) -> void:
 		# Ignorar golpes de enemigo mientras somos invulnerables
 		if esInvulnerable():
 			return
+		vidaActual -= cantidad
+		if vidaActual <= 0:
+			enNegativo = true
+			tiempoDeVida = tiempoMaximoNegativo
+			entroEnNegativo.emit()
 		tiempoInvulnerableRestante = tiempoInvulnerable
 		if enNegativo:
 			morir()
 			return
+	else:
+		
+		vidaActual -= cantidad
+		vidaCambiada.emit(vidaActual)
 
-	vidaActual -= cantidad
-	vidaCambiada.emit(vidaActual)
-
-	if vidaActual < 0 and not enNegativo:
-		print("A negativo")
-		enNegativo = true
-		tiempoDeVida = tiempoMaximoNegativo
-		entroEnNegativo.emit()
-
-	print("Vida actual: %d", vidaActual)
+		if vidaActual < 0 and not enNegativo:
+			print("A negativo")
+			enNegativo = true
+			tiempoDeVida = tiempoMaximoNegativo
+			entroEnNegativo.emit()
 
 
 func curar(cantidad: int) -> void:

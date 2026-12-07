@@ -13,3 +13,10 @@ func _ready() -> void:
 	
 func prepare_container(container: EffectsContainer) -> void:
 	container.add_many(efects)
+
+func find_effect(effect_type: Variant) -> Effect:
+	for effect in efects:
+		if is_instance_of(effect, effect_type):
+			return effect
+
+	return null

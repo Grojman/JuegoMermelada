@@ -1,7 +1,7 @@
 extends Effect
 class_name HealEffect
 
-var heal_amount: float = 10
+@export var heal_amount: float = 10
 
 func Apply(sender: Node, carry: Node, reciever: Node):
 	var vida = Components.find_node_by_type(sender, VidaJugador) as VidaJugador

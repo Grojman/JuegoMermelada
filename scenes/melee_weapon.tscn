@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://dgi0ohd4fpnl8"]
+
+[ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="1_jb5wq"]
+[ext_resource type="Script" uid="uid://driv0el70jv84" path="res://code/components/mouse_component/melee_weapon.gd" id="2_hwmam"]
+[ext_resource type="Script" uid="uid://bp3bdj0nx17bp" path="res://code/components/attack_transmission/effects_giver.gd" id="3_wefea"]
+[ext_resource type="Script" uid="uid://c8n80qes17dyu" path="res://code/components/attack_transmission/effects/damage_enemy.gd" id="4_hwmam"]
+[ext_resource type="Script" uid="uid://tfag5qmxddra" path="res://code/components/attack_transmission/effects/healh_effect_melee.gd" id="5_wefea"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
+size = Vector2(118, 118)
+
+[node name="MeleeWeapon" type="Node2D" unique_id=223877365]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1355613944]
+texture = ExtResource("1_jb5wq")
+
+[node name="MeleeWeapon" type="Node" parent="." unique_id=737162756 node_paths=PackedStringArray("self_giver", "weapon_area")]
+script = ExtResource("2_hwmam")
+self_giver = NodePath("../EffectsGiver")
+weapon_area = NodePath("../Area2D")
+mouse_button = 2
+metadata/_custom_type_script = "uid://driv0el70jv84"
+
+[node name="EffectsGiver" type="Node" parent="." unique_id=13613097 node_paths=PackedStringArray("defaultEffects")]
+script = ExtResource("3_wefea")
+defaultEffects = [NodePath("DamageEnemy"), NodePath("HealEffectMelee")]
+metadata/_custom_type_script = "uid://bp3bdj0nx17bp"
+
+[node name="DamageEnemy" type="Node" parent="EffectsGiver" unique_id=316228644]
+script = ExtResource("4_hwmam")
+metadata/_custom_type_script = "uid://c8n80qes17dyu"
+
+[node name="HealEffectMelee" type="Node" parent="EffectsGiver" unique_id=1689776817]
+script = ExtResource("5_wefea")
+metadata/_custom_type_script = "uid://tfag5qmxddra"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=342626598]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=314626059]
+shape = SubResource("RectangleShape2D_7otcp")

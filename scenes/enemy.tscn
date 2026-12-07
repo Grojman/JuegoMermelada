@@ -2,8 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="1_md0e3"]
 [ext_resource type="Script" uid="uid://b363daathbnrq" path="res://code/components/movement/enemy_movement.gd" id="2_4ra3w"]
+[ext_resource type="Script" uid="uid://b16b7v3qbpfee" path="res://code/enemies/enemy_attack.gd" id="3_4ra3w"]
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1609364648]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
+size = Vector2(140, 151)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1609364648 node_paths=PackedStringArray("area2d")]
+script = ExtResource("3_4ra3w")
+area2d = NodePath("hurtbox")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1538116938]
 
@@ -15,3 +21,9 @@ texture = ExtResource("1_md0e3")
 script = ExtResource("2_4ra3w")
 myself = NodePath("..")
 metadata/_custom_type_script = "uid://b363daathbnrq"
+
+[node name="hurtbox" type="Area2D" parent="." unique_id=1602096318]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1735350956]
+position = Vector2(-1, -5.5)
+shape = SubResource("RectangleShape2D_7otcp")

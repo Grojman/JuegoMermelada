@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://d0pffu5csr22" path="res://scenes/player.tscn" id="1_errlg"]
 [ext_resource type="Script" uid="uid://bqtv43e3hdmun" path="res://code/scenes/death_controller.gd" id="2_iyx0m"]
 [ext_resource type="PackedScene" uid="uid://b0tw8xoj6c65h" path="res://scenes/end_modal.tscn" id="3_74lek"]
+[ext_resource type="PackedScene" uid="uid://ctye70k6wushn" path="res://scenes/enemy.tscn" id="4_74lek"]
 
 [node name="Node" type="Node" unique_id=1514593426]
 
@@ -16,4 +17,11 @@ metadata/_custom_type_script = "uid://bqtv43e3hdmun"
 
 [node name="Control" parent="." unique_id=76201619 instance=ExtResource("3_74lek")]
 
+[node name="CharacterBody2D" parent="." unique_id=1609364648 instance=ExtResource("4_74lek")]
+position = Vector2(1292, 409)
+
+[node name="EnemyMovement" parent="CharacterBody2D" index="2" unique_id=1497489723 node_paths=PackedStringArray("player")]
+player = NodePath("../../player")
+
 [editable path="player"]
+[editable path="CharacterBody2D"]
