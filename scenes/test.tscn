@@ -1,7 +1,19 @@
 [gd_scene format=3 uid="uid://b5lndhi4g5qbv"]
 
 [ext_resource type="PackedScene" uid="uid://d0pffu5csr22" path="res://scenes/player.tscn" id="1_errlg"]
+[ext_resource type="Script" uid="uid://bqtv43e3hdmun" path="res://code/scenes/death_controller.gd" id="2_iyx0m"]
+[ext_resource type="PackedScene" uid="uid://b0tw8xoj6c65h" path="res://scenes/end_modal.tscn" id="3_74lek"]
 
 [node name="Node" type="Node" unique_id=1514593426]
 
-[node name="CharacterBody2D" parent="." unique_id=1100067023 instance=ExtResource("1_errlg")]
+[node name="player" parent="." unique_id=1100067023 instance=ExtResource("1_errlg")]
+
+[node name="DeathController" type="Node" parent="." unique_id=566937032 node_paths=PackedStringArray("component", "death_panel")]
+script = ExtResource("2_iyx0m")
+component = NodePath("../player/VidaJugador")
+death_panel = NodePath("../Control")
+metadata/_custom_type_script = "uid://bqtv43e3hdmun"
+
+[node name="Control" parent="." unique_id=76201619 instance=ExtResource("3_74lek")]
+
+[editable path="player"]
