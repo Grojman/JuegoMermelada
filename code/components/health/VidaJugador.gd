@@ -50,6 +50,7 @@ func recibirDaño(cantidad: int, puedeMatar: bool = true) -> void:
 	vidaCambiada.emit(vidaActual)
 
 	if vidaActual < 0 and not enNegativo:
+		print("A negativo")
 		enNegativo = true
 		tiempoDeVida = tiempoMaximoNegativo
 		entroEnNegativo.emit()
@@ -63,6 +64,7 @@ func curar(cantidad: int) -> void:
 	vidaCambiada.emit(vidaActual)
 
 	if vidaActual >= 0 and enNegativo:
+		print("A positivo")
 		enNegativo = false
 		salioDeNegativo.emit()
 
@@ -74,6 +76,7 @@ func esInvulnerable() -> bool:
 func morir() -> void:
 	if muerto:
 		return
+	print("Murio")
 	muerto = true
 	enNegativo = false
 	murio.emit()

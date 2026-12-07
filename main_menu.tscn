@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://djpvfr6y02j5s"]
+
+[ext_resource type="Script" uid="uid://cda6y2t4erb0o" path="res://code/main_menu.gd" id="1_06t4h"]
+
+[node name="Control" type="Control" unique_id=2079470655 node_paths=PackedStringArray("button_start", "button_exit")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06t4h")
+button_start = NodePath("Fondo/VBoxContainer/Button")
+button_exit = NodePath("Fondo/VBoxContainer/Button2")
+
+[node name="Fondo" type="Panel" parent="." unique_id=1776505822]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Fondo" unique_id=7223216]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.033
+anchor_top = 0.446
+anchor_right = 0.033
+anchor_bottom = 0.446
+offset_left = -0.01599884
+offset_top = -0.0079956055
+offset_right = 376.984
+offset_bottom = 236.992
+theme_override_constants/separation = 27
+alignment = 1
+
+[node name="Button" type="Button" parent="Fondo/VBoxContainer" unique_id=1741691933]
+layout_mode = 2
+text = "JUGAR"
+
+[node name="Button2" type="Button" parent="Fondo/VBoxContainer" unique_id=539557106]
+layout_mode = 2
+text = "SALIR
+"
