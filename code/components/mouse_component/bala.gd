@@ -17,13 +17,11 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	print("Bala: Direccion %d, Velocidad: %d", direccion, velocidad)
 	global_position += direccion * velocidad * delta
 
 
 func _on_impacto(body: Node) -> void:
 
-	var yo: Node = self
 	if is_instance_valid(lanzador) and (body == lanzador or body.is_ancestor_of(lanzador)):
 		return
 	if contenedor:

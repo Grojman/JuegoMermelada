@@ -15,7 +15,7 @@ func _ready() -> void:
 		var yo: Node = self
 		origen = yo as Node2D if yo is Node2D else get_parent() as Node2D
 	if efectos == null:
-		efectos = Components.find_node_by_type(get_parent(), EffectsGiver)
+		efectos = Components.find_node_by_type(get_parent(), EffectsGiver) as EffectsGiver
 
 
 func action(_delta: float) -> void:
@@ -25,10 +25,8 @@ func action(_delta: float) -> void:
 
 	var nueva_bala: Node2D = bala.instantiate()
 
-	var contenedor: EffectsContainer = Components.find_node_by_type(nueva_bala, EffectsContainer)
-	if contenedor == null:
-		contenedor = EffectsContainer.new()
-		nueva_bala.add_child(contenedor)
+	# Los efectos viajan en un EffectsContainer nuevo para cada bala
+	var contenedor := EffectsContainer.new()
 	if efectos:
 		efectos.prepare_container(contenedor)
 	if player_effects:
@@ -47,7 +45,7 @@ func action(_delta: float) -> void:
 		b.contenedor = contenedor
 
 	if(player != null):
-		print("ArmaDistancia: Player encontrado, aplicando daño de %d", life_drained)
+		print("ArmaDistancia: aplicando daño de %d" % life_drained)
 		var vida = Components.find_node_by_type(player, VidaJugador) as VidaJugador
 		if vida != null:
-			vida.recibirDaño(life_drained, true)
+			vida.recibirDaño(life_drained, false)
