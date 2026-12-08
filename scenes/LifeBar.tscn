@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://rxdtexxf7dt0"]
+
+[ext_resource type="Script" uid="uid://dh2r7t25fvme6" path="res://code/ui/life_ui/LifeBar.gd" id="1_q6k85"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wx6d6"]
+bg_color = Color(0.37727278, 0.1984328, 0.16924721, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvn3v"]
+bg_color = Color(0.8113844, 0.5164503, 0.4685744, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dd0h0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5or5t"]
+bg_color = Color(0.60352486, 0.045722164, 0.16041335, 1)
+
+[node name="LifeBar" type="Control" unique_id=1418555810 node_paths=PackedStringArray("life_bar", "secondary_life_bar")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 120.0
+offset_bottom = 12.0
+script = ExtResource("1_q6k85")
+life_bar = NodePath("Delantera")
+secondary_life_bar = NodePath("Trasera")
+
+[node name="Trasera" type="ProgressBar" parent="." unique_id=517237699]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_wx6d6")
+theme_override_styles/fill = SubResource("StyleBoxFlat_uvn3v")
+value = 100.0
+show_percentage = false
+
+[node name="Delantera" type="ProgressBar" parent="." unique_id=1296028902]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_dd0h0")
+theme_override_styles/fill = SubResource("StyleBoxFlat_5or5t")
+value = 81.7
+show_percentage = false

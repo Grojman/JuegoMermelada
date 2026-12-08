@@ -1,18 +1,7 @@
-class_name VidaEnemigo extends Node
+class_name VidaEnemigo extends Vida
 
-
-signal vidaCambiada(vidaActual: int)
-signal murio
-
-@export var vidaMaxima: int = 30
 @export var myself: Node
 
-var vidaActual: int
-var muerto: bool = false
-
-
-func _ready() -> void:
-	vidaActual = vidaMaxima
 
 
 func recibirDaño(cantidad: int, _puedeMatar: bool = true) -> void:
@@ -29,7 +18,6 @@ func recibirDaño(cantidad: int, _puedeMatar: bool = true) -> void:
 func morir() -> void:
 	if muerto:
 		return
-	muerto = true
-	murio.emit()
+	super()
 	if myself:
 		myself.queue_free()

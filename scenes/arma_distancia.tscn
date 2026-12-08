@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dybaen6dsn7rb" path="res://code/components/mouse_component/arma_distancia.gd" id="1_5575q"]
 [ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="1_uhcen"]
 [ext_resource type="Script" uid="uid://bp3bdj0nx17bp" path="res://code/components/attack_transmission/effects_giver.gd" id="2_5575q"]
-[ext_resource type="PackedScene" uid="uid://c6va5aet7mso3" path="res://bala.tscn" id="2_pox36"]
+[ext_resource type="PackedScene" uid="uid://c6va5aet7mso3" path="res://scenes/bala.tscn" id="2_pox36"]
 [ext_resource type="Script" uid="uid://bt2isbaly8ot1" path="res://code/components/attack_transmission/effects/drain_player_life.gd" id="5_e2gif"]
 [ext_resource type="Script" uid="uid://c8n80qes17dyu" path="res://code/components/attack_transmission/effects/damage_enemy.gd" id="6_fxibe"]
 

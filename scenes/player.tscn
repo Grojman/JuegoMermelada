@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://bo1qgd0wr764w" path="res://code/components/movement/player_movement.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="2_qhqgy"]
 [ext_resource type="Script" uid="uid://cbxiidsbpsqxt" path="res://code/components/health/VidaJugador.gd" id="3_qhqgy"]
-[ext_resource type="PackedScene" uid="uid://uoxeuelnb6n2" path="res://arma_distancia.tscn" id="4_dqkch"]
+[ext_resource type="PackedScene" uid="uid://uoxeuelnb6n2" path="res://scenes/arma_distancia.tscn" id="4_dqkch"]
+[ext_resource type="PackedScene" uid="uid://rxdtexxf7dt0" path="res://scenes/LifeBar.tscn" id="5_qlg0r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
 size = Vector2(136, 132)
@@ -36,3 +37,6 @@ metadata/_custom_type_script = "uid://cbxiidsbpsqxt"
 [node name="ArmaDistancia" parent="." unique_id=1174422915 node_paths=PackedStringArray("player", "origen") instance=ExtResource("4_dqkch")]
 player = NodePath("..")
 origen = NodePath("..")
+
+[node name="LifeBar" parent="." unique_id=1418555810 node_paths=PackedStringArray("objective") instance=ExtResource("5_qlg0r")]
+objective = NodePath("..")
