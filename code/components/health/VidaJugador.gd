@@ -33,6 +33,7 @@ func recibirDaño(cantidad: int, puedeMatar: bool = true) -> void:
 		if esInvulnerable():
 			return
 		tiempoInvulnerableRestante = tiempoInvulnerable
+		dañoRecibido.emit(cantidad, true)
 		vidaActual -= cantidad
 		vidaCambiada.emit(vidaActual)
 		# Un enemigo no te deja en negativo: te mata
@@ -40,6 +41,7 @@ func recibirDaño(cantidad: int, puedeMatar: bool = true) -> void:
 			morir()
 		return
 
+	dañoRecibido.emit(cantidad, false)
 	vidaActual -= cantidad
 	vidaCambiada.emit(vidaActual)
 

@@ -2,12 +2,10 @@ extends Control
 
 @export var life_bar: ProgressBar
 @export var secondary_life_bar: ProgressBar
-## Nodo que tiene el componente Vida. Si se deja vacío, se usa el padre.
+
 @export var objective: Node
 
-## Segundos que espera la barra secundaria antes de empezar a bajar.
 @export var retraso_secundaria: float = 0.5
-## Segundos que tarda la barra secundaria en bajar hasta la vida actual.
 @export var duracion_secundaria: float = 0.4
 
 var vida: Vida
@@ -40,7 +38,6 @@ func _on_vida_cambiada(vida_actual: int) -> void:
 		tween_secundaria.kill()
 
 	if vida_actual >= secondary_life_bar.value:
-		# Curación: la secundaria sube de golpe con la delantera
 		secondary_life_bar.value = vida_actual
 		return
 

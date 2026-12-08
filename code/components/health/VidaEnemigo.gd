@@ -4,10 +4,11 @@ class_name VidaEnemigo extends Vida
 
 
 
-func recibirDaño(cantidad: int, _puedeMatar: bool = true) -> void:
+func recibirDaño(cantidad: int, puedeMatar: bool = true) -> void:
 	if muerto or cantidad <= 0:
 		return
 
+	dañoRecibido.emit(cantidad, puedeMatar)
 	vidaActual = maxi(vidaActual - cantidad, 0)
 	vidaCambiada.emit(vidaActual)
 
