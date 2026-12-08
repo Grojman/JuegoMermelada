@@ -1,5 +1,9 @@
 class_name Modifier
 extends Node
 
+var coste_vida: float = 0
+var titulo: String = ""
+var descripcion: String = ""
+
 func modify(player: Node, spawner: EnemySpawner) -> void:
 	pass
