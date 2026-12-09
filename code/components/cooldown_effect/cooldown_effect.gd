@@ -1,7 +1,7 @@
 extends Node
 class_name CooldownEffect
 
-@export var cooldown: float = 1
+var cooldown: float = 1
 var enabled: bool = true
 var blocked: bool = false
 var timer: Timer
@@ -17,7 +17,7 @@ func try_action(delta: float) -> void:
 		action(delta)
 		blocked = true
 		timer.wait_time = cooldown
-		timer.start()	
+		timer.start()
 
 func action(delta: float) -> void:
 	pass

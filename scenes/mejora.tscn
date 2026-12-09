@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://chuhl2cpq561n"]
 
 [ext_resource type="Script" uid="uid://ctsfeci2txypp" path="res://code/ui/mejora_visual.gd" id="1_u3vyn"]
+[ext_resource type="FontFile" uid="uid://b4u1epcsn26yy" path="res://assets/fonts/Silkscreen/Silkscreen-Bold.ttf" id="2_hqmyq"]
+[ext_resource type="FontFile" uid="uid://d3kpm8ikg7vhd" path="res://assets/fonts/Silkscreen/Silkscreen-Regular.ttf" id="3_xm603"]
 
 [node name="Control" type="PanelContainer" unique_id=1560834759 node_paths=PackedStringArray("titulo", "descripcion", "coste")]
 anchors_preset = 15
@@ -25,9 +27,12 @@ size_flags_horizontal = 3
 
 [node name="Titulo" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=798338158]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_hqmyq")
 
 [node name="Descripcion" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=1169858221]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("3_xm603")
 
 [node name="Coste" type="Label" parent="HBoxContainer" unique_id=984092301]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_hqmyq")

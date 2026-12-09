@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://rxdtexxf7dt0" path="res://scenes/LifeBar.tscn" id="5_qlg0r"]
 [ext_resource type="PackedScene" uid="uid://dgi0ohd4fpnl8" path="res://scenes/melee_weapon.tscn" id="6_fjrip"]
 [ext_resource type="Script" uid="uid://bp3bdj0nx17bp" path="res://code/components/attack_transmission/effects_giver.gd" id="7_smehm"]
-[ext_resource type="Script" uid="uid://cj6wc7x4k0p4p" path="res://code/ui/floating_numbers.gd" id="8_smehm"]
+[ext_resource type="Script" uid="uid://b8kacqisle2e7" path="res://code/components/skill_component/dash_skill.gd" id="8_smehm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
 size = Vector2(136, 132)
@@ -58,13 +58,7 @@ metadata/_custom_type_script = "uid://bp3bdj0nx17bp"
 process_callback = 0
 position_smoothing_enabled = true
 
-[node name="FloatingNumbers" type="Control" parent="." unique_id=288007462 node_paths=PackedStringArray("vida")]
-layout_mode = 3
-anchors_preset = 0
-offset_left = -20.0
-offset_top = -119.0
-offset_right = 20.0
-offset_bottom = -79.0
+[node name="DashComponent" type="Node" parent="." unique_id=1824094340 node_paths=PackedStringArray("player")]
 script = ExtResource("8_smehm")
-vida = NodePath("../VidaJugador")
-metadata/_custom_type_script = "uid://cj6wc7x4k0p4p"
+player = NodePath("..")
+metadata/_custom_type_script = "uid://b8kacqisle2e7"

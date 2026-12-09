@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drh5av1ocba0l" path="res://code/ui/vendedor.gd" id="1_we4g8"]
 [ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="2_uwsy0"]
+[ext_resource type="FontFile" uid="uid://d3kpm8ikg7vhd" path="res://assets/fonts/Silkscreen/Silkscreen-Regular.ttf" id="3_uwsy0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_66gws"]
 size = Vector2(405, 326)
@@ -35,6 +36,7 @@ offset_left = -113.0
 offset_top = -99.0
 offset_right = 128.0
 offset_bottom = -76.0
+theme_override_fonts/font = ExtResource("3_uwsy0")
 text = "Pulsa nigga para abrir la tienda"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1818973653]
