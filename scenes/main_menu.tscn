@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://djpvfr6y02j5s"]
 
-[ext_resource type="Script" uid="uid://cda6y2t4erb0o" path="res://code/main_menu.gd" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://c8ld1llnalnsj" path="res://code/ui/main_menu.gd" id="1_l6cm7"]
 
 [node name="Control" type="Control" unique_id=2079470655 node_paths=PackedStringArray("button_start", "button_exit")]
 layout_mode = 3
@@ -9,7 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_06t4h")
+script = ExtResource("1_l6cm7")
 button_start = NodePath("Fondo/VBoxContainer/Button")
 button_exit = NodePath("Fondo/VBoxContainer/Button2")
 
