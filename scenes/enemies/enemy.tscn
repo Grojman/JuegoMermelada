@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://ctye70k6wushn"]
 
 [ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="1_md0e3"]
-[ext_resource type="Script" uid="uid://b363daathbnrq" path="res://code/components/movement/enemy_movement.gd" id="2_4ra3w"]
-[ext_resource type="Script" uid="uid://b16b7v3qbpfee" path="res://code/enemies/enemy_attack.gd" id="3_4ra3w"]
 [ext_resource type="Script" uid="uid://dvqr0g7rhvxc3" path="res://code/components/health/VidaEnemigo.gd" id="4_5uy6h"]
 [ext_resource type="PackedScene" uid="uid://rxdtexxf7dt0" path="res://scenes/LifeBar.tscn" id="5_c4w8v"]
 
@@ -12,9 +10,7 @@ size = Vector2(134, 139)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
 size = Vector2(140, 151)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1609364648 node_paths=PackedStringArray("area2d")]
-script = ExtResource("3_4ra3w")
-area2d = NodePath("hurtbox")
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1609364648]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1538116938]
 position = Vector2(1, -6.5)
@@ -23,11 +19,6 @@ shape = SubResource("RectangleShape2D_xwavj")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=45640364]
 modulate = Color(0.95445794, 3.6098063e-06, 1.347661e-06, 1)
 texture = ExtResource("1_md0e3")
-
-[node name="EnemyMovement" type="Node" parent="." unique_id=1497489723 node_paths=PackedStringArray("myself")]
-script = ExtResource("2_4ra3w")
-myself = NodePath("..")
-metadata/_custom_type_script = "uid://b363daathbnrq"
 
 [node name="hurtbox" type="Area2D" parent="." unique_id=1602096318]
 

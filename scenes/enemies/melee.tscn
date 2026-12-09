@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://edpit1py80b5"]
+
+[ext_resource type="PackedScene" uid="uid://ctye70k6wushn" path="res://scenes/enemies/enemy.tscn" id="1_4oy5d"]
+[ext_resource type="Script" uid="uid://21ksyswvd1s1" path="res://code/enemies/attack_types/ataque_distancia.gd" id="2_5y7kq"]
+[ext_resource type="Script" uid="uid://y17habp7batr" path="res://code/enemies/movement_types/movimiento_melee.gd" id="3_5y7kq"]
+
+[node name="CharacterBody2D" unique_id=1609364648 instance=ExtResource("1_4oy5d")]
+
+[node name="Sprite2D" parent="." index="1" unique_id=45640364]
+modulate = Color(0.4489498, 5.474873e-07, 1.4439226e-07, 1)
+
+[node name="AtaqueContacto" type="Node" parent="." index="5" unique_id=155725218 node_paths=PackedStringArray("hurtbox")]
+script = ExtResource("2_5y7kq")
+hurtbox = NodePath("../hurtbox")
+metadata/_custom_type_script = "uid://21ksyswvd1s1"
+
+[node name="MovimientoMelee" type="Node" parent="." index="6" unique_id=1067122665]
+script = ExtResource("3_5y7kq")
+speed = 100.0
+metadata/_custom_type_script = "uid://y17habp7batr"

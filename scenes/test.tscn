@@ -13,6 +13,7 @@ script = ExtResource("1_j5jx5")
 player = NodePath("player")
 
 [node name="player" parent="." unique_id=1100067023 instance=ExtResource("1_errlg")]
+position = Vector2(567, 298)
 
 [node name="DeathController" type="Node" parent="." unique_id=566937032 node_paths=PackedStringArray("component", "death_panel")]
 script = ExtResource("2_iyx0m")

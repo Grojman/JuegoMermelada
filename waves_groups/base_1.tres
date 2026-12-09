@@ -8,5 +8,4 @@
 script = ExtResource("1_bf4y7")
 enemies = ExtResource("1_pyuik")
 patron = ExtResource("2_111rd")
-retraso_inicio = 10.0
 metadata/_custom_type_script = "uid://bum3fh2fwgrx8"

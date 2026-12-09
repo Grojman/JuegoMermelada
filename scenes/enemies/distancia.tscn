@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bsnkl60lhd4k8"]
+
+[ext_resource type="PackedScene" uid="uid://ctye70k6wushn" path="res://scenes/enemies/enemy.tscn" id="1_7evmg"]
+[ext_resource type="Script" uid="uid://depjhb7mnymnn" path="res://code/enemies/movement_types/movimiento_distancia.gd" id="2_ogpxd"]
+
+[node name="CharacterBody2D" unique_id=1609364648 instance=ExtResource("1_7evmg")]
+
+[node name="Sprite2D" parent="." index="1" unique_id=45640364]
+modulate = Color(0.8823549, 0.40719715, 0.08108028, 1)
+
+[node name="MovimientoDistancia" type="Node" parent="." index="5" unique_id=1223332521]
+script = ExtResource("2_ogpxd")
+metadata/_custom_type_script = "uid://depjhb7mnymnn"

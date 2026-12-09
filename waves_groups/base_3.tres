@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="WaveGroup" format=3 uid="uid://dgl4j8vaocck8"]
 
-[ext_resource type="Resource" uid="uid://dtxnk1hbngm3i" path="res://waves/selections/fija_1.tres" id="1_xyx2p"]
+[ext_resource type="Resource" uid="uid://dkavq5s7lxqqa" path="res://waves/selections/fija_2.tres" id="1_xyx2p"]
 [ext_resource type="Resource" uid="uid://c7w56ni01kwij" path="res://patrones/patron_1.tres" id="2_xilpd"]
 [ext_resource type="Script" uid="uid://bum3fh2fwgrx8" path="res://code/enemies/waves_system/WaveGroup.gd" id="3_cb4ya"]
 
@@ -8,4 +8,5 @@
 script = ExtResource("3_cb4ya")
 enemies = ExtResource("1_xyx2p")
 patron = ExtResource("2_xilpd")
+retraso_inicio = 10.0
 metadata/_custom_type_script = "uid://bum3fh2fwgrx8"
