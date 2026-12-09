@@ -4,7 +4,9 @@
 [ext_resource type="Script" uid="uid://7ojtyhpvb74p" path="res://scenes/test.gd" id="1_j5jx5"]
 [ext_resource type="Script" uid="uid://bqtv43e3hdmun" path="res://code/scenes/death_controller.gd" id="2_iyx0m"]
 [ext_resource type="PackedScene" uid="uid://b0tw8xoj6c65h" path="res://scenes/end_modal.tscn" id="3_74lek"]
-[ext_resource type="PackedScene" uid="uid://ctye70k6wushn" path="res://scenes/enemy.tscn" id="4_74lek"]
+[ext_resource type="Script" uid="uid://djec87lpegq8v" path="res://code/enemies/enemy_spawner.gd" id="5_at5dv"]
+[ext_resource type="Script" uid="uid://nbj5neo28bxx" path="res://code/enemies/waves_system/wave.gd" id="6_jcd4p"]
+[ext_resource type="Resource" uid="uid://c4a5c8y0sduqe" path="res://waves/base_1.tres" id="7_uacia"]
 
 [node name="Node" type="Node" unique_id=1514593426 node_paths=PackedStringArray("player")]
 script = ExtResource("1_j5jx5")
@@ -20,11 +22,9 @@ metadata/_custom_type_script = "uid://bqtv43e3hdmun"
 
 [node name="Control" parent="." unique_id=76201619 instance=ExtResource("3_74lek")]
 
-[node name="CharacterBody2D" parent="." unique_id=1609364648 instance=ExtResource("4_74lek")]
-position = Vector2(1292, 409)
-
-[node name="EnemyMovement" parent="CharacterBody2D" index="2" unique_id=1497489723 node_paths=PackedStringArray("player")]
-player = NodePath("../../player")
+[node name="EnemySpawner" type="Node" parent="." unique_id=1163163853]
+script = ExtResource("5_at5dv")
+oleadas = Array[ExtResource("6_jcd4p")]([ExtResource("7_uacia")])
+metadata/_custom_type_script = "uid://djec87lpegq8v"
 
 [editable path="player"]
-[editable path="CharacterBody2D"]

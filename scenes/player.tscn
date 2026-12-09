@@ -14,7 +14,7 @@ size = Vector2(136, 132)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v5agg"]
 size = Vector2(93, 86)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1100067023]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1100067023 groups=["jugador"]]
 
 [node name="colisiones" type="CollisionShape2D" parent="." unique_id=181571105]
 position = Vector2(-2, -1)
