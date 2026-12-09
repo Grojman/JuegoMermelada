@@ -13,11 +13,13 @@ size = Vector2(118, 601.5)
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_7otcp"]
 points = PackedVector2Array(516, -226, 2, 0, 516, 194)
 
-[node name="MeleeWeapon" type="Node2D" unique_id=223877365 node_paths=PackedStringArray("self_giver", "weapon_area")]
+[node name="MeleeWeapon" type="Node2D" unique_id=223877365 node_paths=PackedStringArray("self_giver", "weapon_area", "normal_attack", "cool_attack")]
 scale = Vector2(0.5, 0.5)
 script = ExtResource("2_hwmam")
 self_giver = NodePath("EffectsGiver")
 weapon_area = NodePath("Area2D")
+normal_attack = NodePath("Area2D/normal_attack")
+cool_attack = NodePath("Area2D/cool_attack")
 mouse_button = 2
 cooldown = 0.4
 
@@ -45,10 +47,10 @@ metadata/_custom_type_script = "uid://6y5dpmteetct"
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=314626059]
+[node name="normal_attack" type="CollisionShape2D" parent="Area2D" unique_id=314626059]
 position = Vector2(244, -2)
 rotation = 1.5702195
 shape = SubResource("RectangleShape2D_7otcp")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1887981072]
+[node name="cool_attack" type="CollisionShape2D" parent="Area2D" unique_id=1887981072]
 shape = SubResource("ConvexPolygonShape2D_7otcp")
