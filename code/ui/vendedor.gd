@@ -9,22 +9,25 @@ var shop_loaded: bool = false
 var shop_showed: bool = false
 var closed: bool = false
 @export var show_duration: float = 0.5
-@export var options_amount: int = 3 
+@export var options_amount: int = 1
 @export var player: Node2D
 @export var player_spawn: Node2D
 @export var player_leave: Area2D
+@export var reroll_button: Button
 var used_this_time: Array[int] = []
 var all_the_foking_modifieres: Array[Modifier] = [
 	IncreaseSpeed.new(),
 	AddDamageToMeleeWeapon.new(),
 	IncreaseDistanciaArma.new()
 ]
+var the_foking_heal_modifier: Modifier = HealMaxModifier.new()
 const MODIFIER_SCENE: PackedScene = preload("res://scenes/mejora.tscn")
 
 func exit_shop(_a):
 	# guardar jugador
 	GameData.save_player(player)
 	# ir a la siguiente escena
+	get_tree().change_scene_to_file("res://scenes/test.tscn")
 	
 
 func _ready():	
@@ -37,10 +40,25 @@ func _ready():
 	player = GameData.player
 	player.position.x = player_spawn.position.x
 	player.position.y = player_spawn.position.y
+	
+	var mele = Components.find_node_by_type(player, MeleeWeapon) as MeleeWeapon
+	var distancia = Components.find_node_by_type(player, ArmaDistancia) as ArmaDistancia
+	
+	mele.enabled = false
+	distancia.enabled = false
+	
 	if GameData.used_modifiers.size() == 0:
 		for i in range(all_the_foking_modifieres.size()):
 			GameData.used_modifiers.append(false)
 	player_leave.body_entered.connect(exit_shop)
+	reroll_button.gui_input.connect(reroll)
+	
+
+func reroll(e) -> void:
+	if e is InputEventMouseButton:
+		if e.button_index == MouseButton.MOUSE_BUTTON_LEFT:
+			_load_shop()
+			reroll_button.disabled = true
 
 func _is_player(node: Node2D) -> bool:
 	return true
@@ -88,6 +106,8 @@ func close_shop():
 
 func _load_shop():
 	# hay que crear opciones dentro de la tienda para que cuando se elija uno pues eso
+	for i in options_container.get_children():
+		i.queue_free()
 	for a in range(options_amount):
 		var opcion = randi_range(0, all_the_foking_modifieres.size() - 1)
 		while GameData.used_modifiers[opcion] or used_this_time.has(opcion):
@@ -104,7 +124,13 @@ func _load_shop():
 		if visual.modificador.appear_once:
 			GameData.used_modifiers[opcion] = true
 		used_this_time.append(opcion)
+	var curar: MejoraCard = MODIFIER_SCENE.instantiate()
+	curar.modificador = the_foking_heal_modifier
+	curar.player = player
+	curar.escogido.connect(close_shop)
+	options_container.add_child(curar)
 	shop_loaded = true
+	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):

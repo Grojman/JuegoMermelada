@@ -5,17 +5,17 @@
 [ext_resource type="PackedScene" uid="uid://rxdtexxf7dt0" path="res://scenes/LifeBar.tscn" id="5_c4w8v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xwavj"]
-size = Vector2(134, 139)
+size = Vector2(68, 74)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
-size = Vector2(140, 151)
+size = Vector2(102, 96)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1609364648]
 collision_layer = 2
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1538116938]
-position = Vector2(1, -6.5)
+position = Vector2(-3, 0)
 shape = SubResource("RectangleShape2D_xwavj")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=45640364]
@@ -26,7 +26,7 @@ texture = ExtResource("1_md0e3")
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1735350956]
-position = Vector2(-1, -5.5)
+position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_7otcp")
 
 [node name="VidaEnemigo" type="Node" parent="." unique_id=1400455401 node_paths=PackedStringArray("myself")]

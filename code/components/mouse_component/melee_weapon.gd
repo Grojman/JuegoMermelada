@@ -6,7 +6,7 @@ class_name MeleeWeapon
 @export var self_giver: EffectsGiver
 @export var weapon_area: Area2D
 var animation_timer: Timer
-var animation_duration: float = 1
+var animation_duration: float = 0.05
 
 func _ready() -> void:
 	super._ready()
@@ -19,7 +19,7 @@ func _ready() -> void:
 func action(delta: float) -> void:
 	print('APLICAR ANIMACION')
 	animation_timer.start()
-	
+
 func _melee_attack() -> void:
 	print('ATAQUE')
 	var bodies = weapon_area.get_overlapping_bodies()

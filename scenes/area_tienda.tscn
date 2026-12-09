@@ -11,15 +11,16 @@ size = Vector2(405, 326)
 
 [node name="Node2D" type="Node2D" unique_id=859018257]
 
-[node name="vendedor" type="Node2D" parent="." unique_id=589197236 node_paths=PackedStringArray("trigger", "label", "menu", "options_container", "player_spawn", "player_leave")]
+[node name="vendedor" type="Node2D" parent="." unique_id=589197236 node_paths=PackedStringArray("trigger", "label", "menu", "options_container", "player_spawn", "player_leave", "reroll_button")]
 position = Vector2(624, 305)
 script = ExtResource("1_we4g8")
 trigger = NodePath("AreaTrigger")
 label = NodePath("Label")
 menu = NodePath("../CanvasLayer/Control")
-options_container = NodePath("../CanvasLayer/Control/VBoxContainer")
+options_container = NodePath("../CanvasLayer/Control/VBoxContainer/options_container")
 player_spawn = NodePath("../PlayerSpawnPosition")
 player_leave = NodePath("../PlayerLeave")
+reroll_button = NodePath("../CanvasLayer/Control/VBoxContainer/Button")
 
 [node name="AreaTrigger" type="Area2D" parent="vendedor" unique_id=1248843033]
 
@@ -48,10 +49,33 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control" unique_id=1993217104]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control" unique_id=933526179]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer" unique_id=1972475603]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_uwsy0")
+theme_override_font_sizes/font_size = 64
+text = "Choose the next upgrade"
+horizontal_alignment = 1
+
+[node name="options_container" type="HBoxContainer" parent="CanvasLayer/Control/VBoxContainer" unique_id=315013059]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/VBoxContainer" unique_id=1490103944]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_uwsy0")
+theme_override_font_sizes/font_size = 32
+text = "rerroll"
 
 [node name="PlayerSpawnPosition" type="Node2D" parent="." unique_id=1264798792]
 position = Vector2(71, 308)

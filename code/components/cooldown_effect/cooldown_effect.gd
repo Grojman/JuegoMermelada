@@ -1,7 +1,7 @@
-extends Node
+extends Node2D
 class_name CooldownEffect
 
-var cooldown: float = 1
+@export var cooldown: float = 1
 var enabled: bool = true
 var blocked: bool = false
 var timer: Timer

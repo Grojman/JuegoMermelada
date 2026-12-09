@@ -21,11 +21,11 @@ fuerza_separacion = 10.0
 speed = 150.0
 metadata/_custom_type_script = "uid://depjhb7mnymnn"
 
-[node name="AtaqueDistancia" type="Node" parent="." index="6" unique_id=641170091 node_paths=PackedStringArray("efectos")]
+[node name="AtaqueDistancia" type="Node2D" parent="." index="6" unique_id=760710168 node_paths=PackedStringArray("efectos", "myself")]
 script = ExtResource("3_ua0d3")
 bala = ExtResource("4_ck4g0")
 efectos = NodePath("../EffectsGiver")
-metadata/_custom_type_script = "uid://21ksyswvd1s1"
+myself = NodePath("..")
 
 [node name="Bala" parent="." index="7" unique_id=693423990 instance=ExtResource("4_ck4g0")]
 collision_layer = 1

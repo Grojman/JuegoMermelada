@@ -13,7 +13,7 @@ signal escogido()
 func _ready():
 	titulo.text = modificador.titulo
 	descripcion.text = modificador.descripcion
-	coste.text = "-" + str(modificador.coste_vida)
+	coste.text = "%+d" % -modificador.coste_vida + " max health"
 
 func _gui_input(event):
 	if event is InputEventMouseButton:

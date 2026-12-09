@@ -5,11 +5,12 @@
 [ext_resource type="Script" uid="uid://bp3bdj0nx17bp" path="res://code/components/attack_transmission/effects_giver.gd" id="2_5575q"]
 [ext_resource type="PackedScene" uid="uid://c6va5aet7mso3" path="res://scenes/bala.tscn" id="2_pox36"]
 [ext_resource type="Script" uid="uid://bt2isbaly8ot1" path="res://code/components/attack_transmission/effects/drain_player_life.gd" id="5_e2gif"]
-[ext_resource type="Script" uid="uid://c8n80qes17dyu" path="res://code/components/attack_transmission/effects/damage_enemy.gd" id="6_fxibe"]
+[ext_resource type="Script" uid="uid://cl6xe8greb4s7" path="res://code/components/attack_transmission/effects/damage_enemy_based_health.gd" id="6_b62m5"]
 
-[node name="ArmaDistancia" type="Node2D" unique_id=1174422915]
+[node name="ArmaDistancia" type="Node2D" unique_id=1174422915 node_paths=PackedStringArray("efectos")]
 script = ExtResource("1_5575q")
 bala = ExtResource("2_pox36")
+efectos = NodePath("EffectsGiver")
 mouse_button = 1
 cooldown = 0.2
 
@@ -20,12 +21,12 @@ texture = ExtResource("1_uhcen")
 
 [node name="EffectsGiver" type="Node" parent="." unique_id=1449195390 node_paths=PackedStringArray("defaultEffects")]
 script = ExtResource("2_5575q")
-defaultEffects = [NodePath("DamageEnemy")]
+defaultEffects = [NodePath("DamageEnemyBasedHealth"), NodePath("DrainPlayerLife")]
 metadata/_custom_type_script = "uid://bp3bdj0nx17bp"
 
 [node name="DrainPlayerLife" type="Node" parent="EffectsGiver" unique_id=478409135]
 script = ExtResource("5_e2gif")
 
-[node name="DamageEnemy" type="Node" parent="EffectsGiver" unique_id=1877631046]
-script = ExtResource("6_fxibe")
-metadata/_custom_type_script = "uid://c8n80qes17dyu"
+[node name="DamageEnemyBasedHealth" type="Node" parent="EffectsGiver" unique_id=1129400310]
+script = ExtResource("6_b62m5")
+metadata/_custom_type_script = "uid://cl6xe8greb4s7"
