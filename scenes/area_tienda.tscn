@@ -6,10 +6,19 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_66gws"]
 size = Vector2(405, 326)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
+
 [node name="Node2D" type="Node2D" unique_id=859018257]
 
-[node name="vendedor" type="Node2D" parent="." unique_id=589197236]
+[node name="vendedor" type="Node2D" parent="." unique_id=589197236 node_paths=PackedStringArray("trigger", "label", "menu", "options_container", "player_spawn", "player_leave")]
+position = Vector2(624, 305)
 script = ExtResource("1_we4g8")
+trigger = NodePath("AreaTrigger")
+label = NodePath("Label")
+menu = NodePath("../CanvasLayer/Control")
+options_container = NodePath("../CanvasLayer/Control/VBoxContainer")
+player_spawn = NodePath("../PlayerSpawnPosition")
+player_leave = NodePath("../PlayerLeave")
 
 [node name="AreaTrigger" type="Area2D" parent="vendedor" unique_id=1248843033]
 
@@ -21,14 +30,32 @@ shape = SubResource("RectangleShape2D_66gws")
 texture = ExtResource("2_uwsy0")
 
 [node name="Label" type="Label" parent="vendedor" unique_id=306346343]
+visible = false
 offset_left = -113.0
 offset_top = -99.0
 offset_right = 128.0
 offset_bottom = -76.0
 text = "Pulsa nigga para abrir la tienda"
 
-[node name="Control" type="Control" parent="." unique_id=1476281637]
-layout_mode = 3
-anchors_preset = 0
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1818973653]
+
+[node name="Control" type="Panel" parent="CanvasLayer" unique_id=1643191117]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control" unique_id=1993217104]
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="PlayerSpawnPosition" type="Node2D" parent="." unique_id=1264798792]
+position = Vector2(71, 308)
+
+[node name="PlayerLeave" type="Area2D" parent="." unique_id=1771443934]
+position = Vector2(1133, 328)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerLeave" unique_id=437527251]
+shape = SubResource("RectangleShape2D_7otcp")

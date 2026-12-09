@@ -3,15 +3,44 @@ extends Node2D
 @export var trigger: Area2D
 @export var label: Label
 @export var menu: Control
+@export var options_container : Control
 var player_in: bool = false
 var shop_loaded: bool = false
 var shop_showed: bool = false
-@export var show_duration: float = 2
+var closed: bool = false
+@export var show_duration: float = 0.5
+@export var options_amount: int = 3
+@export var player: Node2D
+@export var player_spawn: Node2D
+@export var player_leave: Area2D
+var used_this_time: Array[int] = []
+var all_the_foking_modifieres: Array[Modifier] = [
+	IncreaseSpeed.new(),
+	AddDamageToMeleeWeapon.new(),
+	IncreaseDistanciaArma.new()
+]
+const MODIFIER_SCENE: PackedScene = preload("res://scenes/mejora.tscn")
 
-func _ready():
+func exit_shop():
+	# guardar jugador
+	GameData.save_player(player)
+	# ir a la siguiente escena
+	
+
+func _ready():	
 	trigger.body_entered.connect(_on_body)
 	trigger.body_exited.connect(_on_body_leave)
 	menu.position.y = get_viewport_rect().size.y
+	# cargar el jugador desde game data
+	var r = get_tree().root
+	GameData.player.reparent(r)
+	player = GameData.player
+	player.position.x = player_spawn.position.x
+	player.position.y = player_spawn.position.y
+	if GameData.used_modifiers.size() == 0:
+		for i in range(all_the_foking_modifieres.size()):
+			GameData.used_modifiers.append(false)
+	player_leave.body_entered.connect(exit_shop)
 
 func _is_player(node: Node2D) -> bool:
 	return true
@@ -25,13 +54,13 @@ func _on_body(body: Node2D):
 	update_label()
 
 func update_label():
-	label.visible = player_in
+	label.visible = player_in and not closed
 
 func _show_shop():
 	var tween = create_tween()
 
 	tween.tween_property(
-		self,
+		menu,
 		"position:y",
 		0,
 		show_duration
@@ -43,7 +72,7 @@ func hide_shop():
 	var tween = create_tween()
 
 	tween.tween_property(
-		self,
+		menu,
 		"position:y",
 		get_viewport_rect().size.y,
 		show_duration
@@ -53,14 +82,33 @@ func hide_shop():
 	
 	shop_showed = false
 
+func close_shop():
+	hide_shop()
+	closed = true
 
 func _load_shop():
 	# hay que crear opciones dentro de la tienda para que cuando se elija uno pues eso
+	for a in range(options_amount):
+		var opcion = randi_range(0, all_the_foking_modifieres.size() - 1)
+		while GameData.used_modifiers[opcion] or used_this_time.has(opcion):
+			if opcion == all_the_foking_modifieres.size() -1:
+				opcion = 0
+			else:
+				opcion += 1
+		var visual: MejoraCard = MODIFIER_SCENE.instantiate()
+		visual.modificador = all_the_foking_modifieres[opcion]
+		visual.player = player
+		visual.escogido.connect(close_shop)
+		print('Nueva opcion')
+		options_container.add_child(visual)
+		if visual.modificador.appear_once:
+			GameData.used_modifiers[opcion] = true
+		used_this_time.append(opcion)
 	shop_loaded = true
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	if Input.is_key_pressed(KEY_E) and player_in:
+	if Input.is_key_pressed(KEY_E) and player_in and not closed:
 		if not shop_loaded:
 			_load_shop()
 		_show_shop()

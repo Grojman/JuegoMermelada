@@ -9,17 +9,15 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
 size = Vector2(118, 118)
 
-[node name="MeleeWeapon" type="Node2D" unique_id=223877365]
+[node name="MeleeWeapon" type="Node2D" unique_id=223877365 node_paths=PackedStringArray("self_giver", "weapon_area")]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("2_hwmam")
+self_giver = NodePath("EffectsGiver")
+weapon_area = NodePath("Area2D")
+mouse_button = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1355613944]
 texture = ExtResource("1_jb5wq")
-
-[node name="MeleeWeapon" type="Node" parent="." unique_id=737162756 node_paths=PackedStringArray("self_giver", "weapon_area")]
-script = ExtResource("2_hwmam")
-self_giver = NodePath("../EffectsGiver")
-weapon_area = NodePath("../Area2D")
-mouse_button = 2
-metadata/_custom_type_script = "uid://driv0el70jv84"
 
 [node name="EffectsGiver" type="Node" parent="." unique_id=13613097 node_paths=PackedStringArray("defaultEffects")]
 script = ExtResource("3_wefea")

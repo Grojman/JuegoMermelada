@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://b5lndhi4g5qbv"]
 
 [ext_resource type="PackedScene" uid="uid://d0pffu5csr22" path="res://scenes/player.tscn" id="1_errlg"]
+[ext_resource type="Script" uid="uid://7ojtyhpvb74p" path="res://scenes/test.gd" id="1_j5jx5"]
 [ext_resource type="Script" uid="uid://bqtv43e3hdmun" path="res://code/scenes/death_controller.gd" id="2_iyx0m"]
 [ext_resource type="PackedScene" uid="uid://b0tw8xoj6c65h" path="res://scenes/end_modal.tscn" id="3_74lek"]
 [ext_resource type="PackedScene" uid="uid://ctye70k6wushn" path="res://scenes/enemy.tscn" id="4_74lek"]
 
-[node name="Node" type="Node" unique_id=1514593426]
+[node name="Node" type="Node" unique_id=1514593426 node_paths=PackedStringArray("player")]
+script = ExtResource("1_j5jx5")
+player = NodePath("player")
 
 [node name="player" parent="." unique_id=1100067023 instance=ExtResource("1_errlg")]
 

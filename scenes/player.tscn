@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://cbxiidsbpsqxt" path="res://code/components/health/VidaJugador.gd" id="3_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://uoxeuelnb6n2" path="res://scenes/arma_distancia.tscn" id="4_dqkch"]
 [ext_resource type="PackedScene" uid="uid://rxdtexxf7dt0" path="res://scenes/LifeBar.tscn" id="5_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://dgi0ohd4fpnl8" path="res://scenes/melee_weapon.tscn" id="6_fjrip"]
+[ext_resource type="Script" uid="uid://bp3bdj0nx17bp" path="res://code/components/attack_transmission/effects_giver.gd" id="7_smehm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
 size = Vector2(136, 132)
@@ -40,3 +42,12 @@ origen = NodePath("..")
 
 [node name="LifeBar" parent="." unique_id=1418555810 node_paths=PackedStringArray("objective") instance=ExtResource("5_qlg0r")]
 objective = NodePath("..")
+
+[node name="MeleeWeapon" parent="." unique_id=223877365 node_paths=PackedStringArray("player", "player_giver") instance=ExtResource("6_fjrip")]
+position = Vector2(86, 5)
+player = NodePath("..")
+player_giver = NodePath("../EffectsGiver")
+
+[node name="EffectsGiver" type="Node" parent="." unique_id=228755288]
+script = ExtResource("7_smehm")
+metadata/_custom_type_script = "uid://bp3bdj0nx17bp"

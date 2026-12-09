@@ -13,10 +13,12 @@ func _ready() -> void:
 	animation_timer = Timer.new()
 	animation_timer.wait_time = animation_duration
 	animation_timer.timeout.connect(_melee_attack)
+	animation_timer.one_shot = true
+	add_child(animation_timer)
 
 func action(delta: float) -> void:
 	print('APLICAR ANIMACION')
-	timer.start()
+	animation_timer.start()
 	
 func _melee_attack() -> void:
 	print('ATAQUE')
