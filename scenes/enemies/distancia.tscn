@@ -2,6 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://ctye70k6wushn" path="res://scenes/enemies/enemy.tscn" id="1_7evmg"]
 [ext_resource type="Script" uid="uid://depjhb7mnymnn" path="res://code/enemies/movement_types/movimiento_distancia.gd" id="2_ogpxd"]
+[ext_resource type="Script" uid="uid://21ksyswvd1s1" path="res://code/enemies/attack_types/ataque_distancia.gd" id="3_ua0d3"]
+[ext_resource type="PackedScene" uid="uid://o7a7lk8p2vo8" path="res://scenes/enemies/bala_enemigo.tscn" id="4_ck4g0"]
+[ext_resource type="Script" uid="uid://bp3bdj0nx17bp" path="res://code/components/attack_transmission/effects_giver.gd" id="5_ck4g0"]
+[ext_resource type="Script" uid="uid://bknsydb4nehw7" path="res://code/components/attack_transmission/effects/damage_player.gd" id="6_dnrcf"]
 
 [node name="CharacterBody2D" unique_id=1609364648 instance=ExtResource("1_7evmg")]
 
@@ -10,4 +14,26 @@ modulate = Color(0.8823549, 0.40719715, 0.08108028, 1)
 
 [node name="MovimientoDistancia" type="Node" parent="." index="5" unique_id=1223332521]
 script = ExtResource("2_ogpxd")
+retraso_huida = 0.1
+velocidad_huida = 0.611
+radio_separacion = 275.5
+fuerza_separacion = 10.0
+speed = 150.0
 metadata/_custom_type_script = "uid://depjhb7mnymnn"
+
+[node name="AtaqueDistancia" type="Node" parent="." index="6" unique_id=641170091 node_paths=PackedStringArray("efectos")]
+script = ExtResource("3_ua0d3")
+bala = ExtResource("4_ck4g0")
+efectos = NodePath("../EffectsGiver")
+metadata/_custom_type_script = "uid://21ksyswvd1s1"
+
+[node name="Bala" parent="." index="7" unique_id=693423990 instance=ExtResource("4_ck4g0")]
+collision_layer = 1
+
+[node name="EffectsGiver" type="Node" parent="." index="8" unique_id=1553596496 node_paths=PackedStringArray("defaultEffects")]
+script = ExtResource("5_ck4g0")
+defaultEffects = [NodePath("DamagePlayer")]
+metadata/_custom_type_script = "uid://bp3bdj0nx17bp"
+
+[node name="DamagePlayer" type="Node" parent="EffectsGiver" index="0" unique_id=613803827]
+script = ExtResource("6_dnrcf")

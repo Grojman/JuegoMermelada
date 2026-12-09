@@ -11,6 +11,8 @@ size = Vector2(134, 139)
 size = Vector2(140, 151)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1609364648]
+collision_layer = 2
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1538116938]
 position = Vector2(1, -6.5)
@@ -21,6 +23,7 @@ modulate = Color(0.95445794, 3.6098063e-06, 1.347661e-06, 1)
 texture = ExtResource("1_md0e3")
 
 [node name="hurtbox" type="Area2D" parent="." unique_id=1602096318]
+collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=1735350956]
 position = Vector2(-1, -5.5)

@@ -18,14 +18,16 @@ position = Vector2(567, 298)
 [node name="DeathController" type="Node" parent="." unique_id=566937032 node_paths=PackedStringArray("component", "death_panel")]
 script = ExtResource("2_iyx0m")
 component = NodePath("../player/VidaJugador")
-death_panel = NodePath("../Control")
+death_panel = NodePath("../CanvasLayer/Control")
 metadata/_custom_type_script = "uid://bqtv43e3hdmun"
-
-[node name="Control" parent="." unique_id=76201619 instance=ExtResource("3_74lek")]
 
 [node name="EnemySpawner" type="Node" parent="." unique_id=1163163853]
 script = ExtResource("5_at5dv")
 oleadas = Array[ExtResource("6_jcd4p")]([ExtResource("7_uacia")])
 metadata/_custom_type_script = "uid://djec87lpegq8v"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=136454402]
+
+[node name="Control" parent="CanvasLayer" unique_id=76201619 instance=ExtResource("3_74lek")]
 
 [editable path="player"]

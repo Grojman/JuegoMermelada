@@ -5,9 +5,10 @@ class_name MovimientoEnemigo extends MovementController
 
 @export_group("Separación")
 ## Distancia a la que empieza a apartarse de otros enemigos (0 = desactivado).
-@export var radio_separacion: float = 120.0
+## Que sea algo mayor que el tamaño del enemigo para que no lleguen a solaparse.
+@export var radio_separacion: float = 180.0
 ## Cuánto pesa apartarse frente a moverse hacia su objetivo.
-@export var fuerza_separacion: float = 1.0
+@export var fuerza_separacion: float = 2.5
 
 const GRUPO_ENEMIGOS := "enemigos"
 

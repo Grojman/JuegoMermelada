@@ -15,6 +15,7 @@ size = Vector2(136, 132)
 size = Vector2(93, 86)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1100067023 groups=["jugador"]]
+collision_mask = 4
 
 [node name="colisiones" type="CollisionShape2D" parent="." unique_id=181571105]
 position = Vector2(-2, -1)
@@ -51,3 +52,7 @@ player_giver = NodePath("../EffectsGiver")
 [node name="EffectsGiver" type="Node" parent="." unique_id=228755288]
 script = ExtResource("7_smehm")
 metadata/_custom_type_script = "uid://bp3bdj0nx17bp"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=395218817]
+process_callback = 0
+position_smoothing_enabled = true
