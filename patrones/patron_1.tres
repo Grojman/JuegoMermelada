@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PatronCirculo" format=3 uid="uid://c7w56ni01kwij"]
+
+[ext_resource type="Script" uid="uid://fqodq6ikbfxp" path="res://code/enemies/waves_system/patrones/PatronCirculo.gd" id="1_0pvpu"]
+
+[resource]
+script = ExtResource("1_0pvpu")
+metadata/_custom_type_script = "uid://fqodq6ikbfxp"

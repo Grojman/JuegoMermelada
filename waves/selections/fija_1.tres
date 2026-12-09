@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SeleccionFija" format=3 uid="uid://dtxnk1hbngm3i"]
+
+[ext_resource type="Script" uid="uid://builvbx82ktr" path="res://code/enemies/waves_system/SeleccionFija.gd" id="1_4mwog"]
+[ext_resource type="PackedScene" uid="uid://ctye70k6wushn" path="res://scenes/enemy.tscn" id="1_slq55"]
+
+[resource]
+script = ExtResource("1_4mwog")
+enemigos = Dictionary[PackedScene, int]({
+ExtResource("1_slq55"): 3
+})
+metadata/_custom_type_script = "uid://builvbx82ktr"

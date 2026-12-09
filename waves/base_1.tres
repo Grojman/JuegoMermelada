@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Wave" format=3 uid="uid://c4a5c8y0sduqe"]
+
+[ext_resource type="Script" uid="uid://bum3fh2fwgrx8" path="res://code/enemies/waves_system/WaveGroup.gd" id="1_2xupg"]
+[ext_resource type="Script" uid="uid://nbj5neo28bxx" path="res://code/enemies/waves_system/wave.gd" id="2_4gxrg"]
+[ext_resource type="Resource" uid="uid://d3rv7t7yjeqp8" path="res://waves_groups/base_1.tres" id="2_x56w4"]
+[ext_resource type="Resource" uid="uid://c77udme87cu3p" path="res://waves_groups/base_2.tres" id="3_jkjh7"]
+[ext_resource type="Resource" uid="uid://dgl4j8vaocck8" path="res://waves_groups/base_3.tres" id="4_imlwb"]
+
+[resource]
+script = ExtResource("2_4gxrg")
+groups = Array[ExtResource("1_2xupg")]([ExtResource("2_x56w4"), ExtResource("3_jkjh7"), ExtResource("4_imlwb")])
+metadata/_custom_type_script = "uid://nbj5neo28bxx"
