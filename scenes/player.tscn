@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d0pffu5csr22"]
 
 [ext_resource type="Script" uid="uid://bo1qgd0wr764w" path="res://code/components/movement/player_movement.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://c5lj56wgjnc63" path="res://scenes/player.gd" id="1_smehm"]
 [ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="2_qhqgy"]
 [ext_resource type="Script" uid="uid://cbxiidsbpsqxt" path="res://code/components/health/VidaJugador.gd" id="3_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://uoxeuelnb6n2" path="res://scenes/arma_distancia.tscn" id="4_dqkch"]
@@ -8,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dgi0ohd4fpnl8" path="res://scenes/melee_weapon.tscn" id="6_fjrip"]
 [ext_resource type="Script" uid="uid://bp3bdj0nx17bp" path="res://code/components/attack_transmission/effects_giver.gd" id="7_smehm"]
 [ext_resource type="Script" uid="uid://b8kacqisle2e7" path="res://code/components/skill_component/dash_skill.gd" id="8_smehm"]
+[ext_resource type="Script" uid="uid://cj6wc7x4k0p4p" path="res://code/ui/floating_numbers.gd" id="10_y4r1p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
 size = Vector2(136, 132)
@@ -15,8 +17,10 @@ size = Vector2(136, 132)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v5agg"]
 size = Vector2(93, 86)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1100067023 groups=["jugador"]]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1100067023 node_paths=PackedStringArray("mele") groups=["jugador"]]
 collision_mask = 4
+script = ExtResource("1_smehm")
+mele = NodePath("PivotMelee")
 
 [node name="colisiones" type="CollisionShape2D" parent="." unique_id=181571105]
 position = Vector2(-2, -1)
@@ -45,11 +49,6 @@ origen = NodePath("..")
 [node name="LifeBar" parent="." unique_id=1418555810 node_paths=PackedStringArray("objective") instance=ExtResource("5_qlg0r")]
 objective = NodePath("..")
 
-[node name="MeleeWeapon" parent="." unique_id=223877365 node_paths=PackedStringArray("player", "player_giver") instance=ExtResource("6_fjrip")]
-position = Vector2(86, 5)
-player = NodePath("..")
-player_giver = NodePath("../EffectsGiver")
-
 [node name="EffectsGiver" type="Node" parent="." unique_id=228755288]
 script = ExtResource("7_smehm")
 metadata/_custom_type_script = "uid://bp3bdj0nx17bp"
@@ -58,7 +57,25 @@ metadata/_custom_type_script = "uid://bp3bdj0nx17bp"
 process_callback = 0
 position_smoothing_enabled = true
 
-[node name="DashComponent" type="Node" parent="." unique_id=1824094340 node_paths=PackedStringArray("player")]
+[node name="DashComponent" type="Node2D" parent="." unique_id=94554042 node_paths=PackedStringArray("player")]
 script = ExtResource("8_smehm")
 player = NodePath("..")
-metadata/_custom_type_script = "uid://b8kacqisle2e7"
+cooldown = 0.4
+
+[node name="PivotMelee" type="Node2D" parent="." unique_id=640892971]
+
+[node name="MeleeWeapon" parent="PivotMelee" unique_id=223877365 node_paths=PackedStringArray("player", "player_giver") instance=ExtResource("6_fjrip")]
+position = Vector2(86, 5)
+player = NodePath("../..")
+player_giver = NodePath("../../EffectsGiver")
+
+[node name="FloatingNumbers" type="Control" parent="." unique_id=1296398617 node_paths=PackedStringArray("vida")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -19.0
+offset_top = -105.0
+offset_right = 21.0
+offset_bottom = -65.0
+script = ExtResource("10_y4r1p")
+vida = NodePath("../VidaJugador")
+metadata/_custom_type_script = "uid://cj6wc7x4k0p4p"
