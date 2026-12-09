@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://rxdtexxf7dt0" path="res://scenes/LifeBar.tscn" id="5_qlg0r"]
 [ext_resource type="PackedScene" uid="uid://dgi0ohd4fpnl8" path="res://scenes/melee_weapon.tscn" id="6_fjrip"]
 [ext_resource type="Script" uid="uid://bp3bdj0nx17bp" path="res://code/components/attack_transmission/effects_giver.gd" id="7_smehm"]
+[ext_resource type="Script" uid="uid://b8kacqisle2e7" path="res://code/components/skill_component/dash_skill.gd" id="8_smehm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
 size = Vector2(136, 132)
@@ -56,3 +57,8 @@ metadata/_custom_type_script = "uid://bp3bdj0nx17bp"
 [node name="Camera2D" type="Camera2D" parent="." unique_id=395218817]
 process_callback = 0
 position_smoothing_enabled = true
+
+[node name="DashComponent" type="Node" parent="." unique_id=1824094340 node_paths=PackedStringArray("player")]
+script = ExtResource("8_smehm")
+player = NodePath("..")
+metadata/_custom_type_script = "uid://b8kacqisle2e7"

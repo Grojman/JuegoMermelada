@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bp3bdj0nx17bp" path="res://code/components/attack_transmission/effects_giver.gd" id="3_wefea"]
 [ext_resource type="Script" uid="uid://c8n80qes17dyu" path="res://code/components/attack_transmission/effects/damage_enemy.gd" id="4_hwmam"]
 [ext_resource type="Script" uid="uid://tfag5qmxddra" path="res://code/components/attack_transmission/effects/healh_effect_melee.gd" id="5_wefea"]
+[ext_resource type="Script" uid="uid://6y5dpmteetct" path="res://code/components/attack_transmission/effects/knocback.gd" id="6_xyy1d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
 size = Vector2(118, 118)
@@ -21,7 +22,7 @@ texture = ExtResource("1_jb5wq")
 
 [node name="EffectsGiver" type="Node" parent="." unique_id=13613097 node_paths=PackedStringArray("defaultEffects")]
 script = ExtResource("3_wefea")
-defaultEffects = [NodePath("DamageEnemy"), NodePath("HealEffectMelee")]
+defaultEffects = [NodePath("DamageEnemy"), NodePath("HealEffectMelee"), NodePath("Knockback")]
 metadata/_custom_type_script = "uid://bp3bdj0nx17bp"
 
 [node name="DamageEnemy" type="Node" parent="EffectsGiver" unique_id=316228644]
@@ -31,6 +32,10 @@ metadata/_custom_type_script = "uid://c8n80qes17dyu"
 [node name="HealEffectMelee" type="Node" parent="EffectsGiver" unique_id=1689776817]
 script = ExtResource("5_wefea")
 metadata/_custom_type_script = "uid://tfag5qmxddra"
+
+[node name="Knockback" type="Node" parent="EffectsGiver" unique_id=1564897179]
+script = ExtResource("6_xyy1d")
+metadata/_custom_type_script = "uid://6y5dpmteetct"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=342626598]
 collision_layer = 0

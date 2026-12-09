@@ -9,7 +9,7 @@ var shop_loaded: bool = false
 var shop_showed: bool = false
 var closed: bool = false
 @export var show_duration: float = 0.5
-@export var options_amount: int = 3
+@export var options_amount: int = 3 
 @export var player: Node2D
 @export var player_spawn: Node2D
 @export var player_leave: Area2D
@@ -21,7 +21,7 @@ var all_the_foking_modifieres: Array[Modifier] = [
 ]
 const MODIFIER_SCENE: PackedScene = preload("res://scenes/mejora.tscn")
 
-func exit_shop():
+func exit_shop(_a):
 	# guardar jugador
 	GameData.save_player(player)
 	# ir a la siguiente escena
