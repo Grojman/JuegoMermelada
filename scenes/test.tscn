@@ -7,6 +7,11 @@
 [ext_resource type="Script" uid="uid://djec87lpegq8v" path="res://code/enemies/enemy_spawner.gd" id="5_at5dv"]
 [ext_resource type="Script" uid="uid://nbj5neo28bxx" path="res://code/enemies/waves_system/wave.gd" id="6_jcd4p"]
 [ext_resource type="Resource" uid="uid://c4a5c8y0sduqe" path="res://waves/base_1.tres" id="7_uacia"]
+[ext_resource type="Resource" uid="uid://bq2hr2ihlvs8h" path="res://waves/base_2.tres" id="7_yk7ts"]
+[ext_resource type="Script" uid="uid://c4013ybrr6qys" path="res://code/to_shop.gd" id="8_jcd4p"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8wlmy"]
+size = Vector2(130, 234)
 
 [node name="Node" type="Node" unique_id=1514593426 node_paths=PackedStringArray("player")]
 script = ExtResource("1_j5jx5")
@@ -23,11 +28,20 @@ metadata/_custom_type_script = "uid://bqtv43e3hdmun"
 
 [node name="EnemySpawner" type="Node" parent="." unique_id=1163163853]
 script = ExtResource("5_at5dv")
-oleadas = Array[ExtResource("6_jcd4p")]([ExtResource("7_uacia")])
+oleadas = Array[ExtResource("6_jcd4p")]([ExtResource("7_uacia"), ExtResource("7_yk7ts"), ExtResource("7_yk7ts")])
 metadata/_custom_type_script = "uid://djec87lpegq8v"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=136454402]
 
 [node name="Control" parent="CanvasLayer" unique_id=76201619 instance=ExtResource("3_74lek")]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1415380884 node_paths=PackedStringArray("player")]
+script = ExtResource("8_jcd4p")
+player = NodePath("../player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=799563252]
+position = Vector2(343, 126)
+scale = Vector2(0.97071576, 0.6579773)
+shape = SubResource("RectangleShape2D_8wlmy")
 
 [editable path="player"]

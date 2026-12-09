@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Wave" format=3 uid="uid://myc1gixvew5v"]
+
+[ext_resource type="Script" uid="uid://bum3fh2fwgrx8" path="res://code/enemies/waves_system/WaveGroup.gd" id="1_2ky87"]
+[ext_resource type="Resource" uid="uid://c77udme87cu3p" path="res://waves_groups/base_2.tres" id="2_2ky87"]
+[ext_resource type="Script" uid="uid://nbj5neo28bxx" path="res://code/enemies/waves_system/wave.gd" id="3_rhs31"]
+
+[resource]
+script = ExtResource("3_rhs31")
+groups = Array[ExtResource("1_2ky87")]([ExtResource("2_2ky87")])
+metadata/_custom_type_script = "uid://nbj5neo28bxx"

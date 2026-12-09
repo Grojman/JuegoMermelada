@@ -1,20 +1,22 @@
 extends Node
 class_name EnemySpawner
 
+
 signal oleada_empezada(numero: int)
 signal oleada_terminada(numero: int)
-signal todas_terminadas
 
 @export var oleadas: Array[Wave] = []
-@export var tiempo_entre_oleadas: float = 3.0
 
 @export var empezar_automaticamente: bool = true
 
-@export var avanzar_automaticamente: bool = true
+@export var avanzar_automaticamente: bool = false
+@export var tiempo_entre_oleadas: float = 3.0
 
 @export var multiplicador_vida: float = 1.0
 
-var oleada_actual: int = -1 # Índice en el array -1 = aún no ha empezado ninguna
+@export var escalado_oleadas_extra: float = 0.2
+
+var oleada_actual: int = -1 # Índice de la oleada en curso; -1 = aún no ha empezado ninguna
 var vivos: int = 0
 var grupos_pendientes: int = 0
 var en_oleada: bool = false
@@ -22,7 +24,9 @@ var en_oleada: bool = false
 
 func _ready() -> void:
 	if empezar_automaticamente:
+
 		siguiente_oleada.call_deferred()
+
 
 
 func numero_oleada() -> int:
@@ -32,23 +36,36 @@ func numero_oleada() -> int:
 func siguiente_oleada() -> void:
 	if en_oleada:
 		return
-	oleada_actual += 1
-	if oleada_actual >= oleadas.size():
-		todas_terminadas.emit()
+	oleada_actual = GameData.oleada_actual
+
+	var oleada := _obtener_oleada(oleada_actual)
+	if oleada == null:
+		push_warning("EnemySpawner: no hay ninguna oleada configurada")
 		return
 
-	var oleada := oleadas[oleada_actual]
 	en_oleada = true
 	vivos = 0
-	grupos_pendientes = 0
+	grupos_pendientes = oleada.groups.size()
 	oleada_empezada.emit(numero_oleada())
 
-	if oleada != null:
-		grupos_pendientes = oleada.groups.size()
-		for grupo in oleada.groups:
-			_ejecutar_grupo(grupo)
+	for grupo in oleada.groups:
+		_ejecutar_grupo(grupo)
 
-	_comprobar_fin() 
+	_comprobar_fin()
+
+
+func _obtener_oleada(indice: int) -> Wave:
+	if oleadas.is_empty():
+		return null
+	if indice < oleadas.size():
+		return oleadas[indice]
+	return oleadas[oleadas.size() - 1]
+
+
+
+func _oleadas_extra() -> int:
+	return maxi(0, oleada_actual - (oleadas.size() - 1))
+
 
 
 func crear_enemigo(escena: PackedScene, posicion: Vector2) -> Node:
@@ -56,9 +73,12 @@ func crear_enemigo(escena: PackedScene, posicion: Vector2) -> Node:
 		return null
 	var enemigo := escena.instantiate()
 
+
+	var multiplicador := multiplicador_vida * (1.0 + escalado_oleadas_extra * _oleadas_extra())
 	var vida := Components.find_node_by_type(enemigo, VidaEnemigo) as VidaEnemigo
-	if vida != null and multiplicador_vida != 1.0:
-		vida.vidaMaxima = maxi(1, roundi(vida.vidaMaxima * multiplicador_vida))
+	if vida != null and multiplicador != 1.0:
+		vida.vidaMaxima = maxi(1, roundi(vida.vidaMaxima * multiplicador))
+
 
 	vivos += 1
 	enemigo.tree_exited.connect(_on_enemigo_eliminado, CONNECT_ONE_SHOT)
@@ -79,6 +99,7 @@ func _ejecutar_grupo(grupo: WaveGroup) -> void:
 
 
 func _on_enemigo_eliminado() -> void:
+	# Al cambiar de escena se eliminan todos los enemigos: no hacer nada
 	if not is_inside_tree():
 		return
 	vivos -= 1
@@ -89,6 +110,8 @@ func _comprobar_fin() -> void:
 	if not en_oleada or grupos_pendientes > 0 or vivos > 0:
 		return
 	en_oleada = false
+	# Se guarda antes de avisar, por si quien escucha cambia de escena (la tienda)
+	GameData.oleada_actual = oleada_actual + 1
 	oleada_terminada.emit(numero_oleada())
 
 	if avanzar_automaticamente:

@@ -10,11 +10,20 @@ class_name FloatingNumbers
 @export var wave_amplitude: float = 10.0
 @export var wave_frequency: float = 2.0
 
+@export var tam_min: int = 12
+@export var tam_max: int = 48
+
 func _ready():
 	vida.dañoRecibido.connect(crear_numero)
 
-func crear_numero(valor: float) -> void:
-	var numero: Label = _fabricar_numero(valor)
+	if vida == null:
+		vida = Components.find_node_by_type(get_parent(), Vida) as Vida
+	if vida == null:
+		return
+
+
+func crear_numero(valor: float, _mata: bool = false) -> void:
+	var numero: Label = _fabricar_numero(valor, _mata)
 
 	add_child(numero)
 
@@ -43,10 +52,15 @@ func update_effect(numero: Label, initial_position: Vector2, progress: float) ->
 	numero.modulate.a = 1.0 - progress
 
 
-func _fabricar_numero(valor: float) -> Label:
+func _fabricar_numero(valor: float, mata: bool) -> Label:
 	var numero: Label = Label.new()
 
 	numero.text = str(valor)
-	numero.add_theme_font_size_override("font_size", int(valor * size_value_ratio))
+	if mata:
+		numero.add_theme_color_override("font_color", Color(1, 0, 0))
+	else:
+		numero.add_theme_color_override("font_color", Color(0, 0, 1))
+	var tamano := clampi(int(valor * size_value_ratio), tam_min, tam_max)
+	numero.add_theme_font_size_override("font_size", tamano)
 
 	return numero
