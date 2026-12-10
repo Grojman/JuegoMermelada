@@ -4,17 +4,22 @@ class_name PlayerMovement
 ## Sprite animado del jugador. Si se deja vacío, se busca entre los hijos de myself.
 @export var animation: AnimatedSprite2D
 
+## Las animaciones se llaman prefijo + dirección, p. ej. "walk_" + "right" = "walk_right".
 @export_group("Animaciones")
-@export var anim_derecha: StringName = &"walk_right"
-@export var anim_izquierda: StringName = &"walk_left"
-@export var anim_abajo: StringName = &"walk_down"
-@export var anim_arriba: StringName = &"walk_up"
-## Animación cuando está quieto. Si se deja vacía, se para en el primer frame de la última animación.
-@export var anim_quieto: StringName = &""
+@export var prefijo_andar: String = "walk_"
+@export var prefijo_quieto: String = "idle_"
+@export var dir_derecha: String = "right"
+@export var dir_izquierda: String = "left"
+@export var dir_abajo: String = "down"
+@export var dir_arriba: String = "up"
+
+## Última dirección hacia la que se ha movido; se usa para el idle.
+var mirando: String
 
 
 func _ready() -> void:
 	super()
+	mirando = dir_abajo
 	if animation == null:
 		animation = Components.find_node_by_type(myself, AnimatedSprite2D) as AnimatedSprite2D
 
@@ -30,18 +35,20 @@ func _actualizar_animacion(direction: Vector2) -> void:
 		return
 
 	if direction == Vector2.ZERO:
-		if anim_quieto != &"" and animation.sprite_frames.has_animation(anim_quieto):
-			animation.play(anim_quieto)
+		var idle := prefijo_quieto + mirando
+		if animation.sprite_frames.has_animation(idle):
+			animation.play(idle)
 		else:
+			# Sin idle para esa dirección: se queda en el primer frame de andar
 			animation.stop()
 			animation.frame = 0
 		return
 
-	var nombre: StringName
 	if absf(direction.x) > absf(direction.y):
-		nombre = anim_derecha if direction.x > 0 else anim_izquierda
+		mirando = dir_derecha if direction.x > 0 else dir_izquierda
 	else:
-		nombre = anim_abajo if direction.y > 0 else anim_arriba
+		mirando = dir_abajo if direction.y > 0 else dir_arriba
 
-	if animation.sprite_frames.has_animation(nombre):
-		animation.play(nombre)
+	var andar := prefijo_andar + mirando
+	if animation.sprite_frames.has_animation(andar):
+		animation.play(andar)
