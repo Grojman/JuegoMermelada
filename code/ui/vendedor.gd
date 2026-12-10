@@ -14,6 +14,8 @@ var closed: bool = false
 @export var player_spawn: Node2D
 @export var player_leave: Area2D
 @export var reroll_button: Button
+var player_vida: VidaJugador
+var reroll_counts = 0
 var used_this_time: Array[int] = []
 var all_the_foking_modifieres: Array[Modifier] = [
 	IncreaseSpeed.new(),
@@ -45,8 +47,9 @@ func _ready():
 	player.reparent(r)
 	player.position.x = player_spawn.position.x
 	player.position.y = player_spawn.position.y
+	player_vida = Components.find_node_by_type(player, Vida) as VidaJugador
 	
-	(Components.find_node_by_type(player, Vida) as VidaJugador).reset()
+	player_vida.reset()
 	
 	var mele = Components.find_node_by_type(player, MeleeWeapon) as MeleeWeapon
 	var distancia = Components.find_node_by_type(player, ArmaDistancia) as ArmaDistancia
@@ -63,9 +66,12 @@ func _ready():
 
 func reroll(e) -> void:
 	if e is InputEventMouseButton:
-		if e.button_index == MouseButton.MOUSE_BUTTON_LEFT:
+		if e.button_index == MouseButton.MOUSE_BUTTON_LEFT and not e.pressed:
+			player_vida.quitar_vida_maxima(reroll_counts * 5)
 			_load_shop()
-			reroll_button.disabled = true
+			reroll_counts += 1
+			reroll_button.text = "Reroll (-" + str(reroll_counts * 5) + " max health)"
+			reroll_button.disabled = player_vida.vidaMaxima <= reroll_counts * 5
 
 func _is_player(node: Node2D) -> bool:
 	return true
@@ -104,7 +110,6 @@ func hide_shop():
 	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	
 	await tween.finished
-	
 	shop_showed = false
 
 func close_shop():
@@ -117,13 +122,14 @@ func _load_shop():
 		i.queue_free()
 	for a in range(options_amount):
 		var opcion = randi_range(0, all_the_foking_modifieres.size() - 1)
-		while GameData.used_modifiers[opcion] or used_this_time.has(opcion):
+		while GameData.used_modifiers[opcion]:
 			if opcion == all_the_foking_modifieres.size() -1:
 				opcion = 0
 			else:
 				opcion += 1
 		var visual: MejoraCard = MODIFIER_SCENE.instantiate()
 		visual.modificador = all_the_foking_modifieres[opcion]
+		visual.desactivado = player_vida.vidaMaxima <= visual.modificador.coste_vida
 		visual.player = player
 		visual.escogido.connect(close_shop)
 		print('Nueva opcion')

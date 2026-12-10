@@ -8,3 +8,6 @@ var appear_once: bool = false
 
 func modify(player: Node, spawner: EnemySpawner) -> void:
 	pass
+
+func change_value(new_value: float) -> void:
+	pass

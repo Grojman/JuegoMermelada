@@ -3,6 +3,7 @@ class_name VidaJugador extends Vida
 
 signal entroEnNegativo
 signal salioDeNegativo
+signal perdioVidaMaxima(cuanto: float)
 
 @export var tiempoMaximoNegativo: float = 10.0
 ## Segundos sin recibir golpes de enemigo tras recibir uno.
@@ -57,6 +58,10 @@ func reset() -> void:
 	muerto = false
 	vidaCambiada.emit(vidaActual)
 	reiniciar()
+	
+func quitar_vida_maxima(cantidad: float) -> void:
+	vidaMaxima -= cantidad
+	perdioVidaMaxima.emit(cantidad)
 
 func curar(cantidad: int) -> void:
 	super(cantidad)
