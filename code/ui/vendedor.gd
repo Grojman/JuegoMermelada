@@ -25,6 +25,11 @@ const MODIFIER_SCENE: PackedScene = preload("res://scenes/mejora.tscn")
 
 func exit_shop(_a):
 	# guardar jugador
+	var mele = Components.find_node_by_type(player, MeleeWeapon) as MeleeWeapon
+	var distancia = Components.find_node_by_type(player, ArmaDistancia) as ArmaDistancia
+	mele.enabled = true
+	distancia.enabled = true
+	(Components.find_node_by_type(player, Vida) as VidaJugador).reset()
 	GameData.save_player(player)
 	# ir a la siguiente escena
 	get_tree().change_scene_to_file("res://scenes/test.tscn")
@@ -36,10 +41,12 @@ func _ready():
 	menu.position.y = get_viewport_rect().size.y
 	# cargar el jugador desde game data
 	var r = get_tree().root
-	GameData.player.reparent(r)
-	player = GameData.player
+	player = GameData.get_player()
+	player.reparent(r)
 	player.position.x = player_spawn.position.x
 	player.position.y = player_spawn.position.y
+	
+	(Components.find_node_by_type(player, Vida) as VidaJugador).reset()
 	
 	var mele = Components.find_node_by_type(player, MeleeWeapon) as MeleeWeapon
 	var distancia = Components.find_node_by_type(player, ArmaDistancia) as ArmaDistancia
@@ -50,7 +57,7 @@ func _ready():
 	if GameData.used_modifiers.size() == 0:
 		for i in range(all_the_foking_modifieres.size()):
 			GameData.used_modifiers.append(false)
-	player_leave.body_entered.connect(exit_shop)
+	player_leave.body_entered.connect(exit_shop, CONNECT_DEFERRED)
 	reroll_button.gui_input.connect(reroll)
 	
 

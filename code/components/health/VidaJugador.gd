@@ -11,7 +11,7 @@ signal salioDeNegativo
 var tiempoDeVida: float = 0.0 # Lo que queda de cuenta atrás en negativo
 var tiempoInvulnerableRestante: float = 0.0
 var enNegativo: bool = false
-
+var invulnerable_forzado: bool = false
 
 func _process(delta: float) -> void:
 	if muerto:
@@ -50,6 +50,13 @@ func recibirDaño(cantidad: int, puedeMatar: bool = true) -> void:
 		tiempoDeVida = tiempoMaximoNegativo
 		entroEnNegativo.emit()
 
+func reset() -> void:
+	vidaActual = vidaMaxima
+	enNegativo = false
+	salioDeNegativo.emit()
+	muerto = false
+	vidaCambiada.emit(vidaActual)
+	reiniciar()
 
 func curar(cantidad: int) -> void:
 	super(cantidad)
@@ -59,8 +66,13 @@ func curar(cantidad: int) -> void:
 
 
 func esInvulnerable() -> bool:
-	return tiempoInvulnerableRestante > 0.0
+	return tiempoInvulnerableRestante > 0.0 or invulnerable_forzado
 
+func forzar_invulnerable() -> void:
+	invulnerable_forzado = true
+
+func desactivar_invulnerable_forzado() -> void:
+	invulnerable_forzado = false
 
 func morir() -> void:
 	enNegativo = false

@@ -5,7 +5,7 @@ extends Node
 @export var death_panel : Panel
 
 
-func _ready() -> void:
+func start() -> void:
 	death_panel.modulate.a = 0.0
 	death_panel.visible = false
 	component.murio.connect(_show_death_panel)

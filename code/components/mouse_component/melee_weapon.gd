@@ -23,8 +23,8 @@ func _ready() -> void:
 	damage_taken(vida.vidaActual)
 
 func damage_taken(vida: float):
-	normal_attack.disabled = vida < 0
-	cool_attack.disabled = vida >= 0
+	normal_attack.set_deferred("disabled", vida < 0)
+	cool_attack.set_deferred("disabled", vida >= 0)
 
 func action(delta: float) -> void:
 	print('APLICAR ANIMACION')

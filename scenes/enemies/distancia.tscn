@@ -18,7 +18,6 @@ retraso_huida = 0.1
 velocidad_huida = 0.611
 radio_separacion = 275.5
 fuerza_separacion = 10.0
-speed = 150.0
 metadata/_custom_type_script = "uid://depjhb7mnymnn"
 
 [node name="AtaqueDistancia" type="Node2D" parent="." index="6" unique_id=760710168 node_paths=PackedStringArray("efectos", "myself")]

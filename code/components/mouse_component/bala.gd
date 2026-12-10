@@ -10,7 +10,6 @@ var direccion: Vector2 = Vector2.RIGHT
 var lanzador: Node
 var contenedor: EffectsContainer
 
-
 func _ready() -> void:
 	body_entered.connect(_on_impacto)
 	get_tree().create_timer(tiempo_vida).timeout.connect(queue_free)
@@ -24,6 +23,6 @@ func _on_impacto(body: Node) -> void:
 
 	if is_instance_valid(lanzador) and (body == lanzador or body.is_ancestor_of(lanzador)):
 		return
-	if contenedor:
+	if contenedor and is_instance_valid(lanzador):
 		contenedor.apply_effects(lanzador, self, body)
 	queue_free()

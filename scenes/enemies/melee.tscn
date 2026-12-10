@@ -14,7 +14,6 @@ vidaMaxima = 1
 
 [node name="MovimientoMelee" type="Node" parent="." index="5" unique_id=1067122665]
 script = ExtResource("3_5y7kq")
-speed = 100.0
 metadata/_custom_type_script = "uid://y17habp7batr"
 
 [node name="AtaqueContacto" type="Node" parent="." index="6" unique_id=1740949256 node_paths=PackedStringArray("hurtbox")]

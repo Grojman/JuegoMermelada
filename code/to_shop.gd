@@ -1,7 +1,7 @@
 extends Area2D
+class_name ToShop
 
 @export var player: Node
-
 @export var spawner: EnemySpawner
 
 var activado: bool = false

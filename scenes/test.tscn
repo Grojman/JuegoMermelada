@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://b5lndhi4g5qbv"]
 
-[ext_resource type="PackedScene" uid="uid://d0pffu5csr22" path="res://scenes/player.tscn" id="1_errlg"]
 [ext_resource type="Script" uid="uid://7ojtyhpvb74p" path="res://scenes/test.gd" id="1_j5jx5"]
 [ext_resource type="Script" uid="uid://bqtv43e3hdmun" path="res://code/scenes/death_controller.gd" id="2_iyx0m"]
 [ext_resource type="PackedScene" uid="uid://b0tw8xoj6c65h" path="res://scenes/end_modal.tscn" id="3_74lek"]
@@ -13,16 +12,15 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wlmy"]
 size = Vector2(130, 234)
 
-[node name="Node" type="Node" unique_id=1514593426 node_paths=PackedStringArray("player")]
+[node name="Node" type="Node" unique_id=1514593426 node_paths=PackedStringArray("player", "death_controller", "to_shop")]
 script = ExtResource("1_j5jx5")
-player = NodePath("player")
-
-[node name="player" parent="." unique_id=1100067023 instance=ExtResource("1_errlg")]
-position = Vector2(567, 298)
+player = NodePath("")
+death_controller = NodePath("DeathController")
+to_shop = NodePath("Area2D")
 
 [node name="DeathController" type="Node" parent="." unique_id=566937032 node_paths=PackedStringArray("component", "death_panel")]
 script = ExtResource("2_iyx0m")
-component = NodePath("../player/VidaJugador")
+component = NodePath("")
 death_panel = NodePath("../CanvasLayer/Control")
 metadata/_custom_type_script = "uid://bqtv43e3hdmun"
 
@@ -35,13 +33,12 @@ metadata/_custom_type_script = "uid://djec87lpegq8v"
 
 [node name="Control" parent="CanvasLayer" unique_id=76201619 instance=ExtResource("3_74lek")]
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1415380884 node_paths=PackedStringArray("player")]
+[node name="Area2D" type="Area2D" parent="." unique_id=1415380884 node_paths=PackedStringArray("player", "spawner")]
 script = ExtResource("8_jcd4p")
-player = NodePath("../player")
+player = NodePath("")
+spawner = NodePath("../EnemySpawner")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=799563252]
 position = Vector2(343, 126)
 scale = Vector2(0.97071576, 0.6579773)
 shape = SubResource("RectangleShape2D_8wlmy")
-
-[editable path="player"]
