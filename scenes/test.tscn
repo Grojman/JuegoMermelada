@@ -126,7 +126,6 @@ oleadas = Array[ExtResource("6_jcd4p")]([ExtResource("7_uacia"), ExtResource("7_
 metadata/_custom_type_script = "uid://djec87lpegq8v"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=136454402]
-visible = false
 
 [node name="WarningContainer" type="Control" parent="CanvasLayer" unique_id=1082737718]
 layout_mode = 3
