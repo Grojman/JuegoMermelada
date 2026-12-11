@@ -301,7 +301,7 @@ metadata/_custom_type_script = "uid://bo1qgd0wr764w"
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=563885298]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_8wlmy")
-animation = &"idle_up"
+animation = &"idle_down"
 
 [node name="hitbox" type="CollisionShape2D" parent="." unique_id=2135080016]
 position = Vector2(0.5, 2)
@@ -324,6 +324,7 @@ script = ExtResource("7_smehm")
 metadata/_custom_type_script = "uid://bp3bdj0nx17bp"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=395218817]
+zoom = Vector2(1.58, 1.58)
 process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 2.0

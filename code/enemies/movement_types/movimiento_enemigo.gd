@@ -4,11 +4,14 @@ class_name MovimientoEnemigo extends MovementController
 @export var player: Node2D
 
 @export_group("Separación")
-## Distancia a la que empieza a apartarse de otros enemigos (0 = desactivado).
-## Que sea algo mayor que el tamaño del enemigo para que no lleguen a solaparse.
 @export var radio_separacion: float = 180.0
-## Cuánto pesa apartarse frente a moverse hacia su objetivo.
+
 @export var fuerza_separacion: float = 2.5
+
+@export_group("Sprite")
+
+@export var sprite: Node2D
+@export var sprite_mira_izquierda: bool = false
 
 const GRUPO_ENEMIGOS := "enemigos"
 
@@ -19,10 +22,30 @@ func _ready() -> void:
 		player = get_tree().get_first_node_in_group("jugador") as Node2D
 	if myself:
 		myself.add_to_group(GRUPO_ENEMIGOS)
+	if sprite == null and myself:
+		sprite = Components.find_node_by_type(myself, AnimatedSprite2D) as Node2D
 
 
-## Dirección para apartarse de los enemigos cercanos (más fuerte cuanto más cerca).
-## Las hijas la suman a su dirección en calculate_direction().
+func _physics_process(delta: float) -> void:
+	super(delta)
+	_girar_sprite()
+
+
+func _girar_sprite() -> void:
+	var cuerpo := myself as CharacterBody2D
+	if not is_instance_valid(sprite) or cuerpo == null:
+		return
+	var va_izquierda: bool
+	if cuerpo.velocity.x < -1.0:
+		va_izquierda = true
+	elif cuerpo.velocity.x > 1.0:
+		va_izquierda = false
+	else:
+		return 
+	var girar := va_izquierda != sprite_mira_izquierda
+	sprite.scale.x = -absf(sprite.scale.x) if girar else absf(sprite.scale.x)
+
+
 func separacion() -> Vector2:
 	if radio_separacion <= 0.0 or not is_instance_valid(myself):
 		return Vector2.ZERO
@@ -33,7 +56,7 @@ func separacion() -> Vector2:
 		var diferencia: Vector2 = myself.global_position - (otro as Node2D).global_position
 		var distancia := diferencia.length()
 		if distancia > 0.0 and distancia < radio_separacion:
-			# 1 cuando están encima, 0 en el borde del radio
+
 			empuje += diferencia / distancia * (1.0 - distancia / radio_separacion)
 	return empuje * fuerza_separacion
 

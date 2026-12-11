@@ -3,17 +3,77 @@
 [ext_resource type="PackedScene" uid="uid://ctye70k6wushn" path="res://scenes/enemies/enemy.tscn" id="1_4oy5d"]
 [ext_resource type="Script" uid="uid://y17habp7batr" path="res://code/enemies/movement_types/movimiento_melee.gd" id="3_5y7kq"]
 [ext_resource type="Script" uid="uid://b6hsfh4lv556m" path="res://code/enemies/attack_types/melee_base_attack.gd" id="3_naout"]
+[ext_resource type="Texture2D" uid="uid://cmfevl73rxvo5" path="res://assets/enemigos/Caminador.png" id="4_naout"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrmo7"]
+atlas = ExtResource("4_naout")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ba0i4"]
+atlas = ExtResource("4_naout")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7yrq"]
+atlas = ExtResource("4_naout")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wnniv"]
+atlas = ExtResource("4_naout")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jwce7"]
+atlas = ExtResource("4_naout")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_liw8g"]
+atlas = ExtResource("4_naout")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8wlmy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rrmo7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ba0i4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7yrq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wnniv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jwce7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_liw8g")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 11.0
+}]
 
 [node name="CharacterBody2D" unique_id=1609364648 instance=ExtResource("1_4oy5d")]
 
+[node name="CollisionShape2D" parent="." index="0" unique_id=1538116938]
+scale = Vector2(0.43241286, 0.66808283)
+
 [node name="Sprite2D" parent="." index="1" unique_id=45640364]
+visible = false
 modulate = Color(0.4489498, 5.474873e-07, 1.4439226e-07, 1)
+
+[node name="CollisionShape2D" parent="hurtbox" parent_id_path=PackedInt32Array(1602096318) index="0" unique_id=1735350956]
+position = Vector2(-3, -1)
+scale = Vector2(0.18670493, 0.37458193)
 
 [node name="VidaEnemigo" parent="." index="3" unique_id=1400455401]
 vidaMaxima = 1
 
 [node name="MovimientoMelee" type="Node" parent="." index="5" unique_id=1067122665]
 script = ExtResource("3_5y7kq")
+speed = 100.0
 metadata/_custom_type_script = "uid://y17habp7batr"
 
 [node name="AtaqueContacto" type="Node" parent="." index="6" unique_id=1740949256 node_paths=PackedStringArray("hurtbox")]
@@ -21,3 +81,10 @@ script = ExtResource("3_naout")
 hurtbox = NodePath("../hurtbox")
 "daño" = 1
 metadata/_custom_type_script = "uid://b6hsfh4lv556m"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="8" unique_id=613848917]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_8wlmy")
+animation = &"walk"
+autoplay = "walk"
+frame_progress = 0.010307827

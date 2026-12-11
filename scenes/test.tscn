@@ -8,19 +8,18 @@
 [ext_resource type="Resource" uid="uid://c4a5c8y0sduqe" path="res://waves/base_1.tres" id="7_uacia"]
 [ext_resource type="Resource" uid="uid://bq2hr2ihlvs8h" path="res://waves/base_2.tres" id="7_yk7ts"]
 [ext_resource type="Script" uid="uid://c4013ybrr6qys" path="res://code/to_shop.gd" id="8_jcd4p"]
+[ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="9_uacia"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wlmy"]
 size = Vector2(130, 234)
 
-[node name="Node" type="Node" unique_id=1514593426 node_paths=PackedStringArray("player", "death_controller", "to_shop")]
+[node name="Node" type="Node" unique_id=1514593426 node_paths=PackedStringArray("death_controller", "to_shop")]
 script = ExtResource("1_j5jx5")
-player = NodePath("")
 death_controller = NodePath("DeathController")
 to_shop = NodePath("Area2D")
 
-[node name="DeathController" type="Node" parent="." unique_id=566937032 node_paths=PackedStringArray("component", "death_panel")]
+[node name="DeathController" type="Node" parent="." unique_id=566937032 node_paths=PackedStringArray("death_panel")]
 script = ExtResource("2_iyx0m")
-component = NodePath("")
 death_panel = NodePath("../CanvasLayer/Control")
 metadata/_custom_type_script = "uid://bqtv43e3hdmun"
 
@@ -33,12 +32,15 @@ metadata/_custom_type_script = "uid://djec87lpegq8v"
 
 [node name="Control" parent="CanvasLayer" unique_id=76201619 instance=ExtResource("3_74lek")]
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1415380884 node_paths=PackedStringArray("player", "spawner")]
+[node name="Area2D" type="Area2D" parent="." unique_id=1415380884 node_paths=PackedStringArray("spawner")]
 script = ExtResource("8_jcd4p")
-player = NodePath("")
 spawner = NodePath("../EnemySpawner")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=799563252]
 position = Vector2(343, 126)
 scale = Vector2(0.97071576, 0.6579773)
 shape = SubResource("RectangleShape2D_8wlmy")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=879716788]
+position = Vector2(338, 132)
+texture = ExtResource("9_uacia")

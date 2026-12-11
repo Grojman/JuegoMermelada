@@ -15,6 +15,7 @@ mouse_button = 1
 cooldown = 0.2
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2045428879]
+visible = false
 position = Vector2(-3.8146973e-06, -3.8146973e-06)
 scale = Vector2(0.21875, 0.21875)
 texture = ExtResource("1_uhcen")

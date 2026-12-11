@@ -6,11 +6,71 @@
 [ext_resource type="PackedScene" uid="uid://o7a7lk8p2vo8" path="res://scenes/enemies/bala_enemigo.tscn" id="4_ck4g0"]
 [ext_resource type="Script" uid="uid://bp3bdj0nx17bp" path="res://code/components/attack_transmission/effects_giver.gd" id="5_ck4g0"]
 [ext_resource type="Script" uid="uid://bknsydb4nehw7" path="res://code/components/attack_transmission/effects/damage_player.gd" id="6_dnrcf"]
+[ext_resource type="Texture2D" uid="uid://kqdajmfsw2h0" path="res://assets/enemigos/Volador.png" id="7_vt053"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ef2v"]
+atlas = ExtResource("7_vt053")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6j1i7"]
+atlas = ExtResource("7_vt053")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06ub6"]
+atlas = ExtResource("7_vt053")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ttbgs"]
+atlas = ExtResource("7_vt053")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7d7vw"]
+atlas = ExtResource("7_vt053")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ihxn"]
+atlas = ExtResource("7_vt053")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8wlmy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ef2v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6j1i7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_06ub6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ttbgs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7d7vw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ihxn")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 11.0
+}]
 
 [node name="CharacterBody2D" unique_id=1609364648 instance=ExtResource("1_7evmg")]
 
+[node name="CollisionShape2D" parent="." index="0" unique_id=1538116938]
+position = Vector2(3, -1)
+scale = Vector2(0.586641, 0.3750883)
+
 [node name="Sprite2D" parent="." index="1" unique_id=45640364]
+visible = false
 modulate = Color(0.8823549, 0.40719715, 0.08108028, 1)
+
+[node name="CollisionShape2D" parent="hurtbox" parent_id_path=PackedInt32Array(1602096318) index="0" unique_id=1735350956]
+position = Vector2(2, -1)
+scale = Vector2(0.2400006, 0.1999976)
 
 [node name="MovimientoDistancia" type="Node" parent="." index="5" unique_id=1223332521]
 script = ExtResource("2_ogpxd")
@@ -27,6 +87,7 @@ efectos = NodePath("../EffectsGiver")
 myself = NodePath("..")
 
 [node name="Bala" parent="." index="7" unique_id=693423990 instance=ExtResource("4_ck4g0")]
+visible = false
 collision_layer = 1
 
 [node name="EffectsGiver" type="Node" parent="." index="8" unique_id=1553596496 node_paths=PackedStringArray("defaultEffects")]
@@ -36,3 +97,8 @@ metadata/_custom_type_script = "uid://bp3bdj0nx17bp"
 
 [node name="DamagePlayer" type="Node" parent="EffectsGiver" index="0" unique_id=613803827]
 script = ExtResource("6_dnrcf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="10" unique_id=1778308121]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_8wlmy")
+animation = &"walk"
