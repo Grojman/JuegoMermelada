@@ -289,6 +289,7 @@ size = Vector2(17, 38)
 radius = 1295.2815
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1100067023 node_paths=PackedStringArray("mele", "distancia") groups=["jugador"]]
+scale = Vector2(1.5, 1.5)
 collision_mask = 4
 script = ExtResource("1_smehm")
 mele = NodePath("PivotMelee")
@@ -344,7 +345,7 @@ origen = NodePath("../..")
 [node name="PivotMelee" type="Node2D" parent="." unique_id=640892971]
 
 [node name="MeleeWeapon" parent="PivotMelee" unique_id=223877365 node_paths=PackedStringArray("player", "player_giver") instance=ExtResource("6_fjrip")]
-position = Vector2(86, 5)
+position = Vector2(13, 6)
 player = NodePath("../..")
 player_giver = NodePath("../../EffectsGiver")
 
