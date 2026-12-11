@@ -8,6 +8,30 @@
 [ext_resource type="Script" uid="uid://bknsydb4nehw7" path="res://code/components/attack_transmission/effects/damage_player.gd" id="6_dnrcf"]
 [ext_resource type="Texture2D" uid="uid://kqdajmfsw2h0" path="res://assets/enemigos/Volador.png" id="7_vt053"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_vt053"]
+atlas = ExtResource("7_vt053")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdln1"]
+atlas = ExtResource("7_vt053")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pq04s"]
+atlas = ExtResource("7_vt053")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p7xax"]
+atlas = ExtResource("7_vt053")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ihkk"]
+atlas = ExtResource("7_vt053")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqpqn"]
+atlas = ExtResource("7_vt053")
+region = Rect2(320, 64, 64, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_7ef2v"]
 atlas = ExtResource("7_vt053")
 region = Rect2(0, 0, 64, 64)
@@ -34,6 +58,29 @@ region = Rect2(320, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_vt053"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vt053")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdln1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pq04s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p7xax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ihkk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qqpqn")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 11.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7ef2v")
@@ -66,9 +113,9 @@ scale = Vector2(0.586641, 0.3750883)
 
 [node name="Sprite2D" parent="." index="1" unique_id=474413777]
 modulate = Color(1, 1, 1, 1)
-texture_filter = 1
 rotation = 0.01298773
 sprite_frames = SubResource("SpriteFrames_vt053")
+animation = &"death"
 
 [node name="CollisionShape2D" parent="hurtbox" parent_id_path=PackedInt32Array(1602096318) index="0" unique_id=1735350956]
 position = Vector2(2, -1)

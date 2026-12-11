@@ -5,6 +5,30 @@
 [ext_resource type="Script" uid="uid://b6hsfh4lv556m" path="res://code/enemies/attack_types/melee_base_attack.gd" id="3_naout"]
 [ext_resource type="Texture2D" uid="uid://cmfevl73rxvo5" path="res://assets/enemigos/Caminador.png" id="4_naout"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_naout"]
+atlas = ExtResource("4_naout")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lg1sq"]
+atlas = ExtResource("4_naout")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kn31"]
+atlas = ExtResource("4_naout")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vp8qf"]
+atlas = ExtResource("4_naout")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hnss"]
+atlas = ExtResource("4_naout")
+region = Rect2(256, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfsa0"]
+atlas = ExtResource("4_naout")
+region = Rect2(320, 64, 64, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_rrmo7"]
 atlas = ExtResource("4_naout")
 region = Rect2(0, 0, 64, 64)
@@ -31,6 +55,29 @@ region = Rect2(320, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_naout"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_naout")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lg1sq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kn31")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vp8qf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hnss")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfsa0")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 11.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_rrmo7")
@@ -63,9 +110,11 @@ scale = Vector2(0.43241286, 0.66808283)
 [node name="Sprite2D" parent="." index="1" unique_id=474413777]
 modulate = Color(1, 1, 1, 1)
 self_modulate = Color(0.8217887, 0.82178867, 0.82178867, 1)
-texture_filter = 1
 rotation = -0.009267028
 sprite_frames = SubResource("SpriteFrames_naout")
+animation = &"death"
+frame = 5
+frame_progress = 1.0
 
 [node name="CollisionShape2D" parent="hurtbox" parent_id_path=PackedInt32Array(1602096318) index="0" unique_id=1735350956]
 position = Vector2(-3, -1)
