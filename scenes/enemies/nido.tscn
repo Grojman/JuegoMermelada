@@ -2,10 +2,38 @@
 
 [ext_resource type="PackedScene" uid="uid://ctye70k6wushn" path="res://scenes/enemies/enemy.tscn" id="1_un8vq"]
 [ext_resource type="Texture2D" uid="uid://b1c3aty2yxp1n" path="res://assets/enemigos/Nido.png" id="2_011lg"]
-[ext_resource type="Script" uid="uid://b6hsfh4lv556m" path="res://code/enemies/attack_types/melee_base_attack.gd" id="3_4jp1p"]
 [ext_resource type="Script" uid="uid://y17habp7batr" path="res://code/enemies/movement_types/movimiento_melee.gd" id="4_djnyv"]
 [ext_resource type="Script" uid="uid://dsa0i4bjb00pk" path="res://code/enemies/spawn_al_morir.gd" id="5_vxxdj"]
 [ext_resource type="Resource" uid="uid://dtxnk1hbngm3i" path="res://waves/selections/fija_1.tres" id="6_h82ip"]
+[ext_resource type="Script" uid="uid://cfw4ahdt3pfgq" path="res://code/enemies/attack_types/ataque_explosion.gd" id="6_vxxdj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u6icy"]
+atlas = ExtResource("2_011lg")
+region = Rect2(0, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dvqqr"]
+atlas = ExtResource("2_011lg")
+region = Rect2(192, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37eg0"]
+atlas = ExtResource("2_011lg")
+region = Rect2(288, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3rep"]
+atlas = ExtResource("2_011lg")
+region = Rect2(384, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8oc2"]
+atlas = ExtResource("2_011lg")
+region = Rect2(480, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkskx"]
+atlas = ExtResource("2_011lg")
+region = Rect2(576, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_txxjp"]
+atlas = ExtResource("2_011lg")
+region = Rect2(672, 96, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o68ir"]
 atlas = ExtResource("2_011lg")
@@ -33,6 +61,32 @@ region = Rect2(480, 0, 96, 96)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u6icy"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u6icy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dvqqr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37eg0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v3rep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s8oc2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkskx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_txxjp")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 11.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_o68ir")
@@ -64,22 +118,22 @@ position = Vector2(4, -3)
 scale = Vector2(1.1301302, 1.1289778)
 
 [node name="Sprite2D" parent="." index="1" unique_id=474413777]
+modulate = Color(1, 1, 1, 1)
 sprite_frames = SubResource("SpriteFrames_u6icy")
-frame_progress = 0.07418032
 
 [node name="CollisionShape2D" parent="hurtbox" parent_id_path=PackedInt32Array(1602096318) index="0" unique_id=1735350956]
 position = Vector2(5, -3)
 scale = Vector2(0.5762903, 0.6762377)
 
-[node name="AtaqueContacto" type="Node" parent="." index="6" unique_id=1355815937]
-script = ExtResource("3_4jp1p")
-metadata/_custom_type_script = "uid://b6hsfh4lv556m"
-
-[node name="MovimientoMelee" type="Node" parent="." index="7" unique_id=167747957]
+[node name="MovimientoMelee" type="Node" parent="." index="6" unique_id=167747957]
 script = ExtResource("4_djnyv")
 speed = 150.0
 metadata/_custom_type_script = "uid://y17habp7batr"
 
-[node name="SpawnAlMorir" type="Node" parent="." index="8" unique_id=1818239247]
+[node name="SpawnAlMorir" type="Node" parent="." index="7" unique_id=1818239247]
 script = ExtResource("5_vxxdj")
 enemigos = ExtResource("6_h82ip")
+
+[node name="AtaqueExplosion" type="Node" parent="." index="8" unique_id=594860250]
+script = ExtResource("6_vxxdj")
+metadata/_custom_type_script = "uid://cfw4ahdt3pfgq"

@@ -24,7 +24,7 @@ func _ready() -> void:
 
 func _on_murio() -> void:
 	if enemigos == null or not is_instance_valid(myself):
-		return
+		return 
 
 	var centro := myself.global_position
 	var spawner := Components.find_node_by_type(get_tree().root, EnemySpawner) as EnemySpawner
