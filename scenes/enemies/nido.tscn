@@ -118,7 +118,6 @@ position = Vector2(4, -3)
 scale = Vector2(1.1301302, 1.1289778)
 
 [node name="Sprite2D" parent="." index="1" unique_id=474413777]
-modulate = Color(1, 1, 1, 1)
 sprite_frames = SubResource("SpriteFrames_u6icy")
 
 [node name="CollisionShape2D" parent="hurtbox" parent_id_path=PackedInt32Array(1602096318) index="0" unique_id=1735350956]
@@ -127,6 +126,8 @@ scale = Vector2(0.5762903, 0.6762377)
 
 [node name="MovimientoMelee" type="Node" parent="." index="6" unique_id=167747957]
 script = ExtResource("4_djnyv")
+radio_separacion = 60.0
+fuerza_separacion = 1.0
 speed = 150.0
 metadata/_custom_type_script = "uid://y17habp7batr"
 
