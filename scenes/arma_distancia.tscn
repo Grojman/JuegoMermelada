@@ -1,24 +1,77 @@
 [gd_scene format=3 uid="uid://uoxeuelnb6n2"]
 
 [ext_resource type="Script" uid="uid://dybaen6dsn7rb" path="res://code/components/mouse_component/arma_distancia.gd" id="1_5575q"]
-[ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="1_uhcen"]
 [ext_resource type="Script" uid="uid://bp3bdj0nx17bp" path="res://code/components/attack_transmission/effects_giver.gd" id="2_5575q"]
 [ext_resource type="PackedScene" uid="uid://c6va5aet7mso3" path="res://scenes/bala.tscn" id="2_pox36"]
+[ext_resource type="Texture2D" uid="uid://djgheam65cgrg" path="res://assets/player/Arma.png" id="3_b62m5"]
 [ext_resource type="Script" uid="uid://bt2isbaly8ot1" path="res://code/components/attack_transmission/effects/drain_player_life.gd" id="5_e2gif"]
 [ext_resource type="Script" uid="uid://cl6xe8greb4s7" path="res://code/components/attack_transmission/effects/damage_enemy_based_health.gd" id="6_b62m5"]
 
-[node name="ArmaDistancia" type="Node2D" unique_id=1174422915 node_paths=PackedStringArray("efectos")]
+[sub_resource type="AtlasTexture" id="AtlasTexture_e822t"]
+atlas = ExtResource("3_b62m5")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1jie"]
+atlas = ExtResource("3_b62m5")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tmgs5"]
+atlas = ExtResource("3_b62m5")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jx288"]
+atlas = ExtResource("3_b62m5")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6mxq"]
+atlas = ExtResource("3_b62m5")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8wlmy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e822t")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1jie")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tmgs5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jx288")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6mxq")
+}],
+"loop": 0,
+"name": &"shoot",
+"speed": 17.0
+}]
+
+[node name="ArmaDistancia" type="Node2D" unique_id=1174422915 node_paths=PackedStringArray("efectos", "punta")]
 script = ExtResource("1_5575q")
 bala = ExtResource("2_pox36")
 efectos = NodePath("EffectsGiver")
+punta = NodePath("Marker2D")
 mouse_button = 1
 cooldown = 0.2
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2045428879]
-visible = false
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=597680118]
+texture_filter = 1
 position = Vector2(-3.8146973e-06, -3.8146973e-06)
-scale = Vector2(0.21875, 0.21875)
-texture = ExtResource("1_uhcen")
+scale = Vector2(1.689, 1.689)
+sprite_frames = SubResource("SpriteFrames_8wlmy")
+animation = &"shoot"
+autoplay = "idle"
+frame = 3
+frame_progress = 1.0
 
 [node name="EffectsGiver" type="Node" parent="." unique_id=1449195390 node_paths=PackedStringArray("defaultEffects")]
 script = ExtResource("2_5575q")
@@ -31,3 +84,6 @@ script = ExtResource("5_e2gif")
 [node name="DamageEnemyBasedHealth" type="Node" parent="EffectsGiver" unique_id=1129400310]
 script = ExtResource("6_b62m5")
 metadata/_custom_type_script = "uid://cl6xe8greb4s7"
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=2134647552]
+position = Vector2(18, 0)

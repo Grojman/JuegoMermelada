@@ -24,6 +24,7 @@ mouse_button = 2
 cooldown = 0.4
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1355613944]
+visible = false
 texture = ExtResource("1_jb5wq")
 
 [node name="EffectsGiver" type="Node" parent="." unique_id=13613097 node_paths=PackedStringArray("defaultEffects")]

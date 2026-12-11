@@ -3,8 +3,9 @@
 [ext_resource type="Script" uid="uid://bum3fh2fwgrx8" path="res://code/enemies/waves_system/WaveGroup.gd" id="1_2xupg"]
 [ext_resource type="Script" uid="uid://nbj5neo28bxx" path="res://code/enemies/waves_system/wave.gd" id="2_4gxrg"]
 [ext_resource type="Resource" uid="uid://d3rv7t7yjeqp8" path="res://waves_groups/base_1.tres" id="2_x56w4"]
+[ext_resource type="Resource" uid="uid://btwk0bsvk8syh" path="res://waves_groups/melee_y_nido.tres" id="3_x56w4"]
 
 [resource]
 script = ExtResource("2_4gxrg")
-groups = Array[ExtResource("1_2xupg")]([ExtResource("2_x56w4")])
+groups = Array[ExtResource("1_2xupg")]([ExtResource("2_x56w4"), ExtResource("3_x56w4")])
 metadata/_custom_type_script = "uid://nbj5neo28bxx"

@@ -32,7 +32,7 @@ region = Rect2(256, 0, 64, 64)
 atlas = ExtResource("7_vt053")
 region = Rect2(320, 0, 64, 64)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_8wlmy"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_vt053"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -64,9 +64,11 @@ animations = [{
 position = Vector2(3, -1)
 scale = Vector2(0.586641, 0.3750883)
 
-[node name="Sprite2D" parent="." index="1" unique_id=45640364]
-visible = false
-modulate = Color(0.8823549, 0.40719715, 0.08108028, 1)
+[node name="Sprite2D" parent="." index="1" unique_id=474413777]
+modulate = Color(1, 1, 1, 1)
+texture_filter = 1
+rotation = 0.01298773
+sprite_frames = SubResource("SpriteFrames_vt053")
 
 [node name="CollisionShape2D" parent="hurtbox" parent_id_path=PackedInt32Array(1602096318) index="0" unique_id=1735350956]
 position = Vector2(2, -1)
@@ -97,8 +99,3 @@ metadata/_custom_type_script = "uid://bp3bdj0nx17bp"
 
 [node name="DamagePlayer" type="Node" parent="EffectsGiver" index="0" unique_id=613803827]
 script = ExtResource("6_dnrcf")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="10" unique_id=1778308121]
-texture_filter = 1
-sprite_frames = SubResource("SpriteFrames_8wlmy")
-animation = &"walk"

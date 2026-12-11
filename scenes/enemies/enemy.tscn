@@ -1,12 +1,19 @@
 [gd_scene format=3 uid="uid://ctye70k6wushn"]
 
-[ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="1_md0e3"]
 [ext_resource type="Script" uid="uid://dvqr0g7rhvxc3" path="res://code/components/health/VidaEnemigo.gd" id="4_5uy6h"]
 [ext_resource type="Script" uid="uid://cj6wc7x4k0p4p" path="res://code/ui/floating_numbers.gd" id="4_fcftc"]
 [ext_resource type="PackedScene" uid="uid://rxdtexxf7dt0" path="res://scenes/LifeBar.tscn" id="5_c4w8v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xwavj"]
 size = Vector2(68, 74)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xyy1d"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
 size = Vector2(102, 96)
@@ -19,9 +26,12 @@ collision_mask = 4
 position = Vector2(-3, 0)
 shape = SubResource("RectangleShape2D_xwavj")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=45640364]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=474413777]
 modulate = Color(0.95445794, 3.6098063e-06, 1.347661e-06, 1)
-texture = ExtResource("1_md0e3")
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_xyy1d")
+animation = &"walk"
+autoplay = "walk"
 
 [node name="hurtbox" type="Area2D" parent="." unique_id=1602096318]
 collision_layer = 0

@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://diroejlj7hkf3"]
+
+[ext_resource type="PackedScene" uid="uid://ctye70k6wushn" path="res://scenes/enemies/enemy.tscn" id="1_un8vq"]
+[ext_resource type="Texture2D" uid="uid://b1c3aty2yxp1n" path="res://assets/enemigos/Nido.png" id="2_011lg"]
+[ext_resource type="Script" uid="uid://b6hsfh4lv556m" path="res://code/enemies/attack_types/melee_base_attack.gd" id="3_4jp1p"]
+[ext_resource type="Script" uid="uid://y17habp7batr" path="res://code/enemies/movement_types/movimiento_melee.gd" id="4_djnyv"]
+[ext_resource type="Script" uid="uid://dsa0i4bjb00pk" path="res://code/enemies/spawn_al_morir.gd" id="5_vxxdj"]
+[ext_resource type="Resource" uid="uid://dtxnk1hbngm3i" path="res://waves/selections/fija_1.tres" id="6_h82ip"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o68ir"]
+atlas = ExtResource("2_011lg")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jp1p"]
+atlas = ExtResource("2_011lg")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djnyv"]
+atlas = ExtResource("2_011lg")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxxdj"]
+atlas = ExtResource("2_011lg")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h82ip"]
+atlas = ExtResource("2_011lg")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xusg6"]
+atlas = ExtResource("2_011lg")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u6icy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o68ir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jp1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djnyv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vxxdj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h82ip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xusg6")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 11.0
+}]
+
+[node name="CharacterBody2D" unique_id=1609364648 instance=ExtResource("1_un8vq")]
+
+[node name="CollisionShape2D" parent="." index="0" unique_id=1538116938]
+position = Vector2(4, -3)
+scale = Vector2(1.1301302, 1.1289778)
+
+[node name="Sprite2D" parent="." index="1" unique_id=474413777]
+sprite_frames = SubResource("SpriteFrames_u6icy")
+frame_progress = 0.07418032
+
+[node name="CollisionShape2D" parent="hurtbox" parent_id_path=PackedInt32Array(1602096318) index="0" unique_id=1735350956]
+position = Vector2(5, -3)
+scale = Vector2(0.5762903, 0.6762377)
+
+[node name="AtaqueContacto" type="Node" parent="." index="6" unique_id=1355815937]
+script = ExtResource("3_4jp1p")
+metadata/_custom_type_script = "uid://b6hsfh4lv556m"
+
+[node name="MovimientoMelee" type="Node" parent="." index="7" unique_id=167747957]
+script = ExtResource("4_djnyv")
+speed = 150.0
+metadata/_custom_type_script = "uid://y17habp7batr"
+
+[node name="SpawnAlMorir" type="Node" parent="." index="8" unique_id=1818239247]
+script = ExtResource("5_vxxdj")
+enemigos = ExtResource("6_h82ip")

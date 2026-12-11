@@ -284,10 +284,11 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v5agg"]
 size = Vector2(17, 38)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1100067023 node_paths=PackedStringArray("mele") groups=["jugador"]]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1100067023 node_paths=PackedStringArray("mele", "distancia") groups=["jugador"]]
 collision_mask = 4
 script = ExtResource("1_smehm")
 mele = NodePath("PivotMelee")
+distancia = NodePath("PivotDistancia")
 
 [node name="colisiones" type="CollisionShape2D" parent="." unique_id=181571105]
 position = Vector2(1, 2)
@@ -311,11 +312,6 @@ shape = SubResource("RectangleShape2D_v5agg")
 script = ExtResource("3_qhqgy")
 metadata/_custom_type_script = "uid://cbxiidsbpsqxt"
 
-[node name="ArmaDistancia" parent="." unique_id=1174422915 node_paths=PackedStringArray("player", "origen") instance=ExtResource("4_dqkch")]
-visible = false
-player = NodePath("..")
-origen = NodePath("..")
-
 [node name="LifeBar" parent="." unique_id=1418555810 node_paths=PackedStringArray("objective") instance=ExtResource("5_qlg0r")]
 objective = NodePath("..")
 
@@ -333,6 +329,13 @@ position_smoothing_speed = 2.0
 script = ExtResource("8_smehm")
 player = NodePath("..")
 cooldown = 0.4
+
+[node name="PivotDistancia" type="Node2D" parent="." unique_id=1658983022]
+
+[node name="ArmaDistancia" parent="PivotDistancia" unique_id=1174422915 node_paths=PackedStringArray("player", "origen") instance=ExtResource("4_dqkch")]
+position = Vector2(22, 0)
+player = NodePath("../..")
+origen = NodePath("../..")
 
 [node name="PivotMelee" type="Node2D" parent="." unique_id=640892971]
 
