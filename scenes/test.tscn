@@ -18,17 +18,20 @@ script = ExtResource("1_j5jx5")
 death_controller = NodePath("DeathController")
 to_shop = NodePath("Area2D")
 
-[node name="DeathController" type="Node" parent="." unique_id=566937032 node_paths=PackedStringArray("death_panel")]
-script = ExtResource("2_iyx0m")
-death_panel = NodePath("../CanvasLayer/Control")
-metadata/_custom_type_script = "uid://bqtv43e3hdmun"
-
 [node name="EnemySpawner" type="Node" parent="." unique_id=1163163853]
 script = ExtResource("5_at5dv")
 oleadas = Array[ExtResource("6_jcd4p")]([ExtResource("7_uacia"), ExtResource("7_yk7ts"), ExtResource("7_yk7ts")])
 metadata/_custom_type_script = "uid://djec87lpegq8v"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=136454402]
+
+[node name="WarningContainer" type="Control" parent="CanvasLayer" unique_id=1082737718]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Control" parent="CanvasLayer" unique_id=76201619 instance=ExtResource("3_74lek")]
 
@@ -44,3 +47,9 @@ shape = SubResource("RectangleShape2D_8wlmy")
 [node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=879716788]
 position = Vector2(338, 132)
 texture = ExtResource("9_uacia")
+
+[node name="DeathController" type="Node2D" parent="." unique_id=2133350986 node_paths=PackedStringArray("death_panel", "warnings")]
+script = ExtResource("2_iyx0m")
+death_panel = NodePath("../CanvasLayer/Control")
+warnings = NodePath("../CanvasLayer/WarningContainer")
+metadata/_custom_type_script = "uid://bqtv43e3hdmun"

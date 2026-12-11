@@ -1,13 +1,47 @@
 [gd_scene format=3 uid="uid://b0tw8xoj6c65h"]
 
+[ext_resource type="Script" uid="uid://buvwxfcj3feaj" path="res://scenes/death_screen.gd" id="1_a70nk"]
 [ext_resource type="Script" uid="uid://dpadslxnabpwv" path="res://code/ui/end_modal/retry_button.gd" id="1_jlil2"]
+[ext_resource type="FontFile" uid="uid://b4u1epcsn26yy" path="res://assets/fonts/Silkscreen/Silkscreen-Bold.ttf" id="1_vl56l"]
+[ext_resource type="FontFile" uid="uid://d3kpm8ikg7vhd" path="res://assets/fonts/Silkscreen/Silkscreen-Regular.ttf" id="2_a70nk"]
+[ext_resource type="Texture2D" uid="uid://dmyk83v4kmn3w" path="res://assets/ui/button.png" id="4_2v31h"]
 
-[node name="Control" type="Panel" unique_id=76201619]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uacia"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a70nk"]
+texture = ExtResource("4_2v31h")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2v31h"]
+texture = ExtResource("4_2v31h")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[node name="Control" type="Panel" unique_id=76201619 node_paths=PackedStringArray("text", "buttons", "salir_button")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uacia")
+script = ExtResource("1_a70nk")
+text = NodePath("VBoxContainer/Label")
+buttons = NodePath("VBoxContainer/HBoxContainer")
+salir_button = NodePath("VBoxContainer/HBoxContainer/Salir")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1411596116]
 layout_mode = 1
@@ -19,10 +53,40 @@ grow_vertical = 2
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=2117486610]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("1_vl56l")
+theme_override_font_sizes/font_size = 48
 text = "Has nigga perdido"
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=1143386395]
+[node name="Control" type="Control" parent="VBoxContainer" unique_id=1848513769]
 layout_mode = 2
-text = "Reintentar"
+size_flags_vertical = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=359210724]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1143386395]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_a70nk")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_a70nk")
+text = "Try again"
 script = ExtResource("1_jlil2")
+
+[node name="Control" type="Control" parent="VBoxContainer/HBoxContainer" unique_id=1396932870]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="Salir" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1359583224]
+texture_filter = 1
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_a70nk")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_2v31h")
+text = "Exit"
+
+[node name="Control2" type="Control" parent="VBoxContainer" unique_id=1978984700]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
