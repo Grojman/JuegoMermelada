@@ -7,7 +7,12 @@ func _init() -> void:
 	titulo = "Blood frenzy"
 	descripcion = "+ 15 attack speed on the melee weapon"
 	coste_vida = 15
+	ruta_imagen = "res://assets/mejoras/marapido.png"
+
 
 
 func modify(player: Node, spawner: EnemySpawner) -> void:
 	(Components.find_node_by_type(player, MeleeWeapon) as MeleeWeapon).cooldown -= amount
+
+func change_value(new_value: float) -> void:
+	amount = new_value

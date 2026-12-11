@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://bp3bdj0nx17bp" path="res://code/components/attack_transmission/effects_giver.gd" id="7_smehm"]
 [ext_resource type="Script" uid="uid://b8kacqisle2e7" path="res://code/components/skill_component/dash_skill.gd" id="8_smehm"]
 [ext_resource type="Script" uid="uid://cj6wc7x4k0p4p" path="res://code/ui/floating_numbers.gd" id="10_y4r1p"]
+[ext_resource type="Script" uid="uid://bbcllfqsk56nx" path="res://code/components/parry_enemies.gd" id="11_d2wvv"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
 size = Vector2(20, 42)
@@ -284,6 +285,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v5agg"]
 size = Vector2(17, 38)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_7otcp"]
+radius = 1295.2815
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1100067023 node_paths=PackedStringArray("mele") groups=["jugador"]]
 collision_mask = 4
 script = ExtResource("1_smehm")
@@ -351,3 +355,9 @@ offset_bottom = -65.0
 script = ExtResource("10_y4r1p")
 vida = NodePath("../VidaJugador")
 metadata/_custom_type_script = "uid://cj6wc7x4k0p4p"
+
+[node name="ParryEnemies" type="Area2D" parent="." unique_id=1471263312]
+script = ExtResource("11_d2wvv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ParryEnemies" unique_id=1687309776]
+shape = SubResource("CircleShape2D_7otcp")

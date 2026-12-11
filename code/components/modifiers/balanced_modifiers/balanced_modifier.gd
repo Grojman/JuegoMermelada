@@ -18,7 +18,7 @@ var max: int = 30
 # Called when the node enters the scene tree for the first time.
 func _init() -> void:
 	titulo = "Spiritual balance"
-	descripcion = "Enhance 2 of your attributes"
+	descripcion = "Enhance 2 of your attribute\n"
 	coste_vida = floori(((max - min) * randf())) + min
 	var option1 = randi_range(0, ALL_MODIFIERS.size() -1)
 	var option2 = randi_range(0, ALL_MODIFIERS.size() -1)
@@ -31,3 +31,7 @@ func _init() -> void:
 	modifier2.change_value(ALL_MODIFIERS[option2][1])
 	chosen_modifiers.append(modifier1)
 	chosen_modifiers.append(modifier2)
+
+func modify(player: Node, spawner: EnemySpawner) -> void:
+	for i in chosen_modifiers:
+		i.modify(player, spawner)
