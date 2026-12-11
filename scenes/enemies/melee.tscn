@@ -108,7 +108,6 @@ animations = [{
 scale = Vector2(0.43241286, 0.66808283)
 
 [node name="Sprite2D" parent="." index="1" unique_id=474413777]
-modulate = Color(1, 1, 1, 1)
 self_modulate = Color(0.8217887, 0.82178867, 0.82178867, 1)
 rotation = -0.009267028
 sprite_frames = SubResource("SpriteFrames_naout")
@@ -125,6 +124,8 @@ vidaMaxima = 1
 
 [node name="MovimientoMelee" type="Node" parent="." index="5" unique_id=1067122665]
 script = ExtResource("3_5y7kq")
+radio_separacion = 50.0
+fuerza_separacion = 1.0
 speed = 100.0
 metadata/_custom_type_script = "uid://y17habp7batr"
 
