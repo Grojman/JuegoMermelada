@@ -1,10 +1,26 @@
 [gd_scene format=3 uid="uid://chuhl2cpq561n"]
 
+[ext_resource type="Texture2D" uid="uid://bbbek7hcyfira" path="res://assets/ui/mejora_borde.png" id="1_t7x2t"]
 [ext_resource type="Script" uid="uid://ctsfeci2txypp" path="res://code/ui/mejora_visual.gd" id="1_u3vyn"]
 [ext_resource type="FontFile" uid="uid://b4u1epcsn26yy" path="res://assets/fonts/Silkscreen/Silkscreen-Bold.ttf" id="2_hqmyq"]
+[ext_resource type="Shader" uid="uid://rgdqiry86cut" path="res://scenes/mejora_splitted.gdshader" id="3_t7x2t"]
 [ext_resource type="FontFile" uid="uid://d3kpm8ikg7vhd" path="res://assets/fonts/Silkscreen/Silkscreen-Regular.ttf" id="3_xm603"]
 
-[node name="Control" type="PanelContainer" unique_id=1560834759 node_paths=PackedStringArray("titulo", "descripcion", "coste")]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d2wvv"]
+content_margin_left = 32.0
+content_margin_top = 32.0
+content_margin_right = 32.0
+content_margin_bottom = 32.0
+texture = ExtResource("1_t7x2t")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hqmyq"]
+shader = ExtResource("3_t7x2t")
+shader_parameter/usar_segunda = false
+shader_parameter/diagonal = true
+shader_parameter/oscuridad = 0.0
+
+[node name="Control" type="PanelContainer" unique_id=1560834759 node_paths=PackedStringArray("titulo", "descripcion", "coste", "imagen")]
+texture_filter = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -18,12 +34,15 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxTexture_d2wvv")
 script = ExtResource("1_u3vyn")
 titulo = NodePath("HBoxContainer/Titulo")
 descripcion = NodePath("HBoxContainer/Descripcion")
 coste = NodePath("HBoxContainer/Coste")
+imagen = NodePath("HBoxContainer/TextureRect")
 
 [node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=1467626972]
+custom_maximum_size = Vector2(300, -1)
 layout_mode = 2
 
 [node name="Titulo" type="Label" parent="HBoxContainer" unique_id=798338158]
@@ -31,15 +50,24 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_hqmyq")
 theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=1893885415]
+texture_filter = 1
+material = SubResource("ShaderMaterial_hqmyq")
+custom_minimum_size = Vector2(256, 256)
+custom_maximum_size = Vector2(256, 256)
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_horizontal = 4
+size_flags_vertical = 6
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Descripcion" type="Label" parent="HBoxContainer" unique_id=1169858221]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_xm603")
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="Coste" type="Label" parent="HBoxContainer" unique_id=984092301]
 layout_mode = 2

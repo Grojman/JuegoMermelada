@@ -6,6 +6,7 @@ extends Node2D
 @export var options_container : Control
 var player_in: bool = false
 var shop_loaded: bool = false
+var cargando: bool = false
 var shop_showed: bool = false
 var closed: bool = false
 @export var show_duration: float = 0.5
@@ -20,8 +21,16 @@ var used_this_time: Array[int] = []
 var all_the_foking_modifieres: Array[Modifier] = [
 	IncreaseSpeed.new(),
 	AddDamageToMeleeWeapon.new(),
-	IncreaseDistanciaArma.new()
+	IncreaseDistanciaArma.new(),
+	AddAttackSpeedArmaDistancia.new(),
+	AddAttackSpeedMelee.new(),
+	AddDashCooldown.new(),
+	AddHealMelee.new(),
 ]
+var enhanced_modifiers: Array[Modifier] = [
+	AddParryModifier.new()
+]
+var last_modificador: Modifier = null
 var the_foking_heal_modifier: Modifier = HealMaxModifier.new()
 const MODIFIER_SCENE: PackedScene = preload("res://scenes/mejora.tscn")
 
@@ -118,31 +127,68 @@ func close_shop():
 
 func _load_shop():
 	# hay que crear opciones dentro de la tienda para que cuando se elija uno pues eso
-	for i in options_container.get_children():
-		i.queue_free()
+	if cargando:
+		return
+	cargando = true
+	var viejas = options_container.get_children()
+	if not viejas.is_empty():
+		# Un solo tween en paralelo: todas las cartas salen a la vez
+		var tween_salida = create_tween().set_parallel(true)
+		var counter = 0
+		for i in viejas:
+			tween_salida.tween_property(i, "position:x", get_viewport_rect().size.x * (-1 if counter == 0 else 1), 0.2)
+			counter += 1
+		# Espera a que terminen TODAS antes de seguir
+		await tween_salida.finished
+		for i in viejas:
+			options_container.remove_child(i)
+			i.queue_free()
+
+	var nuevas: Array[MejoraCard] = []
 	for a in range(options_amount):
-		var opcion = randi_range(0, all_the_foking_modifieres.size() - 1)
-		while GameData.used_modifiers[opcion]:
-			if opcion == all_the_foking_modifieres.size() -1:
-				opcion = 0
-			else:
-				opcion += 1
 		var visual: MejoraCard = MODIFIER_SCENE.instantiate()
-		visual.modificador = all_the_foking_modifieres[opcion]
+		while visual.modificador == null or last_modificador == visual.modificador:
+			var tipo_opcion = randi_range(0, 99)
+			if tipo_opcion > 90:
+				visual.modificador = ChaoticModifier.new()
+			elif tipo_opcion > 70:
+				visual.modificador = BalancedModifer.new()
+			elif tipo_opcion > 20:
+				var opcion = randi_range(0, all_the_foking_modifieres.size() - 1)
+				visual.modificador = all_the_foking_modifieres[opcion]
+			else:
+				var opcion = randi_range(0, enhanced_modifiers.size() - 1)
+				visual.modificador = enhanced_modifiers[opcion]
+		
+		last_modificador = visual.modificador
+			
 		visual.desactivado = player_vida.vidaMaxima <= visual.modificador.coste_vida
 		visual.player = player
 		visual.escogido.connect(close_shop)
 		print('Nueva opcion')
 		options_container.add_child(visual)
-		if visual.modificador.appear_once:
-			GameData.used_modifiers[opcion] = true
-		used_this_time.append(opcion)
+		nuevas.append(visual)
 	var curar: MejoraCard = MODIFIER_SCENE.instantiate()
 	curar.modificador = the_foking_heal_modifier
 	curar.player = player
 	curar.escogido.connect(close_shop)
 	options_container.add_child(curar)
+
+	await options_container.sort_children
+	await get_tree().process_frame
+
+	var ancho = get_viewport_rect().size.x
+	var tween_entrada = create_tween().set_parallel(true)
+	# Inverso de la salida: la primera carta entra por la izquierda
+	# (por donde salió la primera vieja) y el resto por la derecha
+	var cartas = options_container.get_children()
+	for idx in cartas.size():
+		var carta = cartas[idx]
+		var destino = carta.position.x
+		carta.position.x = destino + ancho * (-1 if idx == 0 else 1)
+		tween_entrada.tween_property(carta, "position:x", destino, 0.2)
 	shop_loaded = true
+	cargando = false
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
