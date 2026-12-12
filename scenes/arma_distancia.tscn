@@ -66,7 +66,6 @@ cooldown = 0.2
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=597680118]
 texture_filter = 1
 position = Vector2(-3.8146973e-06, -3.8146973e-06)
-scale = Vector2(1.689, 1.689)
 sprite_frames = SubResource("SpriteFrames_8wlmy")
 animation = &"shoot"
 autoplay = "idle"

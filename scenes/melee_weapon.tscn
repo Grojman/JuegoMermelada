@@ -1,31 +1,130 @@
 [gd_scene format=3 uid="uid://dgi0ohd4fpnl8"]
 
-[ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="1_jb5wq"]
 [ext_resource type="Script" uid="uid://driv0el70jv84" path="res://code/components/mouse_component/melee_weapon.gd" id="2_hwmam"]
+[ext_resource type="Texture2D" uid="uid://de61i62v5emm5" path="res://assets/player/Tajo.png" id="2_xyy1d"]
 [ext_resource type="Script" uid="uid://bp3bdj0nx17bp" path="res://code/components/attack_transmission/effects_giver.gd" id="3_wefea"]
 [ext_resource type="Script" uid="uid://c8n80qes17dyu" path="res://code/components/attack_transmission/effects/damage_enemy.gd" id="4_hwmam"]
 [ext_resource type="Script" uid="uid://tfag5qmxddra" path="res://code/components/attack_transmission/effects/healh_effect_melee.gd" id="5_wefea"]
 [ext_resource type="Script" uid="uid://6y5dpmteetct" path="res://code/components/attack_transmission/effects/knocback.gd" id="6_xyy1d"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_qori3"]
+atlas = ExtResource("2_xyy1d")
+region = Rect2(0, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hw87"]
+atlas = ExtResource("2_xyy1d")
+region = Rect2(96, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7hej"]
+atlas = ExtResource("2_xyy1d")
+region = Rect2(192, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_auw75"]
+atlas = ExtResource("2_xyy1d")
+region = Rect2(288, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g3b3s"]
+atlas = ExtResource("2_xyy1d")
+region = Rect2(384, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0liqr"]
+atlas = ExtResource("2_xyy1d")
+region = Rect2(480, 96, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omsog"]
+atlas = ExtResource("2_xyy1d")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4b7d"]
+atlas = ExtResource("2_xyy1d")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q31vn"]
+atlas = ExtResource("2_xyy1d")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1w4h"]
+atlas = ExtResource("2_xyy1d")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xri3c"]
+atlas = ExtResource("2_xyy1d")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7kh6"]
+atlas = ExtResource("2_xyy1d")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v5agg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qori3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hw87")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7hej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_auw75")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g3b3s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0liqr")
+}],
+"loop": 0,
+"name": &"buffed",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_omsog")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x4b7d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q31vn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1w4h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xri3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b7kh6")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 11.0
+}]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
-size = Vector2(118, 601.5)
+size = Vector2(55.999985, 64.36867)
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_7otcp"]
-points = PackedVector2Array(516, -226, 2, 0, 516, 194)
+points = PackedVector2Array(112, -82, 42, -10, 110, 56)
 
-[node name="MeleeWeapon" type="Node2D" unique_id=223877365 node_paths=PackedStringArray("self_giver", "weapon_area", "normal_attack", "cool_attack")]
-scale = Vector2(0.5, 0.5)
+[node name="MeleeWeapon" type="Node2D" unique_id=223877365 node_paths=PackedStringArray("self_giver", "weapon_area", "sprite", "normal_attack", "cool_attack")]
 script = ExtResource("2_hwmam")
 self_giver = NodePath("EffectsGiver")
 weapon_area = NodePath("Area2D")
+sprite = NodePath("Sprite2D")
 normal_attack = NodePath("Area2D/normal_attack")
 cool_attack = NodePath("Area2D/cool_attack")
 mouse_button = 2
 cooldown = 0.4
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1355613944]
-visible = false
-texture = ExtResource("1_jb5wq")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=2112210190]
+texture_filter = 1
+position = Vector2(0, 6)
+sprite_frames = SubResource("SpriteFrames_v5agg")
+animation = &"buffed"
 
 [node name="EffectsGiver" type="Node" parent="." unique_id=13613097 node_paths=PackedStringArray("defaultEffects")]
 script = ExtResource("3_wefea")
@@ -45,13 +144,14 @@ script = ExtResource("6_xyy1d")
 metadata/_custom_type_script = "uid://6y5dpmteetct"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=342626598]
-collision_layer = 0
-collision_mask = 2
+collision_layer = 8
+collision_mask = 10
 
 [node name="normal_attack" type="CollisionShape2D" parent="Area2D" unique_id=314626059]
-position = Vector2(244, -2)
+position = Vector2(28.184332, -14.017409)
 rotation = 1.5702195
 shape = SubResource("RectangleShape2D_7otcp")
 
 [node name="cool_attack" type="CollisionShape2D" parent="Area2D" unique_id=1887981072]
+position = Vector2(-54, 6)
 shape = SubResource("ConvexPolygonShape2D_7otcp")

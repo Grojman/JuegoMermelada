@@ -6,6 +6,7 @@ var efectos_devueltos: EffectsGiver
 func Apply(sender: Node, carry: Node, reciever: Node):
 	var enemies = Components.find_node_by_type(sender, ParryEnemies) as ParryEnemies
 	if reciever is Bala:
+		print('a')
 		efectos_devueltos = Components.find_node_by_type(sender, ArmaDistancia).efectos
 		var c = EffectsContainer.new()
 		efectos_devueltos.prepare_container(c)

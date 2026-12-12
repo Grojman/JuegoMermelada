@@ -13,6 +13,7 @@ func _init() -> void:
 
 func modify(player: Node, spawner: EnemySpawner) -> void:
 	(Components.find_node_by_type(player, MeleeWeapon) as MeleeWeapon).cooldown -= amount
+	(Components.find_node_by_type(player, MeleeWeapon) as MeleeWeapon).add_animation_duration(-amount / 3)
 
 func change_value(new_value: float) -> void:
 	amount = new_value
