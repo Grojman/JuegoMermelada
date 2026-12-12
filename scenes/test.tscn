@@ -9,8 +9,8 @@
 [ext_resource type="Resource" uid="uid://c4a5c8y0sduqe" path="res://waves/base_1.tres" id="7_uacia"]
 [ext_resource type="Script" uid="uid://c4013ybrr6qys" path="res://code/to_shop.gd" id="8_jcd4p"]
 [ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="9_uacia"]
-[ext_resource type="Resource" path="res://waves/generador.tres" id="20_gen"]
-[ext_resource type="Resource" path="res://waves/quimera.tres" id="21_quimera"]
+[ext_resource type="Resource" uid="uid://yqc0eyyhhrkh" path="res://waves/generador.tres" id="20_gen"]
+[ext_resource type="Resource" uid="uid://rafa8jbhwrfg" path="res://waves/quimera.tres" id="21_quimera"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yk7ts"]
 texture = ExtResource("2_yk7ts")
@@ -302,7 +302,6 @@ metadata/_custom_type_script = "uid://djec87lpegq8v"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=136454402]
 layer = 3
-visible = false
 
 [node name="WarningContainer" type="Control" parent="CanvasLayer" unique_id=1082737718]
 layout_mode = 3
@@ -315,7 +314,6 @@ grow_vertical = 2
 [node name="Control" parent="CanvasLayer" unique_id=76201619 instance=ExtResource("3_74lek")]
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1415380884 node_paths=PackedStringArray("spawner")]
-visible = false
 script = ExtResource("8_jcd4p")
 spawner = NodePath("../EnemySpawner")
 
