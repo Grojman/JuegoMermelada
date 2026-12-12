@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bj2f8x4147gkv"]
 
 [ext_resource type="PackedScene" uid="uid://ctye70k6wushn" path="res://scenes/enemies/enemy.tscn" id="1_base"]
 [ext_resource type="Script" uid="uid://y17habp7batr" path="res://code/enemies/movement_types/movimiento_melee.gd" id="2_mov"]
@@ -8,30 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://o7a7lk8p2vo8" path="res://scenes/enemies/bala_enemigo.tscn" id="6_bala"]
 [ext_resource type="Script" uid="uid://bp3bdj0nx17bp" path="res://code/components/attack_transmission/effects_giver.gd" id="7_giver"]
 [ext_resource type="Script" uid="uid://bknsydb4nehw7" path="res://code/components/attack_transmission/effects/damage_player.gd" id="8_dmg"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q00"]
-atlas = ExtResource("4_tex")
-region = Rect2(0, 0, 96, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q01"]
-atlas = ExtResource("4_tex")
-region = Rect2(96, 0, 96, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q02"]
-atlas = ExtResource("4_tex")
-region = Rect2(192, 0, 96, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q03"]
-atlas = ExtResource("4_tex")
-region = Rect2(288, 0, 96, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q04"]
-atlas = ExtResource("4_tex")
-region = Rect2(384, 0, 96, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q05"]
-atlas = ExtResource("4_tex")
-region = Rect2(480, 0, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q10"]
 atlas = ExtResource("4_tex")
@@ -57,6 +33,30 @@ region = Rect2(384, 96, 96, 96)
 atlas = ExtResource("4_tex")
 region = Rect2(480, 96, 96, 96)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_q00"]
+atlas = ExtResource("4_tex")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q01"]
+atlas = ExtResource("4_tex")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q02"]
+atlas = ExtResource("4_tex")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q03"]
+atlas = ExtResource("4_tex")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q04"]
+atlas = ExtResource("4_tex")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q05"]
+atlas = ExtResource("4_tex")
+region = Rect2(480, 0, 96, 96)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_quimera"]
 animations = [{
 "frames": [{
@@ -78,7 +78,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_q15")
 }],
-"loop": false,
+"loop": 0,
 "name": &"death",
 "speed": 10.0
 }, {
@@ -101,36 +101,35 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_q05")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk",
 "speed": 9.0
 }]
 
-[node name="CharacterBody2D" instance=ExtResource("1_base")]
+[node name="CharacterBody2D" unique_id=1379802175 instance=ExtResource("1_base")]
 
-[node name="CollisionShape2D" parent="." index="0"]
+[node name="CollisionShape2D" parent="." index="0" unique_id=1538116938]
 position = Vector2(0, 0)
 scale = Vector2(0.8, 0.9)
 
-[node name="Sprite2D" parent="." index="1"]
+[node name="Sprite2D" parent="." index="1" unique_id=474413777]
 sprite_frames = SubResource("SpriteFrames_quimera")
-animation = &"walk"
 
-[node name="VidaEnemigo" parent="." index="3"]
-vidaMaxima = 8
+[node name="VidaEnemigo" parent="." index="3" unique_id=1400455401]
+vidaMaxima = 200
 
-[node name="MovimientoMelee" type="Node" parent="." index="5"]
+[node name="MovimientoMelee" type="Node" parent="." index="5" unique_id=976052468]
 script = ExtResource("2_mov")
 radio_separacion = 80.0
 fuerza_separacion = 1.0
 speed = 60.0
 
-[node name="AtaqueContacto" type="Node" parent="." index="6" node_paths=PackedStringArray("hurtbox")]
+[node name="AtaqueContacto" type="Node" parent="." index="6" unique_id=641128577 node_paths=PackedStringArray("hurtbox")]
 script = ExtResource("3_cont")
 hurtbox = NodePath("../hurtbox")
 "daño" = 30
 
-[node name="AtaqueDistancia" type="Node2D" parent="." index="7" node_paths=PackedStringArray("efectos", "myself")]
+[node name="AtaqueDistancia" type="Node2D" parent="." index="7" unique_id=743750824 node_paths=PackedStringArray("efectos", "myself")]
 script = ExtResource("5_dist")
 bala = ExtResource("6_bala")
 efectos = NodePath("../EffectsGiver")
@@ -138,12 +137,12 @@ alcance = 400.0
 myself = NodePath("..")
 balas_por_disparo = 5
 dispersion_grados = 60.0
-cooldown = 2.5
 tiempo_aviso = 0.5
+cooldown = 2.5
 
-[node name="EffectsGiver" type="Node" parent="." index="8" node_paths=PackedStringArray("defaultEffects")]
+[node name="EffectsGiver" type="Node" parent="." index="8" unique_id=1858996158 node_paths=PackedStringArray("defaultEffects")]
 script = ExtResource("7_giver")
 defaultEffects = [NodePath("DamagePlayer")]
 
-[node name="DamagePlayer" type="Node" parent="EffectsGiver" index="0"]
+[node name="DamagePlayer" type="Node" parent="EffectsGiver" index="0" unique_id=502366613]
 script = ExtResource("8_dmg")
