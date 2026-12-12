@@ -6,6 +6,7 @@ class_name LifeRueda extends Node2D
 @export var grados_vida_completa: float = 360.0
 @export var sentido_horario: bool = true
 
+@export var vida_label: Label
 @export_group("Animación")
 @export var duracion_giro: float = 0.35
 @export var transicion: Tween.TransitionType = Tween.TRANS_BACK
@@ -13,6 +14,7 @@ class_name LifeRueda extends Node2D
 @export_group("Temblor en negativo")
 @export var temblor_min: float = 1.0
 @export var temblor_max: float = 3.0
+
 
 var vida: Vida
 var tween_giro: Tween
@@ -41,7 +43,12 @@ func _ready() -> void:
 	rueda.rotation = 0.0
 	posicion_base = rueda.position
 	vida.vidaCambiada.connect(_on_vida_cambiada)
+	vida.vidaCambiada.connect(_update_label)
+	(vida as VidaJugador).perdioVidaMaxima.connect(_update_label)
+	_update_label(null)
 
+func _update_label(_a) -> void:
+	vida_label.text = str(vida.vidaActual) + " / " + str(vida.vidaMaxima)
 
 func _process(_delta: float) -> void:
 	var jugador := vida as VidaJugador

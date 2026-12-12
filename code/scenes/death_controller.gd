@@ -51,7 +51,7 @@ func _show_death_panel() -> void:
 
 	for i in range(warnings_amount):
 		warnings.add_child(create_sprite(warning_frames))
-		await get_tree().create_timer(0.2).timeout
+		await get_tree().create_timer(0.1).timeout
 	
 	var tween = create_tween()
 	death_panel.visible = true

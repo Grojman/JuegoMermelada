@@ -1,13 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cex1wnmly8t2w"]
 
-[ext_resource type="Script" path="res://code/ui/life_ui/life_rueda.gd" id="1_rueda"]
+[ext_resource type="Script" uid="uid://byucfkdcvug7q" path="res://code/ui/life_ui/life_rueda.gd" id="1_rueda"]
 [ext_resource type="Texture2D" uid="uid://cx8g3h2uu07hm" path="res://assets/ui/Rueda.png" id="2_rueda"]
 [ext_resource type="Script" uid="uid://dh2r7t25fvme6" path="res://code/ui/life_ui/LifeBar.gd" id="3_bar"]
-[ext_resource type="Texture2D" path="res://assets/ui/AnilloVida.png" id="4_anillo"]
+[ext_resource type="Texture2D" uid="uid://difk3wh0vgopp" path="res://assets/ui/AnilloVida.png" id="4_anillo"]
+[ext_resource type="FontFile" uid="uid://d3kpm8ikg7vhd" path="res://assets/fonts/Silkscreen/Silkscreen-Regular.ttf" id="5_fc0rk"]
 
-[node name="LifeRueda" type="CanvasLayer"]
+[node name="LifeRueda" type="CanvasLayer" unique_id=453883930]
 
-[node name="Hud" type="Control" parent="."]
+[node name="Hud" type="Control" parent="." unique_id=815188210]
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
@@ -18,7 +19,8 @@ offset_bottom = 80.0
 scale = Vector2(3, 3)
 mouse_filter = 2
 
-[node name="Anillo" type="Control" parent="Hud" node_paths=PackedStringArray("life_bar", "secondary_life_bar", "negative_bar")]
+[node name="Anillo" type="Control" parent="Hud" unique_id=1556715091 node_paths=PackedStringArray("life_bar", "secondary_life_bar", "negative_bar")]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,7 +33,7 @@ life_bar = NodePath("Delantera")
 secondary_life_bar = NodePath("Trasera")
 negative_bar = NodePath("Negativa")
 
-[node name="Trasera" type="TextureProgressBar" parent="Hud/Anillo"]
+[node name="Trasera" type="TextureProgressBar" parent="Hud/Anillo" unique_id=1854952799]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -46,7 +48,7 @@ texture_progress = ExtResource("4_anillo")
 tint_under = Color(0.25, 0.25, 0.28, 1)
 tint_progress = Color(1, 0.75, 0.7, 1)
 
-[node name="Delantera" type="TextureProgressBar" parent="Hud/Anillo"]
+[node name="Delantera" type="TextureProgressBar" parent="Hud/Anillo" unique_id=792152183]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -59,7 +61,7 @@ fill_mode = 5
 texture_progress = ExtResource("4_anillo")
 tint_progress = Color(0.85, 0.1, 0.2, 1)
 
-[node name="Negativa" type="TextureProgressBar" parent="Hud/Anillo"]
+[node name="Negativa" type="TextureProgressBar" parent="Hud/Anillo" unique_id=2073152734]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -71,9 +73,22 @@ fill_mode = 4
 texture_progress = ExtResource("4_anillo")
 tint_progress = Color(0.55, 0.25, 1, 1)
 
-[node name="RuedaDial" type="Node2D" parent="Hud"]
+[node name="RuedaDial" type="Node2D" parent="Hud" unique_id=1122444613 node_paths=PackedStringArray("vida_label")]
 position = Vector2(32, 32)
 script = ExtResource("1_rueda")
+vida_label = NodePath("../Vida")
 
-[node name="Rueda" type="Sprite2D" parent="Hud/RuedaDial"]
+[node name="Rueda" type="Sprite2D" parent="Hud/RuedaDial" unique_id=1288523039]
 texture = ExtResource("2_rueda")
+
+[node name="Vida" type="Label" parent="Hud" unique_id=214856288]
+texture_filter = 1
+layout_mode = 0
+offset_left = -1.6666665
+offset_top = 54.666668
+offset_right = 68.333336
+offset_bottom = 77.66667
+theme_override_fonts/font = ExtResource("5_fc0rk")
+theme_override_font_sizes/font_size = 10
+text = "10 / 10"
+horizontal_alignment = 1
