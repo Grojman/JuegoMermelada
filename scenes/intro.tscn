@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://ccycq64rjg70g"]
+
+[ext_resource type="Script" uid="uid://bfhrljdpteudp" path="res://intro.gd" id="1_yjqpq"]
+[ext_resource type="Texture2D" uid="uid://pfj544g3k8jk" path="res://assets/player/single_frame.png" id="2_4bx60"]
+[ext_resource type="FontFile" uid="uid://d3kpm8ikg7vhd" path="res://assets/fonts/Silkscreen/Silkscreen-Regular.ttf" id="3_4bx60"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4bx60"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_yjqpq"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_i2l1n"]
+gradient = SubResource("Gradient_yjqpq")
+fill_from = Vector2(1, 0.66239315)
+
+[node name="Node2D" type="CanvasLayer" unique_id=444475235 node_paths=PackedStringArray("text", "image")]
+script = ExtResource("1_yjqpq")
+text = NodePath("Panel/RichTextLabel")
+image = NodePath("Panel/TextureRect")
+
+[node name="Panel" type="Panel" parent="." unique_id=2071886248]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4bx60")
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=1749556508]
+texture_filter = 1
+layout_mode = 0
+offset_left = 508.0
+offset_top = 533.0
+offset_right = 675.0
+offset_bottom = 756.0
+texture = ExtResource("2_4bx60")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel" unique_id=1559698166]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 35.0
+offset_bottom = 235.0
+grow_horizontal = 2
+theme_override_fonts/normal_font = ExtResource("3_4bx60")
+theme_override_font_sizes/normal_font_size = 32
+horizontal_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="Panel" unique_id=447409240]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -300.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = SubResource("GradientTexture2D_i2l1n")
+expand_mode = 2

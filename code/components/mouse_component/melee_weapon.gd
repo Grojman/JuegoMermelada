@@ -70,3 +70,8 @@ func _melee_attack() -> void:
 	self_giver.prepare_container(ataque)
 	for b in bodies:
 		ataque.apply_effects(player, null, b)
+	var parry := self_giver.find_effect(ParryBullet)
+	if parry:
+		for a in weapon_area.get_overlapping_areas():
+			if a is Bala:
+				parry.Apply(player, null, a)
