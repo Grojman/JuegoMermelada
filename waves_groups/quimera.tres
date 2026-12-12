@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WaveGroup" format=3]
+
+[ext_resource type="Script" uid="uid://bum3fh2fwgrx8" path="res://code/enemies/waves_system/WaveGroup.gd" id="1_grupo"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/quimera.tscn" id="2_quimera"]
+[ext_resource type="PackedScene" uid="uid://edpit1py80b5" path="res://scenes/enemies/melee.tscn" id="3_melee"]
+[ext_resource type="Script" uid="uid://builvbx82ktr" path="res://code/enemies/waves_system/SeleccionFija.gd" id="4_fija"]
+[ext_resource type="Script" uid="uid://bsmo1p46vd8hy" path="res://code/enemies/waves_system/patrones/PatronGoteo.gd" id="5_goteo"]
+
+[sub_resource type="Resource" id="Resource_seleccion"]
+script = ExtResource("4_fija")
+enemigos = Dictionary[PackedScene, int]({
+ExtResource("2_quimera"): 1,
+ExtResource("3_melee"): 4
+})
+metadata/_custom_type_script = "uid://builvbx82ktr"
+
+[sub_resource type="Resource" id="Resource_patron"]
+script = ExtResource("5_goteo")
+metadata/_custom_type_script = "uid://bsmo1p46vd8hy"
+
+[resource]
+script = ExtResource("1_grupo")
+enemies = SubResource("Resource_seleccion")
+patron = SubResource("Resource_patron")
+metadata/_custom_type_script = "uid://bum3fh2fwgrx8"

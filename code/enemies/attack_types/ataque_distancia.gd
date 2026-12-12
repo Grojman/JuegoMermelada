@@ -15,6 +15,10 @@ class_name AtaqueDistancia extends CooldownEffect
 ## Si se deja vacío, se busca el nodo del grupo "jugador".
 @export var player: Node2D
 
+@export_group("Abanico")
+@export var balas_por_disparo: int = 1
+@export var dispersion_grados: float = 40.0
+
 @export_group("Aviso")
 ## Segundos que el enemigo brilla antes de disparar, para que el jugador pueda esquivar (0 = sin aviso).
 @export var tiempo_aviso: float = 0.3
@@ -65,13 +69,21 @@ func _avisar() -> void:
 
 
 func _disparar() -> void:
+	var direccion_base := myself.global_position.direction_to(player.global_position)
+	var cantidad := maxi(1, balas_por_disparo)
+	for i in cantidad:
+		var desvio := 0.0
+		if cantidad > 1:
+			desvio = deg_to_rad(lerpf(-dispersion_grados * 0.5, dispersion_grados * 0.5, float(i) / (cantidad - 1)))
+		_crear_bala(direccion_base.rotated(desvio))
+
+
+func _crear_bala(direccion: Vector2) -> void:
 	var nueva_bala: Node2D = bala.instantiate()
 
 	var contenedor := EffectsContainer.new()
 	if efectos:
 		efectos.prepare_container(contenedor)
-
-	var direccion := myself.global_position.direction_to(player.global_position)
 
 	# A la escena, no al enemigo, para que no se mueva con él ni muera con él
 	get_tree().current_scene.add_child(nueva_bala)

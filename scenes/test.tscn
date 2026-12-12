@@ -7,9 +7,10 @@
 [ext_resource type="Script" uid="uid://djec87lpegq8v" path="res://code/enemies/enemy_spawner.gd" id="5_at5dv"]
 [ext_resource type="Script" uid="uid://nbj5neo28bxx" path="res://code/enemies/waves_system/wave.gd" id="6_jcd4p"]
 [ext_resource type="Resource" uid="uid://c4a5c8y0sduqe" path="res://waves/base_1.tres" id="7_uacia"]
-[ext_resource type="Resource" uid="uid://bq2hr2ihlvs8h" path="res://waves/base_2.tres" id="7_yk7ts"]
 [ext_resource type="Script" uid="uid://c4013ybrr6qys" path="res://code/to_shop.gd" id="8_jcd4p"]
 [ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="9_uacia"]
+[ext_resource type="Resource" path="res://waves/generador.tres" id="20_gen"]
+[ext_resource type="Resource" path="res://waves/quimera.tres" id="21_quimera"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yk7ts"]
 texture = ExtResource("2_yk7ts")
@@ -295,7 +296,8 @@ tile_set = SubResource("TileSet_8wlmy")
 
 [node name="EnemySpawner" type="Node" parent="." unique_id=1163163853]
 script = ExtResource("5_at5dv")
-oleadas = Array[ExtResource("6_jcd4p")]([ExtResource("7_uacia"), ExtResource("7_yk7ts"), ExtResource("7_yk7ts")])
+oleadas = Array[ExtResource("6_jcd4p")]([ExtResource("21_quimera"), ExtResource("7_uacia")])
+generador = ExtResource("20_gen")
 metadata/_custom_type_script = "uid://djec87lpegq8v"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=136454402]

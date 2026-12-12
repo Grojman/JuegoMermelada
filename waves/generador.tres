@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GeneradorOleadas" format=3]
+
+[ext_resource type="Script" path="res://code/enemies/waves_system/GeneradorOleadas.gd" id="1_gen"]
+[ext_resource type="PackedScene" uid="uid://edpit1py80b5" path="res://scenes/enemies/melee.tscn" id="2_melee"]
+[ext_resource type="PackedScene" uid="uid://bsnkl60lhd4k8" path="res://scenes/enemies/distancia.tscn" id="3_dist"]
+[ext_resource type="PackedScene" uid="uid://diroejlj7hkf3" path="res://scenes/enemies/nido.tscn" id="4_nido"]
+[ext_resource type="Resource" uid="uid://c3lgrvvdr53j6" path="res://patrones/goteo.tres" id="5_goteo"]
+[ext_resource type="Resource" uid="uid://c7w56ni01kwij" path="res://patrones/patron_1.tres" id="6_circulo"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/quimera.tscn" id="8_quimera"]
+[ext_resource type="Script" uid="uid://c3q02d1lwf2d3" path="res://code/enemies/waves_system/patrones/PatronSpawn.gd" id="7_patron"]
+
+[resource]
+script = ExtResource("1_gen")
+costes = Dictionary[PackedScene, int]({
+ExtResource("2_melee"): 1,
+ExtResource("3_dist"): 2,
+ExtResource("4_nido"): 4,
+ExtResource("8_quimera"): 8
+})
+patrones = Array[ExtResource("7_patron")]([ExtResource("5_goteo"), ExtResource("6_circulo")])

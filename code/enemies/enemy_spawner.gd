@@ -6,6 +6,7 @@ signal oleada_empezada(numero: int)
 signal oleada_terminada(numero: int)
 
 @export var oleadas: Array[Wave] = []
+@export var generador: GeneradorOleadas
 
 @export var empezar_automaticamente: bool = true
 
@@ -55,11 +56,14 @@ func siguiente_oleada() -> void:
 
 
 func _obtener_oleada(indice: int) -> Wave:
-	if oleadas.is_empty():
-		return null
-	if indice < oleadas.size():
+	if indice < oleadas.size() and oleadas[indice] != null:
 		return oleadas[indice]
-	return oleadas[oleadas.size() - 1]
+	if generador:
+		return generador.generar(maxi(0, indice - oleadas.size()))
+	for i in range(mini(indice, oleadas.size() - 1), -1, -1):
+		if oleadas[i] != null:
+			return oleadas[i]
+	return null
 
 
 
