@@ -28,7 +28,8 @@ var all_the_foking_modifieres: Array[Modifier] = [
 	AddHealMelee.new(),
 ]
 var enhanced_modifiers: Array[Modifier] = [
-	AddParryModifier.new()
+	AddParryModifier.new(),
+	AddReboteModifier.new()
 ]
 var last_modificador: Modifier = null
 var the_foking_heal_modifier: Modifier = HealMaxModifier.new()

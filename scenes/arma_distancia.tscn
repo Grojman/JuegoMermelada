@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://djgheam65cgrg" path="res://assets/player/Arma.png" id="3_b62m5"]
 [ext_resource type="Script" uid="uid://bt2isbaly8ot1" path="res://code/components/attack_transmission/effects/drain_player_life.gd" id="5_e2gif"]
 [ext_resource type="Script" uid="uid://cl6xe8greb4s7" path="res://code/components/attack_transmission/effects/damage_enemy_based_health.gd" id="6_b62m5"]
+[ext_resource type="Script" uid="uid://b6am2ik53g1a2" path="res://code/components/attack_transmission/effects/rebote_bala.gd" id="7_e822t"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_e822t"]
 atlas = ExtResource("3_b62m5")
@@ -83,6 +84,10 @@ script = ExtResource("5_e2gif")
 [node name="DamageEnemyBasedHealth" type="Node" parent="EffectsGiver" unique_id=1129400310]
 script = ExtResource("6_b62m5")
 metadata/_custom_type_script = "uid://cl6xe8greb4s7"
+
+[node name="ReboteBala" type="Node" parent="EffectsGiver" unique_id=1130858636]
+script = ExtResource("7_e822t")
+metadata/_custom_type_script = "uid://b6am2ik53g1a2"
 
 [node name="Marker2D" type="Marker2D" parent="." unique_id=2134647552]
 position = Vector2(18, 0)
