@@ -112,7 +112,6 @@ position = Vector2(3, -1)
 scale = Vector2(0.586641, 0.3750883)
 
 [node name="Sprite2D" parent="." index="1" unique_id=474413777]
-modulate = Color(1, 1, 1, 1)
 rotation = 0.01298773
 sprite_frames = SubResource("SpriteFrames_vt053")
 animation = &"death"
@@ -123,7 +122,8 @@ scale = Vector2(0.2400006, 0.1999976)
 
 [node name="MovimientoDistancia" type="Node" parent="." index="5" unique_id=1223332521]
 script = ExtResource("2_ogpxd")
-retraso_huida = 0.1
+distancia_min = 100.0
+retraso_huida = 1.0
 velocidad_huida = 0.611
 radio_separacion = 275.5
 fuerza_separacion = 10.0

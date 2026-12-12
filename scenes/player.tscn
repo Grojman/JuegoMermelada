@@ -319,6 +319,7 @@ script = ExtResource("3_qhqgy")
 metadata/_custom_type_script = "uid://cbxiidsbpsqxt"
 
 [node name="LifeBar" parent="." unique_id=1418555810 node_paths=PackedStringArray("objective") instance=ExtResource("5_qlg0r")]
+visible = false
 objective = NodePath("..")
 
 [node name="EffectsGiver" type="Node" parent="." unique_id=228755288]
