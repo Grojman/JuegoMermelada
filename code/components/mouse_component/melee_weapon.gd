@@ -33,18 +33,27 @@ func _ready() -> void:
 	
 
 func damage_taken(vida_: float):
-	if scale_value == 0:
+	if scale_value == 0 or prevent_once:
+		prevent_once = false
 		return
+	_check_life()
+	normal_attack.set_deferred("disabled", vida_ < 0)
+	cool_attack.set_deferred("disabled", vida_ >= 0)
+
+var prevent_once: bool = false
+
+func _check_life() -> void:
 	if not vida.vidaActual > 0:
 		if scale.x == scale_value:
 			scale *= 2
 	else:
 		if scale.x != scale_value:
 			scale = Vector2(scale_value, scale_value)
-	normal_attack.set_deferred("disabled", vida_ < 0)
-	cool_attack.set_deferred("disabled", vida_ >= 0)
 
 func action(delta: float) -> void:
+	prevent_once = vida.vidaActual < 0
+	if not prevent_once:
+		_check_life()
 	sprite.stop()
 	sprite.visible = true
 	sprite.play("default" if vida.vidaActual > 0 else "buffed")

@@ -1,12 +1,18 @@
 [gd_scene format=3 uid="uid://ctye70k6wushn"]
 
+[ext_resource type="Shader" uid="uid://bppnrghs7sk0t" path="res://scenes/hit_shader.gdshader" id="1_fcftc"]
 [ext_resource type="Script" uid="uid://dvqr0g7rhvxc3" path="res://code/components/health/VidaEnemigo.gd" id="4_5uy6h"]
 [ext_resource type="Script" uid="uid://cj6wc7x4k0p4p" path="res://code/ui/floating_numbers.gd" id="4_fcftc"]
 [ext_resource type="FontFile" uid="uid://d3kpm8ikg7vhd" path="res://assets/fonts/Silkscreen/Silkscreen-Regular.ttf" id="4_lu5c6"]
-[ext_resource type="PackedScene" uid="uid://rxdtexxf7dt0" path="res://scenes/LifeBar.tscn" id="5_c4w8v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xwavj"]
 size = Vector2(68, 74)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_38ino"]
+resource_local_to_scene = true
+shader = ExtResource("1_fcftc")
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/flash_amount = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xyy1d"]
 animations = [{
@@ -29,6 +35,7 @@ shape = SubResource("RectangleShape2D_xwavj")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=474413777]
 texture_filter = 1
+material = SubResource("ShaderMaterial_38ino")
 sprite_frames = SubResource("SpriteFrames_xyy1d")
 animation = &"walk"
 autoplay = "walk"
@@ -44,9 +51,6 @@ shape = SubResource("RectangleShape2D_7otcp")
 script = ExtResource("4_5uy6h")
 myself = NodePath("..")
 metadata/_custom_type_script = "uid://dvqr0g7rhvxc3"
-
-[node name="LifeBar" parent="." unique_id=1418555810 node_paths=PackedStringArray("objective") instance=ExtResource("5_c4w8v")]
-objective = NodePath("..")
 
 [node name="FloatingNumbers" type="Control" parent="." unique_id=1563121286 node_paths=PackedStringArray("vida")]
 layout_mode = 3

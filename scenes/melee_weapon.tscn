@@ -122,7 +122,8 @@ cooldown = 0.4
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=2112210190]
 texture_filter = 1
-position = Vector2(0, 6)
+position = Vector2(27, 5)
+rotation = -0.8381433
 sprite_frames = SubResource("SpriteFrames_v5agg")
 animation = &"buffed"
 

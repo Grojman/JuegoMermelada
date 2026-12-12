@@ -10,6 +10,11 @@ class_name MejoraCard
 var desactivado: bool =  false
 
 signal escogido()
+@export var altura_hover: float = 20.0
+@export var duracion_hover: float = 0.15
+
+var _hover_tween: Tween
+var _y_base: float
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -33,6 +38,26 @@ func _ready():
 		imagen.texture = load(modificador.ruta_imagen)
 	if desactivado:
 		modulate.a = 0.5
+	mouse_entered.connect(_on_hover.bind(true))
+	mouse_exited.connect(_on_hover.bind(false))
+
+func _on_hover(entrando: bool) -> void:
+	if desactivado:
+		return
+	# Guarda la Y de reposo solo cuando la carta está quieta.
+	# Si la guardases a mitad de animación, la carta "derivaría" hacia arriba.
+	if _hover_tween == null or not _hover_tween.is_running():
+		if entrando:
+			_y_base = position.y
+
+		# Cancela la animación anterior para que no se peleen dos tweens
+	if _hover_tween and _hover_tween.is_valid():
+		_hover_tween.kill()
+
+	var destino := _y_base - altura_hover if entrando else _y_base
+	_hover_tween = create_tween()
+	_hover_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_hover_tween.tween_property(self, "position:y", destino, duracion_hover)
 
 func _gui_input(event):
 	if event is InputEventMouseButton and not desactivado:

@@ -9,6 +9,17 @@ class_name VidaEnemigo extends Vida
 
 @export var ocultar_barra_vida: bool = true
 
+@export var flash_duracion: float = 0.15
+var _flash_tween: Tween
+
+func _flash() -> void:
+	if not is_instance_valid(sprite) or not (sprite.material is ShaderMaterial):
+		return
+	if _flash_tween and _flash_tween.is_valid():
+		_flash_tween.kill()  # si le pegas rápido dos veces, reinicia el flash
+		_flash_tween = sprite.create_tween()
+		_flash_tween.tween_property(sprite.material, "shader_parameter/flash_amount", 0.0, flash_duracion).from(1.0)
+
 
 func _ready() -> void:
 	super()
@@ -16,7 +27,7 @@ func _ready() -> void:
 		myself = get_parent()
 	if sprite == null and myself:
 		sprite = Components.find_node_by_type(myself, AnimatedSprite2D) as AnimatedSprite2D
-
+	dañoRecibido.connect(_flash)
 
 func recibirDaño(cantidad: int, puedeMatar: bool = true) -> void:
 	if muerto or cantidad <= 0:

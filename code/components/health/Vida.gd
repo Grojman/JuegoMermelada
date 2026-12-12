@@ -14,10 +14,8 @@ signal murio
 var vidaActual: int
 var muerto: bool = false
 
-
 func _ready() -> void:
 	vidaActual = vidaMaxima
-
 
 func recibirDaño(_cantidad: int, _puedeMatar: bool = true) -> void:
 	pass
