@@ -4,7 +4,7 @@ class_name AddReboteModifier
 var amount: int = 3
 
 func _init() -> void:
-	titulo = "Ricochet doctrine"
+	titulo = "Blip Blop"
 	descripcion = "Ranged bullets bounce off buildings"
 	coste_vida = 30
 	ruta_imagen = "res://assets/mejoras/madaño.png"

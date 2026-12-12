@@ -12,6 +12,7 @@ var contenedor: EffectsContainer
 
 var rebotes: int = 0
 var _rebotar_ahora: bool = false
+var _atravesar_ahora: bool = false
 
 func _ready() -> void:
 	body_entered.connect(_on_impacto)
@@ -32,7 +33,14 @@ func _on_impacto(body: Node) -> void:
 		_rebotar_ahora = false
 		_aplicar_rebote(body)
 		return
+	if _atravesar_ahora:
+		_atravesar_ahora = false
+		return
 	queue_free()
+
+
+func atravesar() -> void:
+	_atravesar_ahora = true
 
 
 func rebotar(maximo: int) -> void:

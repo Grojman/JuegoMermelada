@@ -29,7 +29,8 @@ var all_the_foking_modifieres: Array[Modifier] = [
 ]
 var enhanced_modifiers: Array[Modifier] = [
 	AddParryModifier.new(),
-	AddReboteModifier.new()
+	AddReboteModifier.new(),
+	AddAtravesarModifier.new()
 ]
 var last_modificador: Modifier = null
 var the_foking_heal_modifier: Modifier = HealMaxModifier.new()
@@ -160,6 +161,8 @@ func _load_shop():
 			else:
 				var opcion = randi_range(0, enhanced_modifiers.size() - 1)
 				visual.modificador = enhanced_modifiers[opcion]
+			if visual.modificador.appear_once and visual.modificador.has_method("ya_aplicado") and visual.modificador.ya_aplicado(player):
+				visual.modificador = null
 		
 		last_modificador = visual.modificador
 			
