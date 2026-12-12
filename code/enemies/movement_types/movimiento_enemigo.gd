@@ -13,7 +13,13 @@ class_name MovimientoEnemigo extends MovementController
 @export var sprite: Node2D
 @export var sprite_mira_izquierda: bool = false
 
+@export_group("Sonido")
+@export var sonido_movimiento: AudioStream
+@export var volumen_movimiento_db: float = 0.0
+
 const GRUPO_ENEMIGOS := "enemigos"
+
+var _reproductor_movimiento: AudioStreamPlayer2D
 
 
 func _ready() -> void:
@@ -24,6 +30,27 @@ func _ready() -> void:
 		myself.add_to_group(GRUPO_ENEMIGOS)
 	if sprite == null and myself:
 		sprite = Components.find_node_by_type(myself, AnimatedSprite2D) as Node2D
+	if sonido_movimiento:
+		_reproductor_movimiento = AudioStreamPlayer2D.new()
+		_reproductor_movimiento.stream = sonido_movimiento
+		_reproductor_movimiento.volume_db = volumen_movimiento_db
+		_reproductor_movimiento.finished.connect(_actualizar_sonido_movimiento)
+		myself.add_child.call_deferred(_reproductor_movimiento)
+
+
+func _process(_delta: float) -> void:
+	_actualizar_sonido_movimiento()
+
+
+func _actualizar_sonido_movimiento() -> void:
+	if _reproductor_movimiento == null or not _reproductor_movimiento.is_inside_tree():
+		return
+	var cuerpo := myself as CharacterBody2D
+	var moviendose := is_physics_processing() and cuerpo != null and cuerpo.velocity.length() > 1.0
+	if moviendose and not _reproductor_movimiento.playing:
+		_reproductor_movimiento.play()
+	elif not moviendose and _reproductor_movimiento.playing:
+		_reproductor_movimiento.stop()
 
 
 func _physics_process(delta: float) -> void:

@@ -34,6 +34,7 @@ func action(_delta: float) -> void:
 	if bala == null or origen == null:
 		push_warning("ArmaDistancia: falta asignar 'bala' u 'origen'")
 		return
+	Sonidos.reproducir(Sonidos.DISPARO_DISTANCIA)
 	if animation:
 		animation.stop()
 		animation.play("shoot")

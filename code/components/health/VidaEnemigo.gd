@@ -45,6 +45,7 @@ func morir() -> void:
 	if muerto:
 		return
 	super()
+	Sonidos.reproducir(Sonidos.MORIR_ENEMIGO)
 	if not is_instance_valid(myself):
 		return
 

@@ -2,6 +2,10 @@ extends Sprite2D
 class_name FlechaTienda
 @export var position_tienda: Node2D
 @export var spawner: EnemySpawner
+@export var amplitud_vaiven: float = 6.0
+@export var velocidad_vaiven: float = 5.0
+
+var _tiempo_vaiven: float = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -25,3 +29,5 @@ func _process(delta: float) -> void:
 	if position_tienda == null:
 		return
 	look_at(position_tienda.global_position)
+	_tiempo_vaiven += delta
+	offset.x = sin(_tiempo_vaiven * velocidad_vaiven) * amplitud_vaiven

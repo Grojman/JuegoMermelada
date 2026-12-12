@@ -9,6 +9,9 @@ var shop_loaded: bool = false
 var cargando: bool = false
 var shop_showed: bool = false
 var closed: bool = false
+var _abriendo: bool = false
+var _cerrando: bool = false
+var _sonido_cerca: AudioStreamPlayer
 @export var show_duration: float = 0.5
 @export var options_amount: int = 1
 @export var player: Node2D
@@ -49,6 +52,9 @@ func exit_shop(_a):
 	
 
 func _ready():	
+	_sonido_cerca = AudioStreamPlayer.new()
+	_sonido_cerca.stream = Sonidos.CERCA_TIENDA
+	add_child(_sonido_cerca)
 	trigger.body_entered.connect(_on_body)
 	trigger.body_exited.connect(_on_body_leave)
 	menu.position.y = get_viewport_rect().size.y
@@ -89,16 +95,24 @@ func _is_player(node: Node2D) -> bool:
 
 func _on_body_leave(body: Node2D):
 	player_in = not _is_player(body)
+	if not player_in:
+		_sonido_cerca.stop()
 	update_label()
 
 func _on_body(body: Node2D):
 	player_in = _is_player(body)
+	if player_in and not closed and not _sonido_cerca.playing:
+		_sonido_cerca.play()
 	update_label()
 
 func update_label():
 	label.visible = player_in and not closed
 
 func _show_shop():
+	if shop_showed or _abriendo or _cerrando:
+		return
+	_abriendo = true
+	Sonidos.reproducir(Sonidos.ABRIR_TIENDA)
 	var tween = create_tween()
 
 	tween.tween_property(
@@ -109,8 +123,13 @@ func _show_shop():
 	).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await tween.finished
 	shop_showed = true
+	_abriendo = false
 
 func hide_shop():
+	if _cerrando:
+		return
+	_cerrando = true
+	Sonidos.reproducir(Sonidos.CERRAR_TIENDA)
 	var tween = create_tween()
 
 	tween.tween_property(
@@ -122,8 +141,10 @@ func hide_shop():
 	
 	await tween.finished
 	shop_showed = false
+	_cerrando = false
 
 func close_shop():
+	Sonidos.reproducir(Sonidos.OBTENER_MEJORA)
 	hide_shop()
 	closed = true
 

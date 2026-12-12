@@ -51,6 +51,7 @@ func _check_life() -> void:
 			scale = Vector2(scale_value, scale_value)
 
 func action(delta: float) -> void:
+	Sonidos.reproducir(Sonidos.ATAQUE_MELEE)
 	prevent_once = vida.vidaActual < 0
 	if not prevent_once:
 		_check_life()

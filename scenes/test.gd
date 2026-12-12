@@ -40,5 +40,6 @@ func _colocar_jugador() -> void:
 
 
 func _on_jugador_murio() -> void:
+	Sonidos.reproducir(Sonidos.MORIR)
 	if is_instance_valid(player):
 		player.process_mode = Node.PROCESS_MODE_DISABLED

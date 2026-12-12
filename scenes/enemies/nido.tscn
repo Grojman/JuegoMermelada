@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dsa0i4bjb00pk" path="res://code/enemies/spawn_al_morir.gd" id="5_vxxdj"]
 [ext_resource type="Resource" uid="uid://dtxnk1hbngm3i" path="res://waves/selections/fija_1.tres" id="6_h82ip"]
 [ext_resource type="Script" uid="uid://cfw4ahdt3pfgq" path="res://code/enemies/attack_types/ataque_explosion.gd" id="6_vxxdj"]
+[ext_resource type="AudioStream" path="res://assets/sonidos/movNido.ogg" id="7_movnido"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u6icy"]
 atlas = ExtResource("2_011lg")
@@ -130,6 +131,7 @@ vidaMaxima = 10
 
 [node name="MovimientoMelee" type="Node" parent="." index="5" unique_id=167747957]
 script = ExtResource("4_djnyv")
+sonido_movimiento = ExtResource("7_movnido")
 radio_separacion = 60.0
 fuerza_separacion = 1.0
 speed = 150.0

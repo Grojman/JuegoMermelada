@@ -18,7 +18,7 @@
 [ext_resource type="Shader" uid="uid://dhxwenmyxp2r7" path="res://scenes/tinte.gdshader" id="16_tinte"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
-size = Vector2(20, 42)
+size = Vector2(8.666668, 25.333334)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t4otl"]
 atlas = ExtResource("3_y4r1p")
@@ -288,7 +288,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v5agg"]
-size = Vector2(17, 38)
+size = Vector2(7.3333335, 28.666668)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7otcp"]
 radius = 1295.2815
@@ -307,7 +307,7 @@ mele = NodePath("PivotMelee")
 distancia = NodePath("PivotDistancia")
 
 [node name="colisiones" type="CollisionShape2D" parent="." unique_id=181571105]
-position = Vector2(1, 2)
+position = Vector2(0.33333337, 2.6666667)
 shape = SubResource("RectangleShape2D_7otcp")
 
 [node name="PlayerMovement" type="Node2D" parent="." unique_id=1813526208 node_paths=PackedStringArray("myself")]
@@ -321,7 +321,7 @@ sprite_frames = SubResource("SpriteFrames_8wlmy")
 animation = &"walk_up"
 
 [node name="hitbox" type="CollisionShape2D" parent="." unique_id=2135080016]
-position = Vector2(0.5, 2)
+position = Vector2(-0.33333334, 1.6666665)
 shape = SubResource("RectangleShape2D_v5agg")
 
 [node name="VidaJugador" type="Node" parent="." unique_id=707608016]
