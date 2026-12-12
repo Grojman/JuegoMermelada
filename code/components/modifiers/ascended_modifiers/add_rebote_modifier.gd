@@ -7,7 +7,7 @@ func _init() -> void:
 	titulo = "Blip Blop"
 	descripcion = "Ranged bullets bounce off buildings"
 	coste_vida = 30
-	ruta_imagen = "res://assets/mejoras/madaño.png"
+	ruta_imagen = "res://assets/mejoras/rebote.png"
 
 func modify(player: Node, spawner: EnemySpawner) -> void:
 	var efectos := (Components.find_node_by_type(player, ArmaDistancia) as ArmaDistancia).efectos

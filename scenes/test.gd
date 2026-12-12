@@ -3,11 +3,19 @@ extends Node
 @export var death_controller : DeathController
 @export var to_shop: ToShop
 @export var punto_inicio: Node2D
+@export var spawner: EnemySpawner
 
 func _ready() -> void:
 	player = GameData.get_player()
 	player.reparent(self)
 	player.process_mode = Node.PROCESS_MODE_INHERIT
+	if spawner == null:
+		spawner = Components.find_node_by_type(self, EnemySpawner) as EnemySpawner
+	var flecha := Components.find_node_by_type(player, FlechaTienda) as FlechaTienda
+	if flecha:
+		flecha.position_tienda = to_shop
+		flecha.spawner = spawner
+		flecha.connect_spawner()
 	_colocar_jugador()
 
 	to_shop.player = player

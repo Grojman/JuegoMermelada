@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://bbcllfqsk56nx" path="res://code/components/parry_enemies.gd" id="11_d2wvv"]
 [ext_resource type="FontFile" uid="uid://d3kpm8ikg7vhd" path="res://assets/fonts/Silkscreen/Silkscreen-Regular.ttf" id="11_jej6c"]
 [ext_resource type="PackedScene" uid="uid://cex1wnmly8t2w" path="res://scenes/LifeRueda.tscn" id="12_3v2ag"]
+[ext_resource type="Texture2D" uid="uid://bn6uqdt6smkoa" path="res://assets/ui/flecha_salida.png" id="14_oprun"]
+[ext_resource type="Script" uid="uid://b6c3knwj3yrdo" path="res://scenes/flecha_tienda.gd" id="15_a8ls1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
 size = Vector2(20, 42)
@@ -372,3 +374,9 @@ script = ExtResource("11_d2wvv")
 shape = SubResource("CircleShape2D_7otcp")
 
 [node name="LifeRueda" parent="." unique_id=423935495 instance=ExtResource("12_3v2ag")]
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=439287210]
+texture_filter = 1
+position = Vector2(0.6666667, -31.333334)
+texture = ExtResource("14_oprun")
+script = ExtResource("15_a8ls1")

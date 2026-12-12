@@ -21,3 +21,4 @@ static func reiniciar() -> void:
 static func save_player(p: Node):
 	player = p
 	player.reparent(hider)
+	(Components.find_node_by_type(player, FlechaTienda) as FlechaTienda).hide_flecha()

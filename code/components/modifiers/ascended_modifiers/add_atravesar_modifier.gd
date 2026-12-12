@@ -5,7 +5,7 @@ func _init() -> void:
 	titulo = "Harder than..."
 	descripcion = "Ranged bullets pierce through enemies"
 	coste_vida = 30
-	ruta_imagen = "res://assets/mejoras/madaño.png"
+	ruta_imagen = "res://assets/mejoras/atravesar.png"
 	appear_once = true
 
 func modify(player: Node, spawner: EnemySpawner) -> void:

@@ -13,6 +13,8 @@ resource_local_to_scene = true
 shader = ExtResource("1_fcftc")
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 shader_parameter/flash_amount = 0.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/outline_width = 1.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xyy1d"]
 animations = [{

@@ -12,7 +12,15 @@ func _init() -> void:
 
 
 func modify(player: Node, spawner: EnemySpawner) -> void:
-	((Components.find_node_by_type(player, ArmaDistancia) as ArmaDistancia).efectos.find_effect(DamageEnemy) as DamageEnemy).damage += amount
+	var efectos := (Components.find_node_by_type(player, ArmaDistancia) as ArmaDistancia).efectos
+	# The ranged weapon uses DamageEnemyBasedHealth, not DamageEnemy
+	var dano = efectos.find_effect(DamageEnemyBasedHealth)
+	if dano == null:
+		dano = efectos.find_effect(DamageEnemy)
+	if dano == null:
+		push_warning("IncreaseDistanciaArma: the ranged weapon has no damage effect")
+		return
+	dano.damage += amount
 
 func change_value(new_value: float) -> void:
 	amount = new_value
