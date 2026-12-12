@@ -408,7 +408,7 @@ physics_layer_0/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_yk7ts")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wlmy"]
-size = Vector2(187.58997, 85.09664)
+size = Vector2(187.58997, 156.54037)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7mbro"]
 size = Vector2(20, 97)
@@ -457,7 +457,7 @@ script = ExtResource("8_jcd4p")
 spawner = NodePath("../EnemySpawner")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=799563252]
-position = Vector2(349.04828, 121)
+position = Vector2(355, 100.5)
 scale = Vector2(0.97071576, 0.6579773)
 shape = SubResource("RectangleShape2D_8wlmy")
 
