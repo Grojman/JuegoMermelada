@@ -102,7 +102,6 @@ func _process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE:
 		if a_tween and a_tween.is_running():
-			# First press: finish the current line instantly
 			a_tween.kill()
 			text.visible_ratio = 1.0
 		else:

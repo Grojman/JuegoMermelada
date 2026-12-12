@@ -4,7 +4,6 @@ class_name WaveGroup extends Resource
 
 @export var enemies: SelectionEnemies
 @export var patron: PatronSpawn
-## Segundos desde el inicio de la oleada hasta que empieza este grupo.
 @export var retraso_inicio: float = 0.0
 
 

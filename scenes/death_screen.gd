@@ -6,7 +6,7 @@ class_name DeathScreen
 
 func _ready() -> void:
 	text.self_modulate.a = 0
-	buttons.modulate.a = 0  # modulate (not self_modulate) so the child buttons fade too
+	buttons.modulate.a = 0
 	salir_button.gui_input.connect(salir)
 	
 func salir(event) -> void:
@@ -15,8 +15,6 @@ func salir(event) -> void:
 			get_tree().quit()
 
 func appear() -> void:
-# Wait one frame so the VBoxContainer has placed its children
-	# before we read their positions.
 	await get_tree().process_frame
 
 
@@ -33,7 +31,6 @@ func appear() -> void:
 
 	await appear_tween.finished
 
-	# Floating: move the buttons up and down around their resting spot, forever.
 	var float_distance := 6.0
 	var float_time := 1.2
 	var floating_tween = create_tween().set_loops()

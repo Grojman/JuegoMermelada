@@ -17,7 +17,7 @@ signal oleada_terminada(numero: int)
 
 @export var escalado_oleadas_extra: float = 0.2
 
-var oleada_actual: int = -1 # Índice de la oleada en curso; -1 = aún no ha empezado ninguna
+var oleada_actual: int = -1
 var vivos: int = 0
 var grupos_pendientes: int = 0
 var en_oleada: bool = false
@@ -27,7 +27,6 @@ func _ready() -> void:
 	if empezar_automaticamente:
 
 		siguiente_oleada.call_deferred()
-
 
 
 func numero_oleada() -> int:
@@ -66,10 +65,8 @@ func _obtener_oleada(indice: int) -> Wave:
 	return null
 
 
-
 func _oleadas_extra() -> int:
 	return maxi(0, oleada_actual - (oleadas.size() - 1))
-
 
 
 func crear_enemigo(escena: PackedScene, posicion: Vector2) -> Node:
@@ -103,7 +100,6 @@ func _ejecutar_grupo(grupo: WaveGroup) -> void:
 
 
 func _on_enemigo_eliminado() -> void:
-	# Al cambiar de escena se eliminan todos los enemigos: no hacer nada
 	if not is_inside_tree():
 		return
 	vivos -= 1
@@ -114,7 +110,6 @@ func _comprobar_fin() -> void:
 	if not en_oleada or grupos_pendientes > 0 or vivos > 0:
 		return
 	en_oleada = false
-	# Se guarda antes de avisar, por si quien escucha cambia de escena (la tienda)
 	GameData.oleada_actual = oleada_actual + 1
 	oleada_terminada.emit(numero_oleada())
 

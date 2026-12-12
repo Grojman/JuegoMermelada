@@ -66,7 +66,7 @@ func _show_death_panel() -> void:
 	
 	(death_panel as DeathScreen).appear()
 func _build_frames(sheet: Texture2D, hframes: int, fps: float, loop: bool) -> SpriteFrames:
-		var frames := SpriteFrames.new()   # comes with a "default" animation
+		var frames := SpriteFrames.new()
 		frames.set_animation_speed("default", fps)
 		frames.set_animation_loop("default", loop)
 
@@ -79,25 +79,25 @@ func _build_frames(sheet: Texture2D, hframes: int, fps: float, loop: bool) -> Sp
 			frames.add_frame("default", atlas)
 		return frames
 
-@export var grosor_borde: float = 120.0  # px desde el borde hacia dentro
+@export var grosor_borde: float = 120.0
 
 func _posicion_en_borde() -> Vector2:
 	var tam := get_viewport_rect().size
 	var g := minf(grosor_borde, minf(tam.x, tam.y) / 2.0)
 	match randi() % 4:
-		0: # arriba
+		0:
 			return Vector2(randf_range(0, tam.x), randf_range(0, g))
-		1: # abajo
+		1:
 			return Vector2(randf_range(0, tam.x), randf_range(tam.y - g, tam.y))
-		2: # izquierda
+		2:
 			return Vector2(randf_range(0, g), randf_range(0, tam.y))
-		_: # derecha
+		_:
 			return Vector2(randf_range(tam.x - g, tam.x), randf_range(0, tam.y))
 
 func create_sprite(frames: SpriteFrames) -> AnimatedSprite2D:
 	var sprite := AnimatedSprite2D.new()
-	sprite.sprite_frames = frames   # ← the missing piece
-	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST  # crisp pixel art
+	sprite.sprite_frames = frames
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	if frames == warning_sprite_frames:
 		sprite.position = _posicion_en_borde()
 	else: 

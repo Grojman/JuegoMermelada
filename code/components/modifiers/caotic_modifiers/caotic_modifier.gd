@@ -2,13 +2,13 @@ extends Modifier
 class_name ChaoticModifier
 
 var ALL_MODIFIERS: Array[Array] = [
-	[AddAttackSpeedArmaDistancia.new(), 0.08],	# -0.08 s cooldown (base 0.4 s)
-	[AddAttackSpeedMelee.new(), 0.08],	# -0.08 s cooldown (base 0.4 s)
-	[IncreaseDistanciaArma.new(), 25],	# +25 ranged damage
-	[AddDamageToMeleeWeapon.new(), 15],	# +15 melee damage
-	[AddDashCooldown.new(), 0.2],	# -0.2 s dash cooldown (base 2 s)
-	[AddHealMelee.new(), 10],	# +10 melee healing
-	[IncreaseSpeed.new(), 30],	# +30 move speed (base 400)
+	[AddAttackSpeedArmaDistancia.new(), 0.08],
+	[AddAttackSpeedMelee.new(), 0.08],
+	[IncreaseDistanciaArma.new(), 25],
+	[AddDamageToMeleeWeapon.new(), 15],
+	[AddDashCooldown.new(), 0.2],
+	[AddHealMelee.new(), 10],
+	[IncreaseSpeed.new(), 30],
 ]
 var chosen_modifiers: Array[Modifier] = []
 

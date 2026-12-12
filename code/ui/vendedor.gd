@@ -156,13 +156,11 @@ func _load_shop():
 	cargando = true
 	var viejas = options_container.get_children()
 	if not viejas.is_empty():
-		# Un solo tween en paralelo: todas las cartas salen a la vez
 		var tween_salida = create_tween().set_parallel(true)
 		var counter = 0
 		for i in viejas:
 			tween_salida.tween_property(i, "position:x", get_viewport_rect().size.x * (-1 if counter == 0 else 1), 0.2)
 			counter += 1
-		# Espera a que terminen TODAS antes de seguir
 		await tween_salida.finished
 		for i in viejas:
 			options_container.remove_child(i)
@@ -205,8 +203,6 @@ func _load_shop():
 
 	var ancho = get_viewport_rect().size.x
 	var tween_entrada = create_tween().set_parallel(true)
-	# Inverso de la salida: la primera carta entra por la izquierda
-	# (por donde salió la primera vieja) y el resto por la derecha
 	var cartas = options_container.get_children()
 	for idx in cartas.size():
 		var carta = cartas[idx]

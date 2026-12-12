@@ -10,10 +10,8 @@ func _init() -> void:
 	ruta_imagen = "res://assets/mejoras/madaño.png"
 
 
-
 func modify(player: Node, spawner: EnemySpawner) -> void:
 	var efectos := (Components.find_node_by_type(player, ArmaDistancia) as ArmaDistancia).efectos
-	# The ranged weapon uses DamageEnemyBasedHealth, not DamageEnemy
 	var dano = efectos.find_effect(DamageEnemyBasedHealth)
 	if dano == null:
 		dano = efectos.find_effect(DamageEnemy)

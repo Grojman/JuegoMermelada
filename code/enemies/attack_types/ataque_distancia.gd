@@ -1,18 +1,10 @@
 class_name AtaqueDistancia extends CooldownEffect
 
-## Dispara balas al jugador cuando está a menos de 'alcance'.
-## El cooldown entre disparos es el 'cooldown' de CooldownEffect.
 
-## Escena de la bala (p. ej. bala_enemiga.tscn).
 @export var bala: PackedScene
-## Efectos que lleva la bala (p. ej. un EffectsGiver con DamagePlayer).
-## Si se deja vacío, se busca un EffectsGiver en el enemigo.
 @export var efectos: EffectsGiver
-## Distancia máxima a la que dispara. Que sea al menos la distancia_max del movimiento.
 @export var alcance: float = 500.0
-## Enemigo que dispara. Si se deja vacío, se usa el padre.
 @export var myself: Node2D
-## Si se deja vacío, se busca el nodo del grupo "jugador".
 @export var player: Node2D
 
 @export_group("Abanico")
@@ -20,13 +12,12 @@ class_name AtaqueDistancia extends CooldownEffect
 @export var dispersion_grados: float = 40.0
 
 @export_group("Aviso")
-## Segundos que el enemigo brilla antes de disparar, para que el jugador pueda esquivar (0 = sin aviso).
 @export var tiempo_aviso: float = 0.3
 @export var color_aviso: Color = Color(2, 2, 2)
 
 
 func _ready() -> void:
-	super() # Crea el timer del cooldown
+	super()
 	if myself == null:
 		myself = get_parent() as Node2D
 	if player == null:
@@ -49,7 +40,6 @@ func action(_delta: float) -> void:
 
 	if tiempo_aviso > 0.0:
 		await _avisar()
-		# Puede haber muerto el enemigo o el jugador mientras avisaba
 		if not _puede_disparar():
 			return
 
@@ -85,7 +75,6 @@ func _crear_bala(direccion: Vector2) -> void:
 	if efectos:
 		efectos.prepare_container(contenedor)
 
-	# A la escena, no al enemigo, para que no se mueva con él ni muera con él
 	get_tree().current_scene.add_child(nueva_bala)
 	nueva_bala.global_position = myself.global_position
 	nueva_bala.rotation = direccion.angle()

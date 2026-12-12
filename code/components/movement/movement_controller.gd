@@ -2,7 +2,6 @@ extends Node
 class_name MovementController
 
 @export var speed: float = 400
-## Nodo que se mueve. Si se deja vacío, se usa el padre.
 @export var myself: Node2D
 var knockback: Vector2 = Vector2.ZERO
 @export var knockback_friction: float = 2000

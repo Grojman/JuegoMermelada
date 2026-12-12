@@ -1,13 +1,11 @@
 extends Area2D
 class_name ParryEnemies
 
-const ENEMIGO_LAYER := 2  # layer 2 "enemigo"
+const ENEMIGO_LAYER := 2
 
 var enemies_in_site: Array[Node2D] = []
 
 func _ready() -> void:
-	# Only detect enemies. The default mask (layer 1 "jugador") made this area
-	# detect the player itself, so parried bullets were aimed back at the player.
 	collision_layer = 0
 	collision_mask = ENEMIGO_LAYER
 	body_entered.connect(_store_enemie)

@@ -12,7 +12,6 @@ func obtener_enemigos() -> Array[PackedScene]:
 
 	
 	while lista.size() < max_enemigos:
-		# Enemigos que todavía se pueden pagar
 		var asequibles: Array[PackedScene] = []
 		for escena in costes:
 			var coste: int = costes[escena]

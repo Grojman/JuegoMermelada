@@ -6,10 +6,9 @@ signal salioDeNegativo
 signal perdioVidaMaxima(cuanto: float)
 
 @export var tiempoMaximoNegativo: float = 10.0
-## Segundos sin recibir golpes de enemigo tras recibir uno.
 @export var tiempoInvulnerable: float = 1.0
 
-var tiempoDeVida: float = 0.0 # Lo que queda de cuenta atrás en negativo
+var tiempoDeVida: float = 0.0
 var tiempoInvulnerableRestante: float = 0.0
 var enNegativo: bool = false
 var invulnerable_forzado: bool = false
@@ -30,14 +29,12 @@ func recibirDaño(cantidad: int, puedeMatar: bool = true) -> void:
 		return
 
 	if puedeMatar:
-		# Ignorar golpes de enemigo mientras somos invulnerables
 		if esInvulnerable():
 			return
 		tiempoInvulnerableRestante = tiempoInvulnerable
 		dañoRecibido.emit(cantidad, true)
 		vidaActual -= cantidad
 		vidaCambiada.emit(vidaActual)
-		# Un enemigo no te deja en negativo: te mata
 		if vidaActual <= 0:
 			morir()
 		return

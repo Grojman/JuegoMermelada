@@ -2,10 +2,8 @@ extends Area2D
 class_name Bala
 
 @export var velocidad: float = 800.0
-## Segundos antes de borrarse si no toca nada.
 @export var tiempo_vida: float = 3.0
 
-# Los asigna ArmaDistancia al disparar
 var direccion: Vector2 = Vector2.RIGHT
 var lanzador: Node
 var contenedor: EffectsContainer

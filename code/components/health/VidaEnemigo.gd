@@ -16,7 +16,7 @@ func _flash(_a, _b) -> void:
 	if not is_instance_valid(sprite) or not (sprite.material is ShaderMaterial):
 		return
 	if _flash_tween and _flash_tween.is_valid():
-		_flash_tween.kill()  # si le pegas rápido dos veces, reinicia el flash
+		_flash_tween.kill()
 		_flash_tween = sprite.create_tween()
 		_flash_tween.tween_property(sprite.material, "shader_parameter/flash_amount", 0.0, flash_duracion).from(1.0)
 
