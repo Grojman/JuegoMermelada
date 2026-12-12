@@ -9,8 +9,8 @@
 [ext_resource type="Resource" uid="uid://c4a5c8y0sduqe" path="res://waves/base_1.tres" id="7_uacia"]
 [ext_resource type="Script" uid="uid://c4013ybrr6qys" path="res://code/to_shop.gd" id="8_jcd4p"]
 [ext_resource type="Texture2D" uid="uid://1odnt7d0ta3v" path="res://icon.svg" id="9_uacia"]
-[ext_resource type="Resource" path="res://waves/generador.tres" id="20_gen"]
-[ext_resource type="Resource" path="res://waves/quimera.tres" id="21_quimera"]
+[ext_resource type="Resource" uid="uid://yqc0eyyhhrkh" path="res://waves/generador.tres" id="20_gen"]
+[ext_resource type="Resource" uid="uid://rafa8jbhwrfg" path="res://waves/quimera.tres" id="21_quimera"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yk7ts"]
 texture = ExtResource("2_yk7ts")
@@ -364,6 +364,7 @@ tile_set = SubResource("TileSet_8wlmy")
 script = ExtResource("5_at5dv")
 oleadas = Array[ExtResource("6_jcd4p")]([ExtResource("21_quimera"), ExtResource("7_uacia")])
 generador = ExtResource("20_gen")
+tiempo_entre_oleadas = 0.0
 metadata/_custom_type_script = "uid://djec87lpegq8v"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=136454402]

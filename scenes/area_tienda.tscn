@@ -325,7 +325,8 @@ text = "rerroll"
 position = Vector2(71, 308)
 
 [node name="PlayerLeave" type="Area2D" parent="." unique_id=1771443934]
-position = Vector2(1133, 328)
+position = Vector2(1215.0001, 401)
+scale = Vector2(2.8173952, 20.964905)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerLeave" unique_id=437527251]
 shape = SubResource("RectangleShape2D_7otcp")

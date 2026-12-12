@@ -105,7 +105,8 @@ animations = [{
 "speed": 11.0
 }]
 
-[node name="CharacterBody2D" unique_id=1609364648 instance=ExtResource("1_7evmg")]
+[node name="CharacterBody2D2" unique_id=1609364648 instance=ExtResource("1_7evmg")]
+collision_mask = 0
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=1538116938]
 position = Vector2(3, -1)
@@ -114,32 +115,33 @@ scale = Vector2(0.586641, 0.3750883)
 [node name="Sprite2D" parent="." index="1" unique_id=474413777]
 rotation = 0.01298773
 sprite_frames = SubResource("SpriteFrames_vt053")
-animation = &"death"
 
 [node name="CollisionShape2D" parent="hurtbox" parent_id_path=PackedInt32Array(1602096318) index="0" unique_id=1735350956]
 position = Vector2(2, -1)
 scale = Vector2(0.2400006, 0.1999976)
 
-[node name="MovimientoDistancia" type="Node" parent="." index="5" unique_id=1223332521]
+[node name="MovimientoDistancia" type="Node" parent="." index="4" unique_id=1223332521]
 script = ExtResource("2_ogpxd")
 distancia_min = 100.0
+distancia_max = 300.0
 retraso_huida = 1.0
 velocidad_huida = 0.611
 radio_separacion = 275.5
 fuerza_separacion = 10.0
+speed = 200.0
 metadata/_custom_type_script = "uid://depjhb7mnymnn"
 
-[node name="AtaqueDistancia" type="Node2D" parent="." index="6" unique_id=760710168 node_paths=PackedStringArray("efectos", "myself")]
+[node name="AtaqueDistancia" type="Node2D" parent="." index="5" unique_id=760710168 node_paths=PackedStringArray("efectos", "myself")]
 script = ExtResource("3_ua0d3")
 bala = ExtResource("4_ck4g0")
 efectos = NodePath("../EffectsGiver")
 myself = NodePath("..")
 
-[node name="Bala" parent="." index="7" unique_id=693423990 instance=ExtResource("4_ck4g0")]
+[node name="Bala" parent="." index="6" unique_id=693423990 instance=ExtResource("4_ck4g0")]
 visible = false
 collision_layer = 1
 
-[node name="EffectsGiver" type="Node" parent="." index="8" unique_id=1553596496 node_paths=PackedStringArray("defaultEffects")]
+[node name="EffectsGiver" type="Node" parent="." index="7" unique_id=1553596496 node_paths=PackedStringArray("defaultEffects")]
 script = ExtResource("5_ck4g0")
 defaultEffects = [NodePath("DamagePlayer")]
 metadata/_custom_type_script = "uid://bp3bdj0nx17bp"

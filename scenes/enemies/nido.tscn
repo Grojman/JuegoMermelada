@@ -112,6 +112,7 @@ animations = [{
 }]
 
 [node name="CharacterBody2D" unique_id=1609364648 instance=ExtResource("1_un8vq")]
+collision_mask = 0
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=1538116938]
 position = Vector2(4, -3)
@@ -124,17 +125,17 @@ sprite_frames = SubResource("SpriteFrames_u6icy")
 position = Vector2(5, -3)
 scale = Vector2(0.5762903, 0.6762377)
 
-[node name="MovimientoMelee" type="Node" parent="." index="6" unique_id=167747957]
+[node name="MovimientoMelee" type="Node" parent="." index="5" unique_id=167747957]
 script = ExtResource("4_djnyv")
 radio_separacion = 60.0
 fuerza_separacion = 1.0
 speed = 150.0
 metadata/_custom_type_script = "uid://y17habp7batr"
 
-[node name="SpawnAlMorir" type="Node" parent="." index="7" unique_id=1818239247]
+[node name="SpawnAlMorir" type="Node" parent="." index="6" unique_id=1818239247]
 script = ExtResource("5_vxxdj")
 enemigos = ExtResource("6_h82ip")
 
-[node name="AtaqueExplosion" type="Node" parent="." index="8" unique_id=594860250]
+[node name="AtaqueExplosion" type="Node" parent="." index="7" unique_id=594860250]
 script = ExtResource("6_vxxdj")
 metadata/_custom_type_script = "uid://cfw4ahdt3pfgq"
