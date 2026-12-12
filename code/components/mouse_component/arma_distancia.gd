@@ -10,8 +10,6 @@ class_name ArmaDistancia
 @export var life_drained: int = 10
 
 @export var animation: AnimatedSprite2D
-## Punto desde el que salen las balas (p. ej. un Marker2D en la punta del cañón).
-## Si se deja vacío, salen desde la posición del arma.
 @export var punta: Node2D
 
 func _ready() -> void:

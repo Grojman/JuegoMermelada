@@ -1,10 +1,8 @@
 extends MovementController
 class_name PlayerMovement
 
-## Sprite animado del jugador. Si se deja vacío, se busca entre los hijos de myself.
 @export var animation: AnimatedSprite2D
 
-## Las animaciones se llaman prefijo + dirección, p. ej. "walk_" + "right" = "walk_right".
 @export_group("Animaciones")
 @export var prefijo_andar: String = "walk_"
 @export var prefijo_quieto: String = "idle_"
@@ -13,7 +11,6 @@ class_name PlayerMovement
 @export var dir_abajo: String = "down"
 @export var dir_arriba: String = "up"
 
-## Última dirección hacia la que se ha movido; se usa para el idle.
 var mirando: String
 
 
@@ -39,7 +36,6 @@ func _actualizar_animacion(direction: Vector2) -> void:
 		if animation.sprite_frames.has_animation(idle):
 			animation.play(idle)
 		else:
-			# Sin idle para esa dirección: se queda en el primer frame de andar
 			animation.stop()
 			animation.frame = 0
 		return

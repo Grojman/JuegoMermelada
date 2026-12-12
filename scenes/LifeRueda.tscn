@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://code/ui/life_ui/life_rueda.gd" id="1_rueda"]
+[ext_resource type="Texture2D" uid="uid://cx8g3h2uu07hm" path="res://assets/ui/Rueda.png" id="2_rueda"]
+[ext_resource type="Script" uid="uid://dh2r7t25fvme6" path="res://code/ui/life_ui/LifeBar.gd" id="3_bar"]
+[ext_resource type="Texture2D" path="res://assets/ui/AnilloVida.png" id="4_anillo"]
+
+[node name="LifeRueda" type="CanvasLayer"]
+
+[node name="Hud" type="Control" parent="."]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 80.0
+offset_bottom = 80.0
+scale = Vector2(3, 3)
+mouse_filter = 2
+
+[node name="Anillo" type="Control" parent="Hud" node_paths=PackedStringArray("life_bar", "secondary_life_bar", "negative_bar")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_bar")
+life_bar = NodePath("Delantera")
+secondary_life_bar = NodePath("Trasera")
+negative_bar = NodePath("Negativa")
+
+[node name="Trasera" type="TextureProgressBar" parent="Hud/Anillo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+value = 100.0
+fill_mode = 5
+texture_under = ExtResource("4_anillo")
+texture_progress = ExtResource("4_anillo")
+tint_under = Color(0.25, 0.25, 0.28, 1)
+tint_progress = Color(1, 0.75, 0.7, 1)
+
+[node name="Delantera" type="TextureProgressBar" parent="Hud/Anillo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+value = 100.0
+fill_mode = 5
+texture_progress = ExtResource("4_anillo")
+tint_progress = Color(0.85, 0.1, 0.2, 1)
+
+[node name="Negativa" type="TextureProgressBar" parent="Hud/Anillo"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+fill_mode = 4
+texture_progress = ExtResource("4_anillo")
+tint_progress = Color(0.55, 0.25, 1, 1)
+
+[node name="RuedaDial" type="Node2D" parent="Hud"]
+position = Vector2(32, 32)
+script = ExtResource("1_rueda")
+
+[node name="Rueda" type="Sprite2D" parent="Hud/RuedaDial"]
+texture = ExtResource("2_rueda")

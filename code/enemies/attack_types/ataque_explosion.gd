@@ -1,6 +1,5 @@
 class_name AtaqueExplosion extends Node
 
-
 @export var distancia_activacion: float = 120.0
 
 @export var parar_al_avisar: bool = true
@@ -55,7 +54,6 @@ func _explotar() -> void:
 			movimiento.set_physics_process(false)
 
 	await _avisar()
-	# Puede haber muerto mientras avisaba (p. ej. lo has matado tú)
 	if not is_instance_valid(myself) or (vida and vida.muerto):
 		return
 

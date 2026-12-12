@@ -10,3 +10,13 @@ static func find_node_by_type(parent: Node, type: Variant) -> Node:
 			return result
 	
 	return null
+
+
+static func find_in_ancestors(nodo: Node, type: Variant) -> Node:
+	var actual := nodo.get_parent()
+	while actual != null:
+		var encontrado := find_node_by_type(actual, type)
+		if encontrado != null:
+			return encontrado
+		actual = actual.get_parent()
+	return null

@@ -1,7 +1,5 @@
 class_name SpawnAlMorir extends Node
 
-## Al morir el enemigo, crea otros enemigos en su posición 
-
 @export var enemigos: SelectionEnemies
 
 @export var radio: float = 40.0

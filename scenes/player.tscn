@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://b8kacqisle2e7" path="res://code/components/skill_component/dash_skill.gd" id="8_smehm"]
 [ext_resource type="Script" uid="uid://cj6wc7x4k0p4p" path="res://code/ui/floating_numbers.gd" id="10_y4r1p"]
 [ext_resource type="Script" uid="uid://bbcllfqsk56nx" path="res://code/components/parry_enemies.gd" id="11_d2wvv"]
+[ext_resource type="PackedScene" path="res://scenes/LifeRueda.tscn" id="12_3v2ag"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
 size = Vector2(20, 42)
@@ -201,7 +202,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_down",
-"speed": 5.0
+"speed": 11.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -227,7 +228,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_left",
-"speed": 5.0
+"speed": 11.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -253,7 +254,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_right",
-"speed": 5.0
+"speed": 11.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -279,7 +280,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walk_up",
-"speed": 5.0
+"speed": 11.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v5agg"]
@@ -307,7 +308,7 @@ metadata/_custom_type_script = "uid://bo1qgd0wr764w"
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=563885298]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_8wlmy")
-animation = &"idle_down"
+animation = &"walk_up"
 
 [node name="hitbox" type="CollisionShape2D" parent="." unique_id=2135080016]
 position = Vector2(0.5, 2)
@@ -346,6 +347,7 @@ origen = NodePath("../..")
 
 [node name="MeleeWeapon" parent="PivotMelee" unique_id=223877365 node_paths=PackedStringArray("player", "player_giver") instance=ExtResource("6_fjrip")]
 position = Vector2(13, 6)
+scale = Vector2(0.5, 0.5)
 player = NodePath("../..")
 player_giver = NodePath("../../EffectsGiver")
 
@@ -365,3 +367,5 @@ script = ExtResource("11_d2wvv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ParryEnemies" unique_id=1687309776]
 shape = SubResource("CircleShape2D_7otcp")
+
+[node name="LifeRueda" parent="." unique_id=423935495 instance=ExtResource("12_3v2ag")]

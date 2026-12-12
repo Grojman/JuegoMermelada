@@ -3,12 +3,10 @@ class_name VidaEnemigo extends Vida
 @export var myself: Node
 
 @export_group("Muerte")
-## Animación que se reproduce al morir. Si el sprite no la tiene, el enemigo desaparece al instante.
-## Que NO tenga el Loop activado, o no terminará nunca.
 @export var animacion_muerte: StringName = &"death"
-## Sprite animado del enemigo. Si se deja vacío, se busca en myself.
+
 @export var sprite: AnimatedSprite2D
-## Oculta la barra de vida al morir.
+
 @export var ocultar_barra_vida: bool = true
 
 
@@ -55,12 +53,10 @@ func _tiene_animacion_muerte() -> bool:
 		and sprite.sprite_frames.has_animation(animacion_muerte)
 
 
-## Deja al enemigo "muerto" mientras se reproduce la animación:
-## sin moverse, sin atacar, sin colisiones y sin contar para la separación.
 func _desactivar() -> void:
-	# Para todos los scripts del enemigo (movimiento, ataques...)
+
 	myself.process_mode = Node.PROCESS_MODE_DISABLED
-	# ...menos el sprite, que tiene que seguir animándose
+
 	sprite.process_mode = Node.PROCESS_MODE_PAUSABLE
 
 	myself.remove_from_group(MovimientoEnemigo.GRUPO_ENEMIGOS)
@@ -72,7 +68,6 @@ func _desactivar() -> void:
 			nodo.set_deferred("monitoring", false)
 			nodo.set_deferred("monitorable", false)
 		elif nodo is FloatingNumbers:
-			# Que el número del golpe final siga animándose
 			nodo.process_mode = Node.PROCESS_MODE_PAUSABLE
 		elif ocultar_barra_vida and nodo is Control and nodo.get_parent() == myself:
 			(nodo as Control).visible = false

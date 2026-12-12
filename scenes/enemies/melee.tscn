@@ -132,5 +132,5 @@ metadata/_custom_type_script = "uid://y17habp7batr"
 [node name="AtaqueContacto" type="Node" parent="." index="6" unique_id=1740949256 node_paths=PackedStringArray("hurtbox")]
 script = ExtResource("3_naout")
 hurtbox = NodePath("../hurtbox")
-"daño" = 1
+"daño" = 30
 metadata/_custom_type_script = "uid://b6hsfh4lv556m"
