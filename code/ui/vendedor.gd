@@ -52,6 +52,7 @@ func exit_shop(_a):
 	
 
 func _ready():	
+	Sonidos.poner_musica(Sonidos.FONDO, -18.0)
 	_sonido_cerca = AudioStreamPlayer.new()
 	_sonido_cerca.stream = Sonidos.CERCA_TIENDA
 	add_child(_sonido_cerca)

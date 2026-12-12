@@ -4,8 +4,10 @@ extends Node
 @export var to_shop: ToShop
 @export var punto_inicio: Node2D
 @export var spawner: EnemySpawner
+@export var volumen_musica_db: float = -10.0
 
 func _ready() -> void:
+	Sonidos.poner_musica(Sonidos.FONDO, volumen_musica_db)
 	player = GameData.get_player()
 	player.reparent(self)
 	player.process_mode = Node.PROCESS_MODE_INHERIT
