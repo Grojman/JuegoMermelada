@@ -1,6 +1,53 @@
 [gd_scene format=3 uid="uid://djpvfr6y02j5s"]
 
 [ext_resource type="Script" uid="uid://c8ld1llnalnsj" path="res://code/ui/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://dmyk83v4kmn3w" path="res://assets/ui/button.png" id="2_boton"]
+[ext_resource type="FontFile" uid="uid://d3kpm8ikg7vhd" path="res://assets/fonts/Silkscreen/Silkscreen-Regular.ttf" id="3_fuente"]
+[ext_resource type="Texture2D" uid="uid://bbbek7hcyfira" path="res://assets/ui/mejora_borde.png" id="4_borde"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fondo"]
+texture = ExtResource("4_borde")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_normal"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+texture = ExtResource("2_boton")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+modulate_color = Color(0.85, 0.85, 0.85, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pressed"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+texture = ExtResource("2_boton")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+modulate_color = Color(0.6, 0.6, 0.6, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hover"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+texture = ExtResource("2_boton")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
 
 [node name="Control" type="Control" unique_id=2079470655 node_paths=PackedStringArray("button_start", "button_exit")]
 layout_mode = 3
@@ -14,32 +61,54 @@ button_start = NodePath("Fondo/VBoxContainer/Button")
 button_exit = NodePath("Fondo/VBoxContainer/Button2")
 
 [node name="Fondo" type="Panel" parent="." unique_id=1776505822]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_fondo")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Fondo" unique_id=7223216]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.033
 anchor_top = 0.446
 anchor_right = 0.033
 anchor_bottom = 0.446
-offset_left = -0.01599884
+offset_left = 52.984
 offset_top = -0.0079956055
-offset_right = 376.984
+offset_right = 429.984
 offset_bottom = 236.992
 theme_override_constants/separation = 27
 alignment = 1
 
 [node name="Button" type="Button" parent="Fondo/VBoxContainer" unique_id=1741691933]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.15, 0.15, 0.17, 1)
+theme_override_colors/font_focus_color = Color(0.15, 0.15, 0.17, 1)
+theme_override_colors/font_pressed_color = Color(0.05, 0.05, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.05, 0.05, 0.07, 1)
+theme_override_fonts/font = ExtResource("3_fuente")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "JUGAR"
 
 [node name="Button2" type="Button" parent="Fondo/VBoxContainer" unique_id=539557106]
 layout_mode = 2
-text = "SALIR
-"
+theme_override_colors/font_color = Color(0.15, 0.15, 0.17, 1)
+theme_override_colors/font_focus_color = Color(0.15, 0.15, 0.17, 1)
+theme_override_colors/font_pressed_color = Color(0.05, 0.05, 0.07, 1)
+theme_override_colors/font_hover_color = Color(0.05, 0.05, 0.07, 1)
+theme_override_fonts/font = ExtResource("3_fuente")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
+text = "SALIR"

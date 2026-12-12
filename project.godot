@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="JuegoMermelada"
-run/main_scene="uid://b5lndhi4g5qbv"
+run/main_scene="uid://djpvfr6y02j5s"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
