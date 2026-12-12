@@ -12,7 +12,7 @@ func _init() -> void:
 
 func modify(player: Node, spawner: EnemySpawner) -> void:
 	var mele = Components.find_node_by_type(player, MeleeWeapon) as MeleeWeapon
-	(mele.self_giver.find_effect(DamageEnemy) as DamageEnemy).damage += 10
+	(mele.self_giver.find_effect(DamageEnemy) as DamageEnemy).damage += amount
 
 func change_value(new_value: float) -> void:
 	amount = new_value

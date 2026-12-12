@@ -64,4 +64,6 @@ func _gui_input(event):
 		if event.button_index == MouseButton.MOUSE_BUTTON_LEFT and event.pressed:
 			var vida: VidaJugador = Components.find_node_by_type(player, VidaJugador) as VidaJugador
 			vida.quitar_vida_maxima(modificador.coste_vida)
+			# The shop scene has no EnemySpawner; no modifier uses it
+			modificador.modify(player, null)
 			escogido.emit()

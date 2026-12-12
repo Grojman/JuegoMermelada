@@ -2,13 +2,13 @@ extends Modifier
 class_name BalancedModifer
 
 var ALL_MODIFIERS: Array[Array] = [
-	[AddAttackSpeedArmaDistancia.new(), 10],
-	[AddAttackSpeedMelee.new(), 10],
-	[IncreaseDistanciaArma.new(), 10],
-	[AddDamageToMeleeWeapon.new(), 10],
-	[AddDashCooldown.new(), 10],
-	[AddHealMelee.new(), 10],
-	[IncreaseSpeed.new(), 10],
+	[AddAttackSpeedArmaDistancia.new(), 0.05],	# -0.05 s cooldown (base 0.4 s)
+	[AddAttackSpeedMelee.new(), 0.05],	# -0.05 s cooldown (base 0.4 s)
+	[IncreaseDistanciaArma.new(), 15],	# +15 ranged damage
+	[AddDamageToMeleeWeapon.new(), 10],	# +10 melee damage
+	[AddDashCooldown.new(), 0.1],	# -0.1 s dash cooldown (base 2 s)
+	[AddHealMelee.new(), 5],	# +5 melee healing
+	[IncreaseSpeed.new(), 15],	# +15 move speed (base 400)
 ]
 var chosen_modifiers: Array[Modifier] = []
 
