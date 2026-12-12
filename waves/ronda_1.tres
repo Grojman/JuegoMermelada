@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="Wave" format=3 uid="uid://vota8hdpothj"]
+
+[ext_resource type="Script" uid="uid://bum3fh2fwgrx8" path="res://code/enemies/waves_system/WaveGroup.gd" id="1_grupo"]
+[ext_resource type="Script" uid="uid://nbj5neo28bxx" path="res://code/enemies/waves_system/wave.gd" id="2_wave"]
+[ext_resource type="Script" uid="uid://builvbx82ktr" path="res://code/enemies/waves_system/SeleccionFija.gd" id="3_fija"]
+[ext_resource type="Script" uid="uid://bsmo1p46vd8hy" path="res://code/enemies/waves_system/patrones/PatronGoteo.gd" id="4_goteo"]
+[ext_resource type="Script" uid="uid://fqodq6ikbfxp" path="res://code/enemies/waves_system/patrones/PatronCirculo.gd" id="5_circulo"]
+[ext_resource type="PackedScene" uid="uid://edpit1py80b5" path="res://scenes/enemies/melee.tscn" id="e_melee"]
+
+[sub_resource type="Resource" id="Sel_0"]
+script = ExtResource("3_fija")
+enemigos = Dictionary[PackedScene, int]({
+ExtResource("e_melee"): 8
+})
+metadata/_custom_type_script = "uid://builvbx82ktr"
+
+[sub_resource type="Resource" id="Pat_0"]
+script = ExtResource("4_goteo")
+intervalo = 0.7
+metadata/_custom_type_script = "uid://bsmo1p46vd8hy"
+
+[sub_resource type="Resource" id="Grupo_0"]
+script = ExtResource("1_grupo")
+enemies = SubResource("Sel_0")
+patron = SubResource("Pat_0")
+metadata/_custom_type_script = "uid://bum3fh2fwgrx8"
+
+[sub_resource type="Resource" id="Sel_1"]
+script = ExtResource("3_fija")
+enemigos = Dictionary[PackedScene, int]({
+ExtResource("e_melee"): 6
+})
+metadata/_custom_type_script = "uid://builvbx82ktr"
+
+[sub_resource type="Resource" id="Pat_1"]
+script = ExtResource("5_circulo")
+metadata/_custom_type_script = "uid://fqodq6ikbfxp"
+
+[sub_resource type="Resource" id="Grupo_1"]
+script = ExtResource("1_grupo")
+enemies = SubResource("Sel_1")
+patron = SubResource("Pat_1")
+retraso_inicio = 8.0
+metadata/_custom_type_script = "uid://bum3fh2fwgrx8"
+
+[resource]
+script = ExtResource("2_wave")
+groups = Array[ExtResource("1_grupo")]([SubResource("Grupo_0"), SubResource("Grupo_1")])
+metadata/_custom_type_script = "uid://nbj5neo28bxx"

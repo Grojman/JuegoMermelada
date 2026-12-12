@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_pdi25")
-intervalo = 4.0
+intervalo = 0.6
 margen_fuera_pantalla = 0.0
 metadata/_custom_type_script = "uid://bsmo1p46vd8hy"

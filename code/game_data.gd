@@ -17,6 +17,9 @@ static func get_player() -> Node:
 static func reiniciar() -> void:
 	used_modifiers.clear()
 	oleada_actual = 0
+	if is_instance_valid(player):
+		player.queue_free()
+	player = null
 
 static func save_player(p: Node):
 	player = p

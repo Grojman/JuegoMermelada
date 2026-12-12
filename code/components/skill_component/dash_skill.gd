@@ -1,8 +1,8 @@
 extends SkillComponent
 class_name DashComponent
 
-var dash_speed: float = 2000
-var dash_duration: float = 0.2
+@export var dash_speed: float = 2000
+@export var dash_duration: float = 0.2
 var dashing: bool = false
 var dash_timer: Timer
 @export var player: Node

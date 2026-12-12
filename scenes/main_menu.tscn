@@ -98,7 +98,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
 theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
-text = "JUGAR"
+text = "PLAY"
 
 [node name="Button2" type="Button" parent="Fondo/VBoxContainer" unique_id=539557106]
 layout_mode = 2
@@ -112,7 +112,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_normal")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
 theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
-text = "SALIR"
+text = "EXIT"
 
 [node name="Label" type="Label" parent="Fondo" unique_id=1105483342]
 layout_mode = 0

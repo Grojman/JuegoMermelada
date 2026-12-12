@@ -17,4 +17,15 @@ ExtResource("3_dist"): 2,
 ExtResource("4_nido"): 4,
 ExtResource("8_quimera"): 8
 })
+pesos = Dictionary[PackedScene, float]({
+ExtResource("2_melee"): 6.0,
+ExtResource("3_dist"): 2.0,
+ExtResource("4_nido"): 1.0,
+ExtResource("8_quimera"): 0.5
+})
+presupuesto_inicial = 30
+presupuesto_por_oleada = 6
+crecimiento_cuadratico = 0.5
+grupos_min = 2
+grupos_max = 5
 patrones = Array[ExtResource("7_patron")]([ExtResource("5_goteo"), ExtResource("6_circulo")])

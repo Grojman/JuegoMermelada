@@ -43,8 +43,3 @@ func _on_jugador_murio() -> void:
 	if is_instance_valid(player):
 		player.process_mode = Node.PROCESS_MODE_DISABLED
 
-
-func _process(_delta: float) -> void:
-	if Input.is_key_pressed(KEY_SPACE):
-		GameData.save_player(player)
-		get_tree().change_scene_to_file("res://scenes/area_tienda.tscn")

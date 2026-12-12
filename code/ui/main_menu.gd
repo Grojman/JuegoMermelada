@@ -10,6 +10,7 @@ func _ready() -> void:
 
 
 func _on_button_start_pressed() -> void:
+	GameData.reiniciar()
 	get_tree().change_scene_to_file("res://scenes/intro.tscn")
 
 

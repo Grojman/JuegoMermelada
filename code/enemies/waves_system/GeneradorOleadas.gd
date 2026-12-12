@@ -1,11 +1,13 @@
 class_name GeneradorOleadas extends Resource
 
 @export var costes: Dictionary[PackedScene, int] = {}
+@export var pesos: Dictionary[PackedScene, float] = {}
 @export var patrones: Array[PatronSpawn] = []
 
 @export_group("Dificultad")
 @export var presupuesto_inicial: int = 10
 @export var presupuesto_por_oleada: int = 4
+@export var crecimiento_cuadratico: float = 0.0
 @export var max_enemigos_por_grupo: int = 30
 
 @export_group("Grupos")
@@ -19,12 +21,13 @@ class_name GeneradorOleadas extends Resource
 func generar(numero: int) -> Wave:
 	var oleada := Wave.new()
 	var cantidad_grupos := clampi(grupos_min + floori(float(numero) / maxi(1, oleadas_por_grupo_extra)), grupos_min, grupos_max)
-	var presupuesto_total := presupuesto_inicial + presupuesto_por_oleada * numero
+	var presupuesto_total := presupuesto_inicial + presupuesto_por_oleada * numero + roundi(crecimiento_cuadratico * numero * numero)
 	var presupuesto_grupo := maxi(1, floori(float(presupuesto_total) / cantidad_grupos))
 
 	for i in cantidad_grupos:
 		var seleccion := SeleccionPresupuesto.new()
 		seleccion.costes = costes
+		seleccion.pesos = pesos
 		seleccion.presupuesto = presupuesto_grupo
 		seleccion.max_enemigos = max_enemigos_por_grupo
 

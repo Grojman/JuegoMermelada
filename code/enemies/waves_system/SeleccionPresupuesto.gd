@@ -1,6 +1,7 @@
 class_name SeleccionPresupuesto extends SelectionEnemies
 
 @export var costes: Dictionary[PackedScene, int] = {}
+@export var pesos: Dictionary[PackedScene, float] = {}
 @export var presupuesto: int = 10
 @export var max_enemigos: int = 50
 
@@ -21,8 +22,22 @@ func obtener_enemigos() -> Array[PackedScene]:
 		if asequibles.is_empty():
 			break
 
-		var elegido: PackedScene = asequibles.pick_random()
+		var elegido: PackedScene = _elegir_con_peso(asequibles)
 		lista.append(elegido)
 		restante -= costes[elegido]
 
 	return lista
+
+
+func _elegir_con_peso(opciones: Array[PackedScene]) -> PackedScene:
+	var total := 0.0
+	for escena in opciones:
+		total += maxf(0.0, pesos.get(escena, 1.0))
+	if total <= 0.0:
+		return opciones.pick_random()
+	var tirada := randf() * total
+	for escena in opciones:
+		tirada -= maxf(0.0, pesos.get(escena, 1.0))
+		if tirada <= 0.0:
+			return escena
+	return opciones.back()

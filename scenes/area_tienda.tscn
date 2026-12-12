@@ -303,7 +303,6 @@ text = "Press E to see the new enhancements"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1818973653]
 layer = 5
-visible = false
 
 [node name="Control" type="Panel" parent="CanvasLayer" unique_id=1643191117]
 anchors_preset = 15

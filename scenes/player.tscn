@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cex1wnmly8t2w" path="res://scenes/LifeRueda.tscn" id="12_3v2ag"]
 [ext_resource type="Texture2D" uid="uid://bn6uqdt6smkoa" path="res://assets/ui/flecha_salida.png" id="14_oprun"]
 [ext_resource type="Script" uid="uid://b6c3knwj3yrdo" path="res://scenes/flecha_tienda.gd" id="15_a8ls1"]
+[ext_resource type="Shader" uid="uid://dhxwenmyxp2r7" path="res://scenes/tinte.gdshader" id="16_tinte"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
 size = Vector2(20, 42)
@@ -292,6 +293,12 @@ size = Vector2(17, 38)
 [sub_resource type="CircleShape2D" id="CircleShape2D_7otcp"]
 radius = 1295.2815
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flecha"]
+shader = ExtResource("16_tinte")
+shader_parameter/color_tinte = Color(1, 0, 0, 1)
+shader_parameter/brillo_minimo = 0.55
+shader_parameter/contraste = 2.0
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1100067023 node_paths=PackedStringArray("mele", "distancia") groups=["jugador"]]
 scale = Vector2(1.5, 1.5)
 collision_mask = 4
@@ -337,6 +344,7 @@ position_smoothing_speed = 2.0
 
 [node name="DashComponent" type="Node2D" parent="." unique_id=94554042 node_paths=PackedStringArray("player")]
 script = ExtResource("8_smehm")
+dash_speed = 500.0
 player = NodePath("..")
 cooldown = 0.4
 
@@ -377,6 +385,7 @@ shape = SubResource("CircleShape2D_7otcp")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=439287210]
 texture_filter = 1
+material = SubResource("ShaderMaterial_flecha")
 position = Vector2(0.6666667, -31.333334)
 texture = ExtResource("14_oprun")
 script = ExtResource("15_a8ls1")
