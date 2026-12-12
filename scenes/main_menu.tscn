@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dmyk83v4kmn3w" path="res://assets/ui/button.png" id="2_boton"]
 [ext_resource type="FontFile" uid="uid://d3kpm8ikg7vhd" path="res://assets/fonts/Silkscreen/Silkscreen-Regular.ttf" id="3_fuente"]
 [ext_resource type="Texture2D" uid="uid://bbbek7hcyfira" path="res://assets/ui/mejora_borde.png" id="4_borde"]
+[ext_resource type="FontFile" uid="uid://b4u1epcsn26yy" path="res://assets/fonts/Silkscreen/Silkscreen-Bold.ttf" id="5_8ln24"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fondo"]
 texture = ExtResource("4_borde")
@@ -112,3 +113,13 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed")
 theme_override_styles/hover = SubResource("StyleBoxTexture_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "SALIR"
+
+[node name="Label" type="Label" parent="Fondo" unique_id=1105483342]
+layout_mode = 0
+offset_left = 203.0
+offset_top = 55.0
+offset_right = 979.0
+offset_bottom = 137.0
+theme_override_fonts/font = ExtResource("5_8ln24")
+theme_override_font_sizes/font_size = 64
+text = "SPES EX MACHINA"

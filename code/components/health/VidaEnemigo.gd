@@ -12,7 +12,7 @@ class_name VidaEnemigo extends Vida
 @export var flash_duracion: float = 0.15
 var _flash_tween: Tween
 
-func _flash() -> void:
+func _flash(_a, _b) -> void:
 	if not is_instance_valid(sprite) or not (sprite.material is ShaderMaterial):
 		return
 	if _flash_tween and _flash_tween.is_valid():
