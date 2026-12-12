@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dvqr0g7rhvxc3" path="res://code/components/health/VidaEnemigo.gd" id="4_5uy6h"]
 [ext_resource type="Script" uid="uid://cj6wc7x4k0p4p" path="res://code/ui/floating_numbers.gd" id="4_fcftc"]
+[ext_resource type="FontFile" uid="uid://d3kpm8ikg7vhd" path="res://assets/fonts/Silkscreen/Silkscreen-Regular.ttf" id="4_lu5c6"]
 [ext_resource type="PackedScene" uid="uid://rxdtexxf7dt0" path="res://scenes/LifeBar.tscn" id="5_c4w8v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xwavj"]
@@ -50,10 +51,11 @@ objective = NodePath("..")
 [node name="FloatingNumbers" type="Control" parent="." unique_id=1563121286 node_paths=PackedStringArray("vida")]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -17.0
-offset_top = -78.0
-offset_right = 23.0
-offset_bottom = -38.0
+offset_left = -19.0
+offset_top = -67.0
+offset_right = 21.0
+offset_bottom = -27.0
 script = ExtResource("4_fcftc")
 vida = NodePath("../VidaEnemigo")
+floating_font = ExtResource("4_lu5c6")
 metadata/_custom_type_script = "uid://cj6wc7x4k0p4p"

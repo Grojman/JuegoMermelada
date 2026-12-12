@@ -11,7 +11,8 @@
 [ext_resource type="Script" uid="uid://b8kacqisle2e7" path="res://code/components/skill_component/dash_skill.gd" id="8_smehm"]
 [ext_resource type="Script" uid="uid://cj6wc7x4k0p4p" path="res://code/ui/floating_numbers.gd" id="10_y4r1p"]
 [ext_resource type="Script" uid="uid://bbcllfqsk56nx" path="res://code/components/parry_enemies.gd" id="11_d2wvv"]
-[ext_resource type="PackedScene" path="res://scenes/LifeRueda.tscn" id="12_3v2ag"]
+[ext_resource type="FontFile" uid="uid://d3kpm8ikg7vhd" path="res://assets/fonts/Silkscreen/Silkscreen-Regular.ttf" id="11_jej6c"]
+[ext_resource type="PackedScene" uid="uid://cex1wnmly8t2w" path="res://scenes/LifeRueda.tscn" id="12_3v2ag"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7otcp"]
 size = Vector2(20, 42)
@@ -355,12 +356,13 @@ player_giver = NodePath("../../EffectsGiver")
 [node name="FloatingNumbers" type="Control" parent="." unique_id=1296398617 node_paths=PackedStringArray("vida")]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -19.0
-offset_top = -105.0
-offset_right = 21.0
-offset_bottom = -65.0
+offset_left = -17.333334
+offset_top = -53.333332
+offset_right = 22.666666
+offset_bottom = -13.333332
 script = ExtResource("10_y4r1p")
 vida = NodePath("../VidaJugador")
+floating_font = ExtResource("11_jej6c")
 metadata/_custom_type_script = "uid://cj6wc7x4k0p4p"
 
 [node name="ParryEnemies" type="Area2D" parent="." unique_id=1471263312]

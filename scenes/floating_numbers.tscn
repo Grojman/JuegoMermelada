@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d2lq707w6nif6"]
 
 [ext_resource type="Script" uid="uid://cj6wc7x4k0p4p" path="res://code/ui/floating_numbers.gd" id="1_28iy0"]
+[ext_resource type="FontFile" uid="uid://d3kpm8ikg7vhd" path="res://assets/fonts/Silkscreen/Silkscreen-Regular.ttf" id="2_hy2wj"]
 
 [node name="Control" type="Control" unique_id=2004816367]
 layout_mode = 3
@@ -10,3 +11,4 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_28iy0")
+floating_font = ExtResource("2_hy2wj")

@@ -9,6 +9,7 @@ class_name FloatingNumbers
 @export var height_mov: float = 20.0
 @export var wave_amplitude: float = 10.0
 @export var wave_frequency: float = 2.0
+@export var floating_font: Font
 
 @export var tam_min: int = 12
 @export var tam_max: int = 48
@@ -62,5 +63,6 @@ func _fabricar_numero(valor: float, mata: bool) -> Label:
 		numero.add_theme_color_override("font_color", Color(0, 0, 1))
 	var tamano := clampi(int(valor * size_value_ratio), tam_min, tam_max)
 	numero.add_theme_font_size_override("font_size", tamano)
+	numero.add_theme_font_override("font", floating_font)
 
 	return numero
