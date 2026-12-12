@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://difk3wh0vgopp" path="res://assets/ui/AnilloVida.png" id="4_anillo"]
 [ext_resource type="FontFile" uid="uid://d3kpm8ikg7vhd" path="res://assets/fonts/Silkscreen/Silkscreen-Regular.ttf" id="5_fc0rk"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_ajshl"]
+font_size = 49
+
 [node name="LifeRueda" type="CanvasLayer" unique_id=453883930]
 
 [node name="Hud" type="Control" parent="." unique_id=815188210]
@@ -76,19 +79,19 @@ tint_progress = Color(0.55, 0.25, 1, 1)
 [node name="RuedaDial" type="Node2D" parent="Hud" unique_id=1122444613 node_paths=PackedStringArray("vida_label")]
 position = Vector2(32, 32)
 script = ExtResource("1_rueda")
-vida_label = NodePath("../Vida")
+vida_label = NodePath("../../Vida")
 
 [node name="Rueda" type="Sprite2D" parent="Hud/RuedaDial" unique_id=1288523039]
 texture = ExtResource("2_rueda")
 
-[node name="Vida" type="Label" parent="Hud" unique_id=214856288]
+[node name="Vida" type="Label" parent="." unique_id=214856288]
 texture_filter = 1
-layout_mode = 0
-offset_left = -1.6666665
-offset_top = 54.666668
-offset_right = 68.333336
-offset_bottom = 77.66667
+offset_left = 11.0
+offset_top = 180.0
+offset_right = 81.0
+offset_bottom = 203.0
 theme_override_fonts/font = ExtResource("5_fc0rk")
 theme_override_font_sizes/font_size = 10
 text = "10 / 10"
+label_settings = SubResource("LabelSettings_ajshl")
 horizontal_alignment = 1
